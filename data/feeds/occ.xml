@@ -4,10 +4,10 @@
 	<cf:treatAs>list</cf:treatAs>
 
                                 <generator>Rhythmyx</generator>
-		<pubdate>25 Nov 2026 15:55:41 -0500</pubdate>
+		<pubdate>29 Nov 2026 20:46:48 -0500</pubdate>
 <title>OCC News</title>
 <description></description>
-<link>/rss/occ_news.xml?utm_source=RSS_feed&amp;utm_medium=RSS</link>
+<link>/rss/occ_news.xml</link>
 <managingeditor>Office of the Comptroller of the Currency</managingeditor>
 <category>		    		
 									
@@ -19,6 +19,20 @@
 <geography></geography>
 <webmaster>webmaster@occ.treas.gov</webmaster>
 <item>
+		<title>OCC Appoints Receiver for United Fidelity Bank, Evansville, Indiana</title>
+		<description>The Office of the Comptroller of the Currency (OCC) today appointed the Federal Deposit Insurance Corporation (FDIC) as receiver for United Fidelity Bank, F.S.B., Evansville, Indiana. As of September 30, 2026, the institution had approximately $5.9 billion in total assets. </description>
+			<pubDate>27 Nov 2026 17:55:41 -0500</pubDate>
+		<link>https://www.occ.gov/news-issuances/news-releases/2026/nr-occ-2026-106.html</link>
+		<author>Office of the Comptroller of the Currency</author>			
+		<category>		    		
+									
+			
+												Branches &amp; Offices
+		
+</category>
+		<source url="https://www.occ.gov">Office of the Comptroller of the Currency</source>
+</item>
+   <item>
 		<title>Agencies Announce Dollar Thresholds for Smaller Loan Exemption from Appraisal Requirements for Higher-priced Mortgage Loans</title>
 		<description>The Consumer Financial Protection Bureau, the Federal Reserve Board, and the Office of the Comptroller of the Currency today announced that the 2027 threshold for higher-priced mortgage loans that are subject to special appraisal requirements will increase from $34,200 to $35,500.</description>
 			<pubDate>25 Nov 2026 15:00:00 -0500</pubDate>
@@ -142,20 +156,6 @@ The federal bank regulatory agencies, as members of the Federal Financial Instit
 									
 			
 												Financial Technology
-		
-</category>
-		<source url="https://www.occ.gov">Office of the Comptroller of the Currency</source>
-</item>
-   <item>
-		<title>OCC Releases CRA Performance Evaluations for 19 National Banks and Federal Savings Associations</title>
-		<description>The Office of the Comptroller of the Currency (OCC) today released a list of Community Reinvestment Act (CRA) performance evaluations that became public during the period of October 1, 2026, through October 31, 2026.</description>
-			<pubDate>2 Nov 2026 11:00:00 -0500</pubDate>
-		<link>https://www.occ.gov/news-issuances/news-releases/2026/nr-occ-2026-96.html</link>
-		<author>Office of the Comptroller of the Currency</author>			
-		<category>		    		
-									
-			
-												Community Reinvestment Act (CRA)
 		
 </category>
 		<source url="https://www.occ.gov">Office of the Comptroller of the Currency</source>

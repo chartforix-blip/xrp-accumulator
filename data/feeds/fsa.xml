@@ -6,6 +6,42 @@
     <description>金融庁の公式ウェブサイトです。現在、「金融庁職員」や著名人を装った詐欺等が多発しています。くれぐれもご注意ください。金融庁の組織、報道発表、政策・審議会等、所管法令等に関する情報、広報誌「アクセスFSA」などを掲載しています。</description>
     <dc:language>ja</dc:language>
     <item>
+      <title>その他,つみたて投資枠対象商品届出一覧及びつみたて投資枠対象商品の概要を更新しました。</title>
+      <link>https://www.fsa.go.jp/policy/nisa2/products/index.html</link>
+      <description>つみたて投資枠対象商品に関する、様々な資料を掲載しています。</description>
+      <pubDate>Mon, 30 Nov 2026 17:00:00 JST</pubDate>
+    </item>
+    <item>
+      <title>「ベンチャーキャピタルにおいて推奨・期待される事項（VCRHs）」の改訂について公表しました。</title>
+      <link>https://www.fsa.go.jp/policy/pjlamc/vc/vcrhs-2.html</link>
+      <description />
+      <pubDate>Mon, 30 Nov 2026 17:00:00 JST</pubDate>
+    </item>
+    <item>
+      <title>「ベンチャーキャピタルにおいて推奨・期待される事項」（改訂案）に対するパブリックコメントの結果等について公表しました。</title>
+      <link>https://www.fsa.go.jp/news/r8/singi/20261130.html</link>
+      <description />
+      <pubDate>Mon, 30 Nov 2026 17:00:00 JST</pubDate>
+    </item>
+    <item>
+      <title>株式会社プレナスに対する行政処分について公表しました。</title>
+      <link>https://www.fsa.go.jp/news/r8/shouken/20261130/20261130.html</link>
+      <description />
+      <pubDate>Mon, 30 Nov 2026 15:30:00 JST</pubDate>
+    </item>
+    <item>
+      <title>国際関係,「Singapore FinTech Festival」、「Morgan Stanley Twenty-Fifth Annual Asia Pacific Summit」における伊藤金融庁長官の講演原稿（英語）を掲載しました。</title>
+      <link>https://www.fsa.go.jp/common/conference/danwa/index_kouen.html#commissioner</link>
+      <description />
+      <pubDate>Mon, 30 Nov 2026 13:30:00 JST</pubDate>
+    </item>
+    <item>
+      <title>その他,審判手続のデジタル化について公表しました。</title>
+      <link>https://www.fsa.go.jp/policy/kachoukin/05/2026/20261130-01.html</link>
+      <description />
+      <pubDate>Mon, 30 Nov 2026 10:00:00 JST</pubDate>
+    </item>
+    <item>
       <title>無登録で暗号資産交換業を行う者の名称等について更新しました。</title>
       <link>https://www.fsa.go.jp/ordinary/chuui/angoushisan_mutouroku.html</link>
       <description />
@@ -58,42 +94,6 @@
       <link>https://www.fsa.go.jp/ifiar/20261127.html</link>
       <description />
       <pubDate>Fri, 27 Nov 2026 10:25:00 JST</pubDate>
-    </item>
-    <item>
-      <title>「デジタル・分散型金融への対応のあり方等に関する研究会」（第３回）議事次第について公表しました。</title>
-      <link>https://www.fsa.go.jp/singi/digital_2026/shiryo/20261126.html</link>
-      <description />
-      <pubDate>Thu, 26 Nov 2026 18:30:00 JST</pubDate>
-    </item>
-    <item>
-      <title>貸金業関係資料集について掲載しました。</title>
-      <link>https://www.fsa.go.jp/status/kasikin/20261126/index.html</link>
-      <description />
-      <pubDate>Thu, 26 Nov 2026 17:00:00 JST</pubDate>
-    </item>
-    <item>
-      <title>国際関係,金融安定理事会による「グローバルなシステム上重要な銀行（G-SIB）の2026年リスト」を公表しました。</title>
-      <link>https://www.fsa.go.jp/inter/fsf/20261126/20261126.html</link>
-      <description />
-      <pubDate>Thu, 26 Nov 2026 17:00:00 JST</pubDate>
-    </item>
-    <item>
-      <title>その他,無登録で金融商品取引業を行う者の名称等について更新しました。</title>
-      <link>https://www.fsa.go.jp/ordinary/chuui/mutouroku.html</link>
-      <description />
-      <pubDate>Thu, 26 Nov 2026 11:00:00 JST</pubDate>
-    </item>
-    <item>
-      <title>記者会見,片山財務大臣兼内閣府特命担当大臣閣議後記者会見の概要（令和８年11月20日）について掲載しました。</title>
-      <link>https://www.fsa.go.jp/common/conference/minister/2026b/20261120-1.html</link>
-      <description />
-      <pubDate>Thu, 26 Nov 2026 09:37:00 JST</pubDate>
-    </item>
-    <item>
-      <title>「トランジション・ファイナンス環境整備検討会」（第15回）の開催について公表しました。</title>
-      <link>https://www.fsa.go.jp/news/r8/singi/20261125.html</link>
-      <description />
-      <pubDate>Wed, 25 Nov 2026 16:00:00 JST</pubDate>
     </item>
   </channel>
 </rss>
