@@ -4,10 +4,10 @@
 	<cf:treatAs>list</cf:treatAs>
 
                                 <generator>Rhythmyx</generator>
-		<pubdate>29 Nov 2026 20:46:48 -0500</pubdate>
+		<pubdate>1 Dec 2026 15:10:51 -0500</pubdate>
 <title>OCC News</title>
 <description></description>
-<link>/rss/occ_news.xml</link>
+<link>/rss/occ_news.xml?utm_source=RSS_feed&amp;utm_medium=RSS</link>
 <managingeditor>Office of the Comptroller of the Currency</managingeditor>
 <category>		    		
 									
@@ -19,6 +19,48 @@
 <geography></geography>
 <webmaster>webmaster@occ.treas.gov</webmaster>
 <item>
+		<title>OCC Reduces Assessment Rates for National Banks and Federal Savings Associations</title>
+		<description>The Office of the Comptroller of the Currency (OCC) today announced that it is reducing rates in its general assessment, independent trust, and independent credit card fee schedules by 25 percent for Calendar Year 2027.</description>
+			<pubDate>1 Dec 2026 15:00:00 -0500</pubDate>
+		<link>https://www.occ.gov/news-issuances/news-releases/2026/nr-occ-2026-109.html</link>
+		<author>Office of the Comptroller of the Currency</author>			
+		<category>		    		
+									
+			
+												Assessments &amp; Fees
+		
+</category>
+		<source url="https://www.occ.gov">Office of the Comptroller of the Currency</source>
+</item>
+   <item>
+		<title>OCC Releases CRA Performance Evaluations for 28 National Banks and Federal Savings Associations</title>
+		<description>The Office of the Comptroller of the Currency (OCC) today released a list of Community Reinvestment Act (CRA) performance evaluations that became public during the period of November 1, 2026, through November 30, 2026.</description>
+			<pubDate>1 Dec 2026 13:00:00 -0500</pubDate>
+		<link>https://www.occ.gov/news-issuances/news-releases/2026/nr-occ-2026-108.html</link>
+		<author>Office of the Comptroller of the Currency</author>			
+		<category>		    		
+									
+			
+												Community Reinvestment Act (CRA)
+		
+</category>
+		<source url="https://www.occ.gov">Office of the Comptroller of the Currency</source>
+</item>
+   <item>
+		<title>Comptroller Gould Testifies on Agency Priorities </title>
+		<description>Comptroller Jonathan V. Gould today testified on the Office of the Comptroller of the Currency&apos;s (OCC) priorities and activities before the U.S. House of Representatives Committee on Financial Services.</description>
+			<pubDate>1 Dec 2026 10:00:00 -0500</pubDate>
+		<link>https://www.occ.gov/news-issuances/news-releases/2026/nr-occ-2026-107.html</link>
+		<author>Office of the Comptroller of the Currency</author>			
+		<category>		    		
+									
+			
+																																												About OCC, Bank Secrecy Act &amp; Anti-Money Laundering (BSA/AML), Community Bank, Genius Act, Risk-Based Supervision
+		
+</category>
+		<source url="https://www.occ.gov">Office of the Comptroller of the Currency</source>
+</item>
+   <item>
 		<title>OCC Appoints Receiver for United Fidelity Bank, Evansville, Indiana</title>
 		<description>The Office of the Comptroller of the Currency (OCC) today appointed the Federal Deposit Insurance Corporation (FDIC) as receiver for United Fidelity Bank, F.S.B., Evansville, Indiana. As of September 30, 2026, the institution had approximately $5.9 billion in total assets. </description>
 			<pubDate>27 Nov 2026 17:55:41 -0500</pubDate>
@@ -112,50 +154,6 @@
 									
 			
 																																												Bank Information Technology (BIT), Bank-Fintech Arrangements, Examination Process, Supervision of Third Party Technology Service Providers - BIT, Third Party Risk Management
-		
-</category>
-		<source url="https://www.occ.gov">Office of the Comptroller of the Currency</source>
-</item>
-   <item>
-		<title>OCC&#8217;s Semiannual Risk Perspective Highlights Key Risks in Federal Banking System</title>
-		<description>The Office of the Comptroller of the Currency (OCC) today reported the key issues facing the federal banking system in the Semiannual Risk Perspective for Fall 2026.</description>
-			<pubDate>12 Nov 2026 15:00:00 -0500</pubDate>
-		<link>https://www.occ.gov/news-issuances/news-releases/2026/nr-occ-2026-99.html</link>
-		<author>Office of the Comptroller of the Currency</author>			
-		<category>		    		
-									
-			
-																																																																				Bank Information Technology (BIT), Bank Operations, Capital Markets, Consumer Protection, Credit, Financial Technology, Operational Risk Management, Retail Credit
-		
-</category>
-		<source url="https://www.occ.gov">Office of the Comptroller of the Currency</source>
-</item>
-   <item>
-		<title>Federal Bank Regulatory Agencies Release 2025 Small Business, Small Farm, and Community Development Lending Data</title>
-		<description>Federal Bank Regulatory Agencies Release 2025 Small Business, Small Farm, and Community Development Lending Data
-
-The federal bank regulatory agencies, as members of the Federal Financial Institutions Examination Council (FFIEC), today released data on small business, small farm, and community development lending during 2025.  The Community Reinvestment Act regulations require the agencies to annually disclose these data.</description>
-			<pubDate>5 Nov 2026 11:00:00 -0500</pubDate>
-		<link>https://www.occ.gov/news-issuances/news-releases/2026/nr-ia-2026-98.html</link>
-		<author>Office of the Comptroller of the Currency</author>			
-		<category>		    		
-									
-			
-																												Community Reinvestment Act (CRA), Rural Economic Development, Small Business
-		
-</category>
-		<source url="https://www.occ.gov">Office of the Comptroller of the Currency</source>
-</item>
-   <item>
-		<title>OCC Issues Supervisory Framework on Bank Use of Super Intelligence</title>
-		<description>The Office of the Comptroller of the Currency (OCC) today issued a framework for its bank examination workforce on banks&apos; use of Super Intelligence (SI).</description>
-			<pubDate>4 Nov 2026 06:30:00 -0500</pubDate>
-		<link>https://www.occ.gov/news-issuances/news-releases/2026/nr-occ-2026-97.html</link>
-		<author>Office of the Comptroller of the Currency</author>			
-		<category>		    		
-									
-			
-												Financial Technology
 		
 </category>
 		<source url="https://www.occ.gov">Office of the Comptroller of the Currency</source>

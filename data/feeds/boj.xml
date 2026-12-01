@@ -6,6 +6,34 @@
 <atom:link href="http://www.boj.or.jp/rss/whatsnew.xml?id=1001" rel="self" type="application/rss+xml" />
 <description></description>
 <item>
+<title>債券市場サーベイ（2026年11月調査）</title>
+<description></description>
+<pubDate>Tue, 01 Dec 2026 16:00:00 +0900</pubDate>
+<link>http://www.boj.or.jp/paym/bond/bond_list/bond2611.pdf</link>
+<guid>http://www.boj.or.jp/paym/bond/bond_list/bond2611.pdf</guid>
+</item>
+<item>
+<title>【記者会見】植田総裁（名古屋、11月30日分）</title>
+<description></description>
+<pubDate>Tue, 01 Dec 2026 14:10:00 +0900</pubDate>
+<link>http://www.boj.or.jp/about/press/kaiken_2026/kk261201a.pdf</link>
+<guid>http://www.boj.or.jp/about/press/kaiken_2026/kk261201a.pdf</guid>
+</item>
+<item>
+<title>日・韓国間の二国間通貨スワップ契約の更新</title>
+<description></description>
+<pubDate>Tue, 01 Dec 2026 14:00:00 +0900</pubDate>
+<link>http://www.boj.or.jp/intl_finance/cooperate/coop261201a.pdf</link>
+<guid>http://www.boj.or.jp/intl_finance/cooperate/coop261201a.pdf</guid>
+</item>
+<item>
+<title>日銀当座預金増減要因と金融調節（11月実績）</title>
+<description></description>
+<pubDate>Tue, 01 Dec 2026 13:00:00 +0900</pubDate>
+<link>http://www.boj.or.jp/statistics/boj/fm/juqf/juqf11.xlsx</link>
+<guid>http://www.boj.or.jp/statistics/boj/fm/juqf/juqf11.xlsx</guid>
+</item>
+<item>
 <title>長期国債買入れ（利回り・価格入札方式）の四半期予定（2026年10～12月）［日程更新］</title>
 <description></description>
 <pubDate>Mon, 30 Nov 2026 17:00:00 +0900</pubDate>
@@ -39,13 +67,6 @@
 <pubDate>Fri, 27 Nov 2026 16:00:00 +0900</pubDate>
 <link>http://www.boj.or.jp/about/press/kaiken_2026/kk261127a.pdf</link>
 <guid>http://www.boj.or.jp/about/press/kaiken_2026/kk261127a.pdf</guid>
-</item>
-<item>
-<title>【講演】神山理事「デジタルマネーと決済：新たなパラダイムへの移行」（IMF MCM-OAP Seminar in Tokyo）</title>
-<description></description>
-<pubDate>Fri, 27 Nov 2026 10:15:00 +0900</pubDate>
-<link>http://www.boj.or.jp/about/press/koen_2026/ko261127a.htm</link>
-<guid>http://www.boj.or.jp/about/press/koen_2026/ko261127a.htm</guid>
 </item>
 <item>
 <title>金融安定理事会による「グローバルなシステム上重要な銀行（G-SIB）の2026年リスト」の公表について</title>
@@ -221,13 +242,6 @@
 <pubDate>Mon, 16 Nov 2026 17:00:00 +0900</pubDate>
 <link>http://www.boj.or.jp/statistics/boj/other/cabs/cabs.xlsx</link>
 <guid>http://www.boj.or.jp/statistics/boj/other/cabs/cabs.xlsx</guid>
-</item>
-<item>
-<title>【講演】高田審議委員「わが国の経済・物価情勢と金融政策：日本のマネー・資本市場転換、山は動くか」（徳島経済同友会）</title>
-<description></description>
-<pubDate>Mon, 16 Nov 2026 13:00:00 +0900</pubDate>
-<link>http://www.boj.or.jp/about/press/koen_2026/ko261116a.htm</link>
-<guid>http://www.boj.or.jp/about/press/koen_2026/ko261116a.htm</guid>
 </item>
 <item>
 <title>【記者会見】浅田審議委員（長崎、11月12日分）</title>
@@ -459,76 +473,6 @@
 <pubDate>Mon, 02 Nov 2026 13:00:00 +0900</pubDate>
 <link>http://www.boj.or.jp/statistics/boj/fm/juqf/juqf10.xlsx</link>
 <guid>http://www.boj.or.jp/statistics/boj/fm/juqf/juqf10.xlsx</guid>
-</item>
-<item>
-<title>長期国債買入れ（利回り・価格入札方式）の四半期予定（2026年10～12月）［日程更新］</title>
-<description></description>
-<pubDate>Fri, 30 Oct 2026 17:00:00 +0900</pubDate>
-<link>http://www.boj.or.jp/mopo/mpmdeci/mpr_2026/mpr261030c.pdf</link>
-<guid>http://www.boj.or.jp/mopo/mpmdeci/mpr_2026/mpr261030c.pdf</guid>
-</item>
-<item>
-<title>米ドル資金供給オペレーションのオファー日程（2026年11月～2027年3月）</title>
-<description></description>
-<pubDate>Fri, 30 Oct 2026 17:00:00 +0900</pubDate>
-<link>http://www.boj.or.jp/mopo/mpmdeci/mpr_2026/mpr261030b.pdf</link>
-<guid>http://www.boj.or.jp/mopo/mpmdeci/mpr_2026/mpr261030b.pdf</guid>
-</item>
-<item>
-<title>総裁記者会見（10月30日）動画の配信開始</title>
-<description></description>
-<pubDate>Fri, 30 Oct 2026 16:50:00 +0900</pubDate>
-<link>http://www.boj.or.jp/about/release/sousaidouga.htm</link>
-<guid>http://www.boj.or.jp/about/release/sousaidouga.htm</guid>
-</item>
-<item>
-<title>「指数連動型上場投資信託受益権等の処分の指針」の一部改正について</title>
-<description></description>
-<pubDate>Fri, 30 Oct 2026 14:00:00 +0900</pubDate>
-<link>http://www.boj.or.jp/mopo/mpmdeci/mpr_2026/mpr261030a.pdf</link>
-<guid>http://www.boj.or.jp/mopo/mpmdeci/mpr_2026/mpr261030a.pdf</guid>
-</item>
-<item>
-<title>当面の金融政策運営について</title>
-<description></description>
-<pubDate>Fri, 30 Oct 2026 13:00:00 +0900</pubDate>
-<link>http://www.boj.or.jp/mopo/mpmdeci/mpr_2026/k261030a.pdf</link>
-<guid>http://www.boj.or.jp/mopo/mpmdeci/mpr_2026/k261030a.pdf</guid>
-</item>
-<item>
-<title>経済・物価情勢の展望（10月、基本的見解）</title>
-<description></description>
-<pubDate>Fri, 30 Oct 2026 13:00:00 +0900</pubDate>
-<link>http://www.boj.or.jp/mopo/outlook/gor2610a.pdf</link>
-<guid>http://www.boj.or.jp/mopo/outlook/gor2610a.pdf</guid>
-</item>
-<item>
-<title>（参考）経済・物価情勢の展望と基調的な物価上昇率に関連する各種指標</title>
-<description></description>
-<pubDate>Fri, 30 Oct 2026 12:02:00 +0900</pubDate>
-<link>http://www.boj.or.jp/mopo/mpmdeci/mpr_2026/k261030b.pdf</link>
-<guid>http://www.boj.or.jp/mopo/mpmdeci/mpr_2026/k261030b.pdf</guid>
-</item>
-<item>
-<title>（参考）ETFの売却ペースの見直しに関する決定（2026年10月）</title>
-<description></description>
-<pubDate>Fri, 30 Oct 2026 12:02:00 +0900</pubDate>
-<link>http://www.boj.or.jp/mopo/mpmdeci/mpr_2026/k261030c.pdf</link>
-<guid>http://www.boj.or.jp/mopo/mpmdeci/mpr_2026/k261030c.pdf</guid>
-</item>
-<item>
-<title>決済動向（9月）</title>
-<description></description>
-<pubDate>Fri, 30 Oct 2026 11:00:00 +0900</pubDate>
-<link>http://www.boj.or.jp/statistics/set/kess/release/2026/kess2609.pdf</link>
-<guid>http://www.boj.or.jp/statistics/set/kess/release/2026/kess2609.pdf</guid>
-</item>
-<item>
-<title>日本銀行の役員に就いている退職公務員等の状況等の公表について</title>
-<description></description>
-<pubDate>Fri, 30 Oct 2026 08:50:00 +0900</pubDate>
-<link>http://www.boj.or.jp/about/release_2026/rel261030a.htm</link>
-<guid>http://www.boj.or.jp/about/release_2026/rel261030a.htm</guid>
 </item>
 </channel>
 </rss>
