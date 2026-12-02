@@ -702,7 +702,7 @@
  "skip": {},
  "at": "2026-12-03",
  "status": "正常",
- "calls": 0,
+ "calls": 1,
  "thesisAt": "2026-12-02",
  "thesisNote": "融資機能の一時停止に関する新しい事実を反映し、文章を修正しました。",
  "led": {
@@ -1104,7 +1104,8 @@
   "1a0f66c6e04b": "2026-12-02",
   "551b486248ed": "2026-12-02",
   "b2633cc0aa0e": "2026-12-02",
-  "e8dbb21b95bc": "2026-12-02"
+  "e8dbb21b95bc": "2026-12-02",
+  "0f59b4cc78fd": "2026-12-03"
  },
  "seenPost": {
   "stablecoins-in-latin-america-mexico-and-brazil": 1,
