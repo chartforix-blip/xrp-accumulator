@@ -4,7 +4,7 @@
 	<cf:treatAs>list</cf:treatAs>
 
                                 <generator>Rhythmyx</generator>
-		<pubdate>1 Dec 2026 15:10:51 -0500</pubdate>
+		<pubdate>2 Dec 2026 16:10:15 -0500</pubdate>
 <title>OCC News</title>
 <description></description>
 <link>/rss/occ_news.xml?utm_source=RSS_feed&amp;utm_medium=RSS</link>
@@ -19,6 +19,20 @@
 <geography></geography>
 <webmaster>webmaster@occ.treas.gov</webmaster>
 <item>
+		<title>OCC Clarifies Bank Authority to Invest in Venture Capital Funds</title>
+		<description>The Office of the Comptroller of the Currency (OCC) today confirmed national banks&apos; authority to invest in certain venture capital funds.</description>
+			<pubDate>2 Dec 2026 16:00:00 -0500</pubDate>
+		<link>https://www.occ.gov/news-issuances/news-releases/2026/nr-occ-2026-110.html</link>
+		<author>Office of the Comptroller of the Currency</author>			
+		<category>		    		
+									
+			
+																																				Capital Markets, Financial Technology, Laws &amp; Regulations, Treasury &amp; Market Risk
+		
+</category>
+		<source url="https://www.occ.gov">Office of the Comptroller of the Currency</source>
+</item>
+   <item>
 		<title>OCC Reduces Assessment Rates for National Banks and Federal Savings Associations</title>
 		<description>The Office of the Comptroller of the Currency (OCC) today announced that it is reducing rates in its general assessment, independent trust, and independent credit card fee schedules by 25 percent for Calendar Year 2027.</description>
 			<pubDate>1 Dec 2026 15:00:00 -0500</pubDate>
@@ -140,20 +154,6 @@
 									
 			
 																																				Bank Secrecy Act &amp; Anti-Money Laundering (BSA/AML), Financial Crime, Laws &amp; Regulations, OCC Regulations
-		
-</category>
-		<source url="https://www.occ.gov">Office of the Comptroller of the Currency</source>
-</item>
-   <item>
-		<title>Agencies Extend Comment Period for Proposed Third-Party Risk Management Guidance</title>
-		<description>The Federal Deposit Insurance Corporation, the Federal Reserve Board, the National Credit Union Administration, and the Office of the Comptroller of the Currency today announced that they will extend, until December 16, the comment period for proposed guidance on managing risks associated with third-party relationships. Comments on the proposal were originally due November 16.</description>
-			<pubDate>13 Nov 2026 16:15:00 -0500</pubDate>
-		<link>https://www.occ.gov/news-issuances/news-releases/2026/nr-ia-2026-100.html</link>
-		<author>Office of the Comptroller of the Currency</author>			
-		<category>		    		
-									
-			
-																																												Bank Information Technology (BIT), Bank-Fintech Arrangements, Examination Process, Supervision of Third Party Technology Service Providers - BIT, Third Party Risk Management
 		
 </category>
 		<source url="https://www.occ.gov">Office of the Comptroller of the Currency</source>

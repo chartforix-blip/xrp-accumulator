@@ -6,6 +6,60 @@
     <description>金融庁の公式ウェブサイトです。現在、「金融庁職員」や著名人を装った詐欺等が多発しています。くれぐれもご注意ください。金融庁の組織、報道発表、政策・審議会等、所管法令等に関する情報、広報誌「アクセスFSA」などを掲載しています。</description>
     <dc:language>ja</dc:language>
     <item>
+      <title>NISA口座の利用状況に関する調査結果（令和８年６月末時点）について更新しました。</title>
+      <link>https://www.fsa.go.jp/policy/nisa/20261002.html</link>
+      <description>ＮＩＳＡ利用状況調査（令和８年６月末基準）の結果を公表しました。</description>
+      <pubDate>Wed, 02 Dec 2026 17:00:00 JST</pubDate>
+    </item>
+    <item>
+      <title>金融審議会「保険制度ワーキング・グループ」（第３回）の開催について公表しました。</title>
+      <link>https://www.fsa.go.jp/news/r8/singi/20261202.html</link>
+      <description />
+      <pubDate>Wed, 02 Dec 2026 17:00:00 JST</pubDate>
+    </item>
+    <item>
+      <title>金融審議会「成長企業への資金供給の在り方等に関するワーキング・グループ」（第3回）議事録について公表しました。</title>
+      <link>https://www.fsa.go.jp/singi/singi_kinyu/seityousikin_wg/gijiroku/20261109.html</link>
+      <description />
+      <pubDate>Wed, 02 Dec 2026 17:00:00 JST</pubDate>
+    </item>
+    <item>
+      <title>記者会見,片山財務大臣兼内閣府特命担当大臣閣議後記者会見の概要（令和８年11月27日）について掲載しました。</title>
+      <link>https://www.fsa.go.jp/common/conference/minister/2026b/20261127-1.html</link>
+      <description />
+      <pubDate>Wed, 02 Dec 2026 11:00:00 JST</pubDate>
+    </item>
+    <item>
+      <title>あいち銀行に対する信託兼営認可について公表しました。</title>
+      <link>https://www.fsa.go.jp/news/r8/ginkou/202612kenei.html</link>
+      <description />
+      <pubDate>Wed, 02 Dec 2026 10:00:00 JST</pubDate>
+    </item>
+    <item>
+      <title>国際関係,「MAS International Regulators’ Day」における三好金融国際審議官の講演資料を掲載しました。</title>
+      <link>https://www.fsa.go.jp/common/conference/danwa/index_kouen.html#Vice_Minister_for_International_Affairs</link>
+      <description />
+      <pubDate>Tue, 01 Dec 2026 18:00:00 JST</pubDate>
+    </item>
+    <item>
+      <title>「預貯金者の意思に基づく個人番号の利用による預貯金口座の管理等に関する法律第十七条の規定に基づき金融機関を定める件」の一部改正について公表しました。</title>
+      <link>https://www.fsa.go.jp/news/r8/sonota/20261201/20261201.html</link>
+      <description />
+      <pubDate>Tue, 01 Dec 2026 17:00:00 JST</pubDate>
+    </item>
+    <item>
+      <title>人事異動（令和８年12月１日付幹部名簿の更新）について公表しました。</title>
+      <link>https://www.fsa.go.jp/common/about/jinji/index.html</link>
+      <description />
+      <pubDate>Tue, 01 Dec 2026 15:00:00 JST</pubDate>
+    </item>
+    <item>
+      <title>その他,金融機関における貸付条件の変更等の状況についてを更新しました。</title>
+      <link>https://www.fsa.go.jp/ordinary/tariff202504/kashitsuke/202506.html</link>
+      <description>金融庁では、金融機関における貸付条件の変更等の取組み状況について、月次で取りまとめて公表しています。</description>
+      <pubDate>Mon, 30 Nov 2026 18:00:00 JST</pubDate>
+    </item>
+    <item>
       <title>その他,つみたて投資枠対象商品届出一覧及びつみたて投資枠対象商品の概要を更新しました。</title>
       <link>https://www.fsa.go.jp/policy/nisa2/products/index.html</link>
       <description>つみたて投資枠対象商品に関する、様々な資料を掲載しています。</description>
@@ -30,12 +84,6 @@
       <pubDate>Mon, 30 Nov 2026 15:30:00 JST</pubDate>
     </item>
     <item>
-      <title>国際関係,「Singapore FinTech Festival」、「Morgan Stanley Twenty-Fifth Annual Asia Pacific Summit」における伊藤金融庁長官の講演原稿（英語）を掲載しました。</title>
-      <link>https://www.fsa.go.jp/common/conference/danwa/index_kouen.html#commissioner</link>
-      <description />
-      <pubDate>Mon, 30 Nov 2026 13:30:00 JST</pubDate>
-    </item>
-    <item>
       <title>その他,審判手続のデジタル化について公表しました。</title>
       <link>https://www.fsa.go.jp/policy/kachoukin/05/2026/20261130-01.html</link>
       <description />
@@ -46,54 +94,6 @@
       <link>https://www.fsa.go.jp/ordinary/chuui/angoushisan_mutouroku.html</link>
       <description />
       <pubDate>Fri, 27 Nov 2026 18:00:00 JST</pubDate>
-    </item>
-    <item>
-      <title>無登録で暗号資産交換業を行う者（BeyonBank）に対する警告書の発出について公表しました。</title>
-      <link>https://www.fsa.go.jp/policy/virtual_currency02/beyonbank_keikokushiryo.pdf</link>
-      <description />
-      <pubDate>Fri, 27 Nov 2026 18:00:00 JST</pubDate>
-    </item>
-    <item>
-      <title>「金融庁関係国家戦略特別区域法第二十六条に規定する政令等規制事業に係る内閣府令の特例に関する措置を定める内閣府令の一部を改正する内閣府令（案）」に対するパブリックコメントの実施について公表しました。</title>
-      <link>https://www.fsa.go.jp/news/r8/shouken/20261127/20261127.html</link>
-      <description />
-      <pubDate>Fri, 27 Nov 2026 17:00:00 JST</pubDate>
-    </item>
-    <item>
-      <title>金融審議会「成長企業への資金供給の在り方等に関するワーキング・グループ」（第４回）の開催について公表しました。</title>
-      <link>https://www.fsa.go.jp/news/r8/singi/20261204.html</link>
-      <description />
-      <pubDate>Fri, 27 Nov 2026 17:00:00 JST</pubDate>
-    </item>
-    <item>
-      <title>記者会見,片山財務大臣兼内閣府特命担当大臣閣議後記者会見の概要（令和８年11月24日）について掲載しました。</title>
-      <link>https://www.fsa.go.jp/common/conference/minister/2026b/20261124-1.html</link>
-      <description />
-      <pubDate>Fri, 27 Nov 2026 16:28:00 JST</pubDate>
-    </item>
-    <item>
-      <title>国際関係,証券監督者国際機構（IOSCO）による最終報告書「量子コンピューティングが金融市場に与える影響」について公表しました。</title>
-      <link>https://www.fsa.go.jp/inter/ios/20261127/20261127-1.html</link>
-      <description />
-      <pubDate>Fri, 27 Nov 2026 14:00:00 JST</pubDate>
-    </item>
-    <item>
-      <title>国際関係,証券監督者国際機構（IOSCO）による最終報告書「金融資産のトークン化：2026年モニタリングレポート」について公表しました。</title>
-      <link>https://www.fsa.go.jp/inter/ios/20261127/20261127-2.html</link>
-      <description />
-      <pubDate>Fri, 27 Nov 2026 14:00:00 JST</pubDate>
-    </item>
-    <item>
-      <title>国際関係,証券監督者国際機構（IOSCO）による最終報告書「『資産運用におけるサステナビリティに関連した実務、方針、手続及び開示に関する提言』の実施に係るテーマ別レビュー」について公表しました。</title>
-      <link>https://www.fsa.go.jp/inter/ios/20261127/20261127-3.html</link>
-      <description />
-      <pubDate>Fri, 27 Nov 2026 14:00:00 JST</pubDate>
-    </item>
-    <item>
-      <title>国際関係,監査監督機関国際フォーラムによる「監査業界への新形態の投資に関するレポート」について公表しました。</title>
-      <link>https://www.fsa.go.jp/ifiar/20261127.html</link>
-      <description />
-      <pubDate>Fri, 27 Nov 2026 10:25:00 JST</pubDate>
     </item>
   </channel>
 </rss>
