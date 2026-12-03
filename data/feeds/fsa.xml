@@ -6,6 +6,18 @@
     <description>金融庁の公式ウェブサイトです。現在、「金融庁職員」や著名人を装った詐欺等が多発しています。くれぐれもご注意ください。金融庁の組織、報道発表、政策・審議会等、所管法令等に関する情報、広報誌「アクセスFSA」などを掲載しています。</description>
     <dc:language>ja</dc:language>
     <item>
+      <title>その他,令和８年10月に開催された業界団体との意見交換会において、金融庁が提起した主な論点を公表しました。</title>
+      <link>https://www.fsa.go.jp/common/ronten/index.html</link>
+      <description />
+      <pubDate>Thu, 03 Dec 2026 17:00:00 JST</pubDate>
+    </item>
+    <item>
+      <title>金融審議会「成長企業への資金供給の在り方等に関するワーキング・グループ」（第４回）議事次第について公表しました。</title>
+      <link>https://www.fsa.go.jp/singi/singi_kinyu/seityousikin_wg/gijishidai/20261204.html</link>
+      <description />
+      <pubDate>Thu, 03 Dec 2026 17:00:00 JST</pubDate>
+    </item>
+    <item>
       <title>NISA口座の利用状況に関する調査結果（令和８年６月末時点）について更新しました。</title>
       <link>https://www.fsa.go.jp/policy/nisa/20261002.html</link>
       <description>ＮＩＳＡ利用状況調査（令和８年６月末基準）の結果を公表しました。</description>
@@ -82,18 +94,6 @@
       <link>https://www.fsa.go.jp/news/r8/shouken/20261130/20261130.html</link>
       <description />
       <pubDate>Mon, 30 Nov 2026 15:30:00 JST</pubDate>
-    </item>
-    <item>
-      <title>その他,審判手続のデジタル化について公表しました。</title>
-      <link>https://www.fsa.go.jp/policy/kachoukin/05/2026/20261130-01.html</link>
-      <description />
-      <pubDate>Mon, 30 Nov 2026 10:00:00 JST</pubDate>
-    </item>
-    <item>
-      <title>無登録で暗号資産交換業を行う者の名称等について更新しました。</title>
-      <link>https://www.fsa.go.jp/ordinary/chuui/angoushisan_mutouroku.html</link>
-      <description />
-      <pubDate>Fri, 27 Nov 2026 18:00:00 JST</pubDate>
     </item>
   </channel>
 </rss>
