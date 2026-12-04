@@ -9,6 +9,14 @@
     <link>https://stripe.com/blog</link>
     <description>The Stripe Blog</description>
     <item>
+      <title>Securing internet commerce with post-quantum cryptography (PQC)</title>
+      <link>https://stripe.com/blog/pqc</link>
+      <description>To balance the urgency of PQC migration with the reliability Stripe users expect, we’re accelerating our rollout of PQC support over the coming weeks. Stripe expects to support post-quantum key exchange algorithms for compatible clients across our customer-facing dashboard and API by December 31, 2026.</description>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="true">https://stripe.com/blog/pqc</guid>
+      <dc:date>2026-12-03T00:00:00+00:00</dc:date>
+    </item>
+    <item>
       <title>Launch global cards faster with Stripe’s managed stablecoin card program</title>
       <link>https://stripe.com/blog/launch-global-cards-faster-with-stripes-managed-stablecoin-card-program</link>
       <description>Today, we’re introducing a managed stablecoin card program that gives businesses a faster, simpler way to offer branded virtual cards linked to their customers’ stablecoin balances.</description>
@@ -106,17 +114,6 @@
       <pubDate>Fri, 16 Oct 2026 00:00:00 +0000</pubDate>
       <guid isPermaLink="true">https://stripe.com/blog/new-ways-for-fintechs-to-move-money-and-expand-globally</guid>
       <dc:date>2026-10-16T00:00:00+00:00</dc:date>
-    </item>
-    <item>
-      <title>Sync real-time Stripe data to Postgres with Stripe Data Pipeline</title>
-      <link>https://stripe.com/blog/real-time-stripe-data-postgres</link>
-      <description>Applications rely on current Stripe data to fulfill orders, update customer accounts, and manage access to paid features. Until now, developers have had to build and maintain custom integrations to keep application databases in sync with Stripe. We’re introducing real-time sync to Postgres for Stripe Data Pipeline, which lets them keep databases current without having to build custom integrations.</description>
-      <enclosure url="https://images.ctfassets.net/fzn2n1nzq965/7BvPW4nQ9gdzqnXQNUaKbw/4d4152e6698fbe360fb753ff31ace6c2/Index_image__appears_on_the_blog_index_page_._Specs__1250x1250px_with_padding.png"
-        length="150309"
-        type="image/png"/>
-      <pubDate>Thu, 15 Oct 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="true">https://stripe.com/blog/real-time-stripe-data-postgres</guid>
-      <dc:date>2026-10-15T00:00:00+00:00</dc:date>
     </item>
   </channel>
 </rss>

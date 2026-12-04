@@ -4,7 +4,7 @@
 	<cf:treatAs>list</cf:treatAs>
 
                                 <generator>Rhythmyx</generator>
-		<pubdate>2 Dec 2026 16:10:15 -0500</pubdate>
+		<pubdate>4 Dec 2026 15:45:25 -0500</pubdate>
 <title>OCC News</title>
 <description></description>
 <link>/rss/occ_news.xml?utm_source=RSS_feed&amp;utm_medium=RSS</link>
@@ -19,6 +19,20 @@
 <geography></geography>
 <webmaster>webmaster@occ.treas.gov</webmaster>
 <item>
+		<title>Comptroller Statement on FFIEC Final Recommendation to Make Changes to the Uniform Financial Institutions Rating System</title>
+		<description>Comptroller of the Currency Jonathan V. Gould issued the following statement today about the Federal Financial Institutions Examination Council&apos;s (FFIEC) recommendation to make changes to the Uniform Financial Institutions Rating System, commonly known as the CAMELS rating system.</description>
+			<pubDate>4 Dec 2026 15:30:00 -0500</pubDate>
+		<link>https://www.occ.gov/news-issuances/news-releases/2026/nr-occ-2026-111.html</link>
+		<author>Office of the Comptroller of the Currency</author>			
+		<category>		    		
+									
+			
+																																				Examination Process, Federal Financial Institutions Examination Council (FFIEC), Laws &amp; Regulations, OCC Regulations
+		
+</category>
+		<source url="https://www.occ.gov">Office of the Comptroller of the Currency</source>
+</item>
+   <item>
 		<title>OCC Clarifies Bank Authority to Invest in Venture Capital Funds</title>
 		<description>The Office of the Comptroller of the Currency (OCC) today confirmed national banks&apos; authority to invest in certain venture capital funds.</description>
 			<pubDate>2 Dec 2026 16:00:00 -0500</pubDate>
@@ -140,20 +154,6 @@
 									
 			
 																																				Bank Management, Charters &amp; Licensing, Community Bank, Laws &amp; Regulations
-		
-</category>
-		<source url="https://www.occ.gov">Office of the Comptroller of the Currency</source>
-</item>
-   <item>
-		<title>Comptroller of the Currency Issues Statement on FinCEN Customer Due Diligence</title>
-		<description>Comptroller of the Currency Jonathan V. Gould issued the following statement today supporting the Financial Crimes Enforcement Network&apos;s proposed amendments to customer due diligence requirements.</description>
-			<pubDate>17 Nov 2026 10:00:00 -0500</pubDate>
-		<link>https://www.occ.gov/news-issuances/news-releases/2026/nr-occ-2026-101.html</link>
-		<author>Office of the Comptroller of the Currency</author>			
-		<category>		    		
-									
-			
-																																				Bank Secrecy Act &amp; Anti-Money Laundering (BSA/AML), Financial Crime, Laws &amp; Regulations, OCC Regulations
 		
 </category>
 		<source url="https://www.occ.gov">Office of the Comptroller of the Currency</source>
