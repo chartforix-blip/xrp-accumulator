@@ -6,6 +6,48 @@
 <atom:link href="http://www.boj.or.jp/rss/whatsnew.xml?id=1001" rel="self" type="application/rss+xml" />
 <description></description>
 <item>
+<title>バーゼル銀行監督委員会による市中協議文書「技術的改訂―各種の技術的改訂」の公表について</title>
+<description></description>
+<pubDate>Mon, 07 Dec 2026 17:00:00 +0900</pubDate>
+<link>http://www.boj.or.jp/finsys/intlact_fs/kisei/kis261207a.htm</link>
+<guid>http://www.boj.or.jp/finsys/intlact_fs/kisei/kis261207a.htm</guid>
+</item>
+<item>
+<title>コール市場残高（11月）</title>
+<description></description>
+<pubDate>Mon, 07 Dec 2026 15:00:00 +0900</pubDate>
+<link>http://www.boj.or.jp/statistics/market/short/call/call.xlsx</link>
+<guid>http://www.boj.or.jp/statistics/market/short/call/call.xlsx</guid>
+</item>
+<item>
+<title>消費活動指数</title>
+<description></description>
+<pubDate>Mon, 07 Dec 2026 14:00:00 +0900</pubDate>
+<link>http://www.boj.or.jp/research/research_data/cai/index.htm</link>
+<guid>http://www.boj.or.jp/research/research_data/cai/index.htm</guid>
+</item>
+<item>
+<title>マネタリーベースと日本銀行の取引（11月）</title>
+<description></description>
+<pubDate>Mon, 07 Dec 2026 08:50:00 +0900</pubDate>
+<link>http://www.boj.or.jp/statistics/boj/other/mbt/mbt2611.pdf</link>
+<guid>http://www.boj.or.jp/statistics/boj/other/mbt/mbt2611.pdf</guid>
+</item>
+<item>
+<title>日本銀行の対政府取引（11月）</title>
+<description></description>
+<pubDate>Mon, 07 Dec 2026 08:50:00 +0900</pubDate>
+<link>http://www.boj.or.jp/statistics/boj/other/tseifu/release/2026/seifu2611.pdf</link>
+<guid>http://www.boj.or.jp/statistics/boj/other/tseifu/release/2026/seifu2611.pdf</guid>
+</item>
+<item>
+<title>オペレーション（11月）</title>
+<description></description>
+<pubDate>Mon, 07 Dec 2026 08:50:00 +0900</pubDate>
+<link>http://www.boj.or.jp/statistics/boj/fm/ope/m_release/2026/ope2611.xlsx</link>
+<guid>http://www.boj.or.jp/statistics/boj/fm/ope/m_release/2026/ope2611.xlsx</guid>
+</item>
+<item>
 <title>日銀当座預金増減要因（12月見込み）</title>
 <description></description>
 <pubDate>Thu, 03 Dec 2026 08:50:00 +0900</pubDate>
@@ -356,20 +398,6 @@
 <guid>http://www.boj.or.jp/mopo/mpmsche_minu/opinion_2026/opi261030.pdf</guid>
 </item>
 <item>
-<title>コール市場残高（10月）</title>
-<description></description>
-<pubDate>Mon, 09 Nov 2026 15:00:00 +0900</pubDate>
-<link>http://www.boj.or.jp/statistics/market/short/call/call.xlsx</link>
-<guid>http://www.boj.or.jp/statistics/market/short/call/call.xlsx</guid>
-</item>
-<item>
-<title>消費活動指数</title>
-<description></description>
-<pubDate>Mon, 09 Nov 2026 14:00:00 +0900</pubDate>
-<link>http://www.boj.or.jp/research/research_data/cai/index.htm</link>
-<guid>http://www.boj.or.jp/research/research_data/cai/index.htm</guid>
-</item>
-<item>
 <title>マネタリーベースと日本銀行の取引（10月）</title>
 <description></description>
 <pubDate>Mon, 09 Nov 2026 08:50:00 +0900</pubDate>
@@ -398,13 +426,6 @@
 <guid>http://www.boj.or.jp/about/release_2026/rel261106b.htm</guid>
 </item>
 <item>
-<title>日本銀行金融研究所　ファイナンス・ワークショップの開催</title>
-<description></description>
-<pubDate>Fri, 06 Nov 2026 13:00:00 +0900</pubDate>
-<link>http://www.boj.or.jp/about/release_2026/rel261106a.htm</link>
-<guid>http://www.boj.or.jp/about/release_2026/rel261106a.htm</guid>
-</item>
-<item>
 <title>金融研究所ディスカッション・ペーパー・シリーズ（E-Series : 英語版）（2026年収録分）</title>
 <description></description>
 <pubDate>Fri, 06 Nov 2026 11:00:00 +0900</pubDate>
@@ -417,27 +438,6 @@
 <pubDate>Fri, 06 Nov 2026 11:00:00 +0900</pubDate>
 <link>http://www.boj.or.jp/research/imes/dps/dps26.htm</link>
 <guid>http://www.boj.or.jp/research/imes/dps/dps26.htm</guid>
-</item>
-<item>
-<title>「債券市場参加者会合」（第25回）の開催について</title>
-<description></description>
-<pubDate>Thu, 05 Nov 2026 16:00:00 +0900</pubDate>
-<link>http://www.boj.or.jp/paym/bond/mbond_list/mbond261105.pdf</link>
-<guid>http://www.boj.or.jp/paym/bond/mbond_list/mbond261105.pdf</guid>
-</item>
-<item>
-<title>日銀当座預金増減要因（11月見込み）</title>
-<description></description>
-<pubDate>Thu, 05 Nov 2026 08:50:00 +0900</pubDate>
-<link>http://www.boj.or.jp/statistics/boj/fm/juqp/juqp2611.xlsx</link>
-<guid>http://www.boj.or.jp/statistics/boj/fm/juqp/juqp2611.xlsx</guid>
-</item>
-<item>
-<title>金融政策決定会合議事要旨（9月17、18日開催分）</title>
-<description></description>
-<pubDate>Thu, 05 Nov 2026 08:50:00 +0900</pubDate>
-<link>http://www.boj.or.jp/mopo/mpmsche_minu/minu_2026/g260918.pdf</link>
-<guid>http://www.boj.or.jp/mopo/mpmsche_minu/minu_2026/g260918.pdf</guid>
 </item>
 </channel>
 </rss>

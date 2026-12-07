@@ -6,6 +6,24 @@
     <description>金融庁の公式ウェブサイトです。現在、「金融庁職員」や著名人を装った詐欺等が多発しています。くれぐれもご注意ください。金融庁の組織、報道発表、政策・審議会等、所管法令等に関する情報、広報誌「アクセスFSA」などを掲載しています。</description>
     <dc:language>ja</dc:language>
     <item>
+      <title>国際関係,バーゼル銀行監督委員会による市中協議文書「技術的改訂―各種の技術的改訂」について公表しました。</title>
+      <link>https://www.fsa.go.jp/inter/bis/20261207/20261207.html</link>
+      <description />
+      <pubDate>Mon, 07 Dec 2026 17:00:00 JST</pubDate>
+    </item>
+    <item>
+      <title>採用,職員を募集しています。（金融機関のシステムリスクに関する企画業務等に従事する職員）</title>
+      <link>https://www.fsa.go.jp/common/recruit/r8/ginnsyou-15/ginnsyou-15.html</link>
+      <description />
+      <pubDate>Mon, 07 Dec 2026 11:00:00 JST</pubDate>
+    </item>
+    <item>
+      <title>採用,職員を募集しています。（金融機関のシステムリスクに関する企画業務等に従事する専門調査員（非常勤職員））</title>
+      <link>https://www.fsa.go.jp/common/recruit/r8/ginnsyou-16/ginnsyou-16.html</link>
+      <description />
+      <pubDate>Mon, 07 Dec 2026 11:00:00 JST</pubDate>
+    </item>
+    <item>
       <title>企業会計審議会第３回サステナビリティ情報保証部会議事録について掲載しました。</title>
       <link>https://www.fsa.go.jp/singi/singi_kigyou/gijiroku/hoshou/20261029.html</link>
       <description />
@@ -76,24 +94,6 @@
       <link>https://www.fsa.go.jp/news/r8/singi/20261202.html</link>
       <description />
       <pubDate>Wed, 02 Dec 2026 17:00:00 JST</pubDate>
-    </item>
-    <item>
-      <title>金融審議会「成長企業への資金供給の在り方等に関するワーキング・グループ」（第3回）議事録について公表しました。</title>
-      <link>https://www.fsa.go.jp/singi/singi_kinyu/seityousikin_wg/gijiroku/20261109.html</link>
-      <description />
-      <pubDate>Wed, 02 Dec 2026 17:00:00 JST</pubDate>
-    </item>
-    <item>
-      <title>記者会見,片山財務大臣兼内閣府特命担当大臣閣議後記者会見の概要（令和８年11月27日）について掲載しました。</title>
-      <link>https://www.fsa.go.jp/common/conference/minister/2026b/20261127-1.html</link>
-      <description />
-      <pubDate>Wed, 02 Dec 2026 11:00:00 JST</pubDate>
-    </item>
-    <item>
-      <title>あいち銀行に対する信託兼営認可について公表しました。</title>
-      <link>https://www.fsa.go.jp/news/r8/ginkou/202612kenei.html</link>
-      <description />
-      <pubDate>Wed, 02 Dec 2026 10:00:00 JST</pubDate>
     </item>
   </channel>
 </rss>
