@@ -182,6 +182,43 @@ h3{font-size:15px;line-height:1.5}
 details summary{cursor:pointer}
 details p{margin:4px 0 2px}
 </style>
+<style>
+/* ライトモード：Meta 風の見え方（OS のテーマに合わせる） */
+@media (prefers-color-scheme: light){
+ :root{color-scheme:light;--bg:#F0F2F5;--card:#FFFFFF;--ink:#1C1E21;--sub:#65676B;--line:#E4E6EB;--go:#0a7d4b;--ok:#0082FB;--no:#8a6d1a;--bad:#b3261e;--acc:#0082FB}
+ body{background:#F0F2F5;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP",sans-serif}
+ .brand svg{filter:drop-shadow(0 0 6px rgba(0,130,251,.35))}
+ section{background:#fff;border:1px solid #E4E6EB;box-shadow:0 1px 2px rgba(0,0,0,.08);border-radius:16px}
+ h2::before{background:linear-gradient(#0082FB,#00B5FF)}
+ tr.cur td{background:#E7F3FF}
+ .bar{background:#E4E6EB}.bar i{background:linear-gradient(90deg,#0082FB,#00B5FF)}
+ input[type=number],input[type=date],input[type=text],textarea,select{background:#fff;color:#1C1E21;border:1px solid #CED0D4}
+ button{background:#F0F2F5;color:#1C1E21;border:1px solid #CED0D4}
+ button.main{background:linear-gradient(90deg,#0082FB,#00B5FF);color:#fff;border:0}
+ a{color:#0082FB}
+ .kv div{background:#F0F2F5;border:1px solid #E4E6EB}
+ .pill.on{color:#0a7d4b;background:#E7F8EF;border-color:#0a7d4b;box-shadow:none}
+ .pill.off{color:#8a6d1a;background:#FFF7E6;border-color:#8a6d1a}
+ .steps div,.tc,.nc,.mine,.guidebox{background:#fff;border:1px solid #E4E6EB}
+ .nc dd.watch{background:#E7F3FF;border-color:#B0D4FF}
+ .nc dt{color:#0082FB}.nc dt::before{background:#0082FB}
+ #tabs{background:rgba(255,255,255,.95);border-top:1px solid #E4E6EB}
+ #tabs button.on{color:#0082FB;background:#E7F3FF}
+ #tabs button.on svg{filter:none}
+ .rgt{background:#E4E6EB}.rw{background:rgba(0,130,251,.35)}.rb{background:linear-gradient(90deg,#0082FB,#00B5FF)}.rm{background:#1C1E21}.rc{background:#8a6d1a}
+ .bd span{background:#F0F2F5;border-color:#E4E6EB}
+ .bd span.got{background:linear-gradient(90deg,#0082FB,#00B5FF);color:#fff;box-shadow:none}
+ .stg i{background:#E4E6EB}.stg i.on{background:linear-gradient(90deg,#0082FB,#00B5FF)}.stg i.nx{background:rgba(0,130,251,.35)}
+ body{font-size:15px}
+ .amt b,.kv b{font-size:22px}
+ #tabs button{min-height:48px}
+}
+section{padding:18px}
+section>h2{font-size:18px}
+h3{font-size:16px}
+.kv b{font-size:22px}
+</style>
+
 </head>
 <body>
 <header>
@@ -194,6 +231,7 @@ details p{margin:4px 0 2px}
 <div id="guide" class="guidebox"></div>
 </header>
 <main>
+<section id="muse" data-tab="home"></section>
 <section id="sig" data-tab="home"></section>
 <section id="now" data-tab="home"></section>
 <section id="nhome" data-tab="home"></section>
@@ -208,6 +246,9 @@ details p{margin:4px 0 2px}
 <section id="ref" class="closed" data-tab="more"></section>
 <section id="file" class="closed" data-tab="more"></section>
 <section id="src" class="closed" data-tab="more"></section>
+<section id="gate" data-tab="fore"></section>
+<section id="coll" data-tab="fore"></section>
+<section id="prob" data-tab="fore"></section>
 </main>
 <nav id="tabs">
 <button data-go="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>ホーム</span></button>
@@ -551,7 +592,7 @@ function mkHtml(M){
  return `<h3>市場規模の予測（5年）</h3>
  <div class="kv"><div><span>リップル社の市場の伸び（中立・5年）</span><b class="go">${M.gm==null?'—':num(M.gm,1)+' 倍'}</b><span>数字が出ている3市場の平均</span></div>
  <div><span>5年後に XRP で要る額（中立）</span><b>${oku(M.need)}</b><span>${M.needX?'約 '+num(M.needX/1e8,1)+'億 XRP':'XRP のドルの値段が取れていません'}</span>${M.needX&&M.pct!=null?'<span>流通量の '+num(M.pct,2)+'%</span>':''}</div>
- <div><span>今 XRPL の池にある XRP</span><b>${xs.amm!=null?num(xs.amm/1e4,0)+'万 XRP':'—'}</b><span>1日の焼却 ${xs.fee!=null?num(xs.fee,0)+' XRP':'—'}</span></div></div>
+ <div><span>今 XRPL のプールにある XRP</span><b>${xs.amm!=null?num(xs.amm/1e4,0)+'万 XRP':'—'}</b><span>1日の焼却 ${xs.fee!=null?num(xs.fee,0)+' XRP':'—'}</span></div></div>
  <div class="tcs">${M.rows.map(r=>{const mx=Math.max(r.y5[2].R,1e-9);return `<div class="tc"><div class="tch"><b>${r.n}</b><span class="chip ${r.tc}">${r.type}</span><span class="chip ${r.auto?'go':'no'}">${r.auto?'毎日更新':'手で置いた数字'}</span></div>
  <div class="mrow"><span>市場（${r.unit}）</span><b>${oku(r.m0)} → ${oku(r.y5[1].M)}</b><span>5年後の幅 ${oku(r.y5[0].M)}〜${oku(r.y5[2].M)}${r.ix!==1?'・調べた日から '+pm((r.ix-1)*100):''}</span></div>
  <div class="mrow"><span>リップル側${r.mult&&r.r0!=null?'（5年で '+num(r.mult,1)+'倍）':r.r0==null?'（今の数字は非公表）':''}</span><b>${r.r0!=null?oku(r.now.R):'<span class="nw">—</span>'} → <span class="go">${oku(r.y5[1].R)}</span></b></div>
@@ -565,7 +606,7 @@ function mkHtml(M){
  5年後の取り分（中立）<input type="number" step="any" min="0" data-mk="${r.k}" data-f="sh" value="${r.sh[1]==null?num(r.now.s,2):r.sh[1]}">%
  XRPL を通る割合 <input type="number" step="any" min="0" max="100" data-mk="${r.k}" data-f="x" value="${num(r.x,0)}">%</p></details></div>`}).join('')}</div>
  <details><summary>XRP の必要量の出し方と、全体の前提を見る</summary>
- <p>XRPL の上では、利用が増えるほど XRP が要ります（手数料の焼却・準備金・交換の橋渡し・流動性の池・貸し借り）。ここでは、その量を次の前提で計算しています。</p>
+ <p>XRPL の上では、利用が増えるほど XRP が要ります（手数料の焼却・準備金・交換の橋渡し・流動性のプール・貸し借り）。ここでは、その量を次の前提で計算しています。</p>
  <p class="sub">残高の市場：XRPL の上の残高に対して、流動性として置かれる XRP の割合 <input type="number" step="any" min="0" data-c="liq" value="${M.liq}">%（貸し借りは 30% を XRP と置く）<br>
  取扱高の市場：XRPL の上の取扱高のうち、XRP を橋に使う割合 <input type="number" step="any" min="0" max="100" data-c="via" value="${M.via}">%、その XRP が1年に回る回数 <input type="number" step="1" min="1" data-c="turn" value="${M.turn}">回</p>
  <p>この3つの数字は、公式の実績がないので仮定です。ここを変えると、XRP で要る額が大きく変わります。機関投資家向けの預かり・プライムブローカーの市場は、定義がばらばらで比べられる数字が出せなかったので、入れていません。</p></details>
@@ -631,7 +672,7 @@ function renderBiz2(){
  for(const q of['.big','.tcs'])el.querySelector(q)&&el.querySelector(q).remove();
  el.querySelectorAll('p.note').forEach(p=>{if(/30本|足し引き|発表が増えているテーマ/.test(p.textContent))p.remove()});
  const h=el.querySelector('h2');h.textContent='事業の分析と市場の予測';
- const ring=(v,label,c)=>`<svg class="ring ${c}" viewBox="0 0 136 136" role="img" aria-label="${label} ${num(v,0)}点"><circle cx="68" cy="68" r="56" fill="none" stroke="rgba(255,255,255,.09)" stroke-width="10"/><circle cx="68" cy="68" r="56" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-dasharray="${v/100*351.9} 351.9" transform="rotate(-90 68 68)"/><text x="68" y="76" text-anchor="middle" font-size="42" font-weight="700" fill="currentColor">${num(v,0)}</text></svg>`;
+ const ring=(v,label,c)=>`<svg class="ring ${c}" viewBox="0 0 136 136" role="img" aria-label="${label} ${num(v,0)}点"><circle cx="68" cy="68" r="56" fill="none" stroke="var(--line)" stroke-width="10"/><circle cx="68" cy="68" r="56" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-dasharray="${v/100*351.9} 351.9" transform="rotate(-90 68 68)"/><text x="68" y="76" text-anchor="middle" font-size="42" font-weight="700" fill="currentColor">${num(v,0)}</text></svg>`;
  const wM=(100-B.linkW)*.6,wS=(100-B.linkW)*.4;
  const rb=(v,label,c,wid,wv)=>`<div class="rn">${ring(v,label,c)}<div class="rbl">${label}</div><div class="sub">重み <b id="${wid}">${num(wv,0)}%</b></div></div>`;
  const col=v=>v>=65?'go':v>=40?'okc':'no',sel=(k,f,cur,arr,from)=>`<select data-led="${k}" data-f="${f}">${arr.map((x,i)=>i<from?'':`<option value="${i}" ${cur===i?'selected':''}>${x}</option>`).join('')}</select>`;
@@ -774,7 +815,7 @@ function renderAll(){
  <div class="wrap"><table><tr><th>条件</th><th>今</th><th>1年後に上だった割合</th><th>うち 2021年まで / 2022年から</th><th>1年後でいちばん悪かった例</th><th>2年後に上だった割合</th><th>数えた日数・時期の数</th></tr>${sg.map(sgRow).join('')}</table></div>
  <p class="note">合図にしたのは、1年後の割合が70%以上で、前半と後半のどちらでも60%以上、別々の時期が10回以上あった条件です。ほかの条件は、どちらかの期間で50%を下回っています。合図の数字は「設定」で変えられます。</p></details>`:'<h2>買い増しの合図</h2><p>データが足りません。</p>';
  $('now').innerHTML=`<h2>総合点と買う額の目安</h2>
- <div class="big"><svg class="ring ${cls}" viewBox="0 0 136 136" role="img" aria-label="総合点 ${s==null?'なし':num(s,0)+'点'}"><circle cx="68" cy="68" r="56" fill="none" stroke="rgba(255,255,255,.09)" stroke-width="10"/><circle cx="68" cy="68" r="56" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(s||0)/100*351.9} 351.9" transform="rotate(-90 68 68)"/><text x="68" y="76" text-anchor="middle" font-size="42" font-weight="700" fill="currentColor">${s==null?'—':num(s,0)}</text><text x="68" y="98" text-anchor="middle" font-size="13" fill="#93a4b8">点 / 100</text></svg>
+ <div class="big"><svg class="ring ${cls}" viewBox="0 0 136 136" role="img" aria-label="総合点 ${s==null?'なし':num(s,0)+'点'}"><circle cx="68" cy="68" r="56" fill="none" stroke="var(--line)" stroke-width="10"/><circle cx="68" cy="68" r="56" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(s||0)/100*351.9} 351.9" transform="rotate(-90 68 68)"/><text x="68" y="76" text-anchor="middle" font-size="42" font-weight="700" fill="currentColor">${s==null?'—':num(s,0)}</text><text x="68" y="98" text-anchor="middle" font-size="13" fill="var(--sub)">点 / 100</text></svg>
  <div><div class="verdict ${cls}">${msg}</div>
  <div class="amt"><span>今月買う額の目安</span><b>${amt==null?'—':yen(amt)}</b></div>
  <div class="sub">XRP${num(price,3)}円（bitbank・${dstr(S.ts[i])} の日足）</div></div></div>
@@ -792,7 +833,7 @@ function renderAll(){
  ${GO.map(g=>`<tr><td colspan="6"><b>${GN[g]}：${gs[g]==null?'—':num(gs[g],0)+' 点'}</b></td></tr>`+cfg.inds.filter(d=>d.g===g).map(line).join('')).join('')}
  <tr><td><b>総合点</b></td><td></td><td></td><td></td><td>${sw}</td><td><b>${s==null?'—':num(s,1)}</b></td></tr></table></div>
  <p class="note">点数は「0点の値」から「100点の値」までをまっすぐ結んで出します。取れていない指標は外し、残りの重みで計算します。</p>`;
- renderNews();renderBiz2();renderFm();renderHold();renderRoad();renderTest();renderConf();renderRef();renderFile();renderSrc();setTimeout(balanceFallback,0);
+ renderMuse();renderGate();renderColl();renderProb();renderNews();renderBiz2();renderFm();renderHold();renderRoad();renderTest();renderConf();renderRef();renderFile();renderSrc();setTimeout(balanceFallback,0);
 }
 function renderBiz(){
  const B=state.biz;if(!B||!$('biz'))return;const am=state.am||[];
@@ -802,7 +843,7 @@ function renderBiz(){
  const title=s=>esc(s.replace(/-/g,' ').replace(/^./,c=>c.toUpperCase()));
  const up=B.th.filter(t=>t.cnt>t.p).map(t=>t.n),gap=B.th.filter(t=>t.stage==='発表が先行'&&t.l>=.6).map(t=>t.n);
  $('biz').innerHTML=`<h2>事業の動きの分析（公式発表から自動）</h2>
- <div class="big"><svg class="ring ${B.score>=60?'go':B.score>=40?'okc':'no'}" viewBox="0 0 136 136" role="img" aria-label="事業の勢い ${num(B.score,0)}点"><circle cx="68" cy="68" r="56" fill="none" stroke="rgba(255,255,255,.09)" stroke-width="10"/><circle cx="68" cy="68" r="56" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(B.score||0)/100*351.9} 351.9" transform="rotate(-90 68 68)"/><text x="68" y="76" text-anchor="middle" font-size="42" font-weight="700" fill="currentColor">${num(B.score,0)}</text><text x="68" y="98" text-anchor="middle" font-size="13" fill="#93a4b8">事業の勢い</text></svg>
+ <div class="big"><svg class="ring ${B.score>=60?'go':B.score>=40?'okc':'no'}" viewBox="0 0 136 136" role="img" aria-label="事業の勢い ${num(B.score,0)}点"><circle cx="68" cy="68" r="56" fill="none" stroke="var(--line)" stroke-width="10"/><circle cx="68" cy="68" r="56" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(B.score||0)/100*351.9} 351.9" transform="rotate(-90 68 68)"/><text x="68" y="76" text-anchor="middle" font-size="42" font-weight="700" fill="currentColor">${num(B.score,0)}</text><text x="68" y="98" text-anchor="middle" font-size="13" fill="var(--sub)">事業の勢い</text></svg>
  <div><div class="amt"><span>今 → この先の見込み</span><b>${num(B.now,0)} → <span class="${B.fut>B.now?'go':B.fut<B.now?'no':''}" style="display:inline;font-size:inherit;color:${B.fut>B.now?'var(--go)':B.fut<B.now?'var(--no)':'inherit'}">${num(B.fut,0)}</span></b></div><div class="sub">発表が増えているテーマ</div><div><b>${up.length?up.join('、'):'なし'}</b></div>
  <div class="sub" style="margin-top:6px">発表はあるが、数字がまだ伴っていないテーマ</div><div><b>${gap.length?gap.join('、'):'なし'}</b></div></div></div>
  <div class="tcs">${B.th.map(t=>`<div class="tc"><div class="tch"><b>${t.n}</b><span class="chip ${chip[t.stage]}">${t.stage}</span></div>
@@ -903,7 +944,7 @@ const XI={
 'ripple-and-waterorg-deepen-partnership-to-drive-global-access-to-safe-water':['f','社会貢献の取り組みで、XRP の需要につながる経路はほぼありません。'],
 'ripple-reports-banner-year-approaching-900m-product-revenue-run-rate-signs-multi-solution-partnerships':['i','会社の売上が伸びると、決済・預かり・担保の事業を広げる力が増えます。それぞれの事業で XRPL と XRP が使われる分だけ効きます。売上のうち XRP が関わる割合は出ていません。'],
 'ripple-expands-collaboration-with-bny-across-custody-and-tokenized-trade-finance':['i','大手の信託銀行が預かりとトークン化で組むと、機関投資家が XRP と XRPL の資産を持つ時の受け皿が広がります。貿易金融の決済が XRPL の上で行われれば、手数料・準備金・交換の橋として XRP が使われます。'],
-'ripple-and-coinbase-partner-to-expand-access-to-rlusd':['i','RLUSD が XRPL の上で配られる分は、持つ人ごとに XRP の準備金が要り、RLUSD と XRP を交換する池にも XRP が置かれます。イーサリアムや Base の上で配られる分は、XRP を使いません。どのチェーンで増えるかが分かれ目です。'],
+'ripple-and-coinbase-partner-to-expand-access-to-rlusd':['i','RLUSD が XRPL の上で配られる分は、持つ人ごとに XRP の準備金が要り、RLUSD と XRP を交換するプールにも XRP が置かれます。イーサリアムや Base の上で配られる分は、XRP を使いません。どのチェーンで増えるかが分かれ目です。'],
 'c2fo-and-ripple-partner-to-modernize-trade-finance-using-the-xrp-ledger':['d','貿易金融の決済を XRP Ledger の上で行う発表です。取引のたびに手数料として XRP が焼かれ、参加する会社の口座に XRP の準備金が要ります。通貨の交換が入れば、XRP が橋として使われます。量は取引の規模しだいです。'],
 'ripple-and-robinhood-partner-to-power-the-next-generation-of-finance':['i','個人投資家の多い証券会社と組むと、XRP と RLUSD を扱う窓口が増えます。Robinhood は XRP を大量に預かっている会社なので、XRPL の上のサービスにつながれば、XRP の使い道が増えます。'],
 'ripple-receives-final-occ-approval-to-establish-national-trust-bank':['i','連邦の免許を持つ信託銀行ができると、規制を受ける金融機関が、XRP と RLUSD をリップル社に預けやすくなります。預けられた XRP が担保や貸し借りに使われるようになると、市場に出る量が減ります。開業と預かり額が次の確認点です。'],
@@ -955,7 +996,7 @@ const XS={d:['直接','go'],i:['間接','okc'],f:['遠い','no']};
 const XPATH={
  bank:['i','免許や許可が出ると、その国で XRP を使う送金・預かりを正式に出せます。金融機関が XRP を預けて運用する受け皿にもなります。効くための条件は、取った免許の上で、実際に XRP を使う契約が増えることです。'],
  pay:['i','リップル社の送金は、XRP を橋に使えます。その場合は、送るたびに XRP の売買が起き、流動性として XRP が置かれます。ステーブルコインで送る場合も、XRPL の上なら手数料と準備金で XRP を使います。'],
- rlusd:['i','RLUSD が XRPL の上で増える分は、持つ人ごとに XRP の準備金が要り、RLUSD と XRP を交換する池に XRP が置かれます。ほかのチェーンで増える分は、XRP を使いません。'],
+ rlusd:['i','RLUSD が XRPL の上で増える分は、持つ人ごとに XRP の準備金が要り、RLUSD と XRP を交換するプールにも XRP が置かれます。ほかのチェーンで増える分は、XRP を使いません。'],
  inst:['i','機関投資家が XRP を預けて、担保や運用に回せる場が広がります。担保に入った XRP は市場に出ないので、量への効きが大きい経路です。'],
  rwa:['d','XRPL の上で資産を発行・保有・売買するたびに、XRP の準備金と手数料が要ります。XRPL の取引所で売買されれば、XRP が交換の橋になります。'],
  multi:['i','XRP と RLUSD がほかのチェーンで使えるようになると、XRP を預けて使う場が増えます。ほかのチェーンに預けられた XRP は、市場に出ません。'],
@@ -994,7 +1035,7 @@ function renderNews(){
   .sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0);
  for(const e of EX){let i=N.findIndex(n=>n.d&&n.d<e.d);if(i<0)i=N.length;N.splice(i,0,e)}
  state.newsAll=N;
- const note='<p class="sub">リップル社の公式の発表・公式ブログと、公的機関・大手の報道（CoinDesk・ロイター・ブルームバーグなど）から、XRP に関わる事実を新しい順に並べています。値段の予想だけの記事は入れていません。報道の分は、題名と要約から書いた解説です。題名は日本語に訳したものです（新しく出た発表は、訳が入るまで、テーマと段階の見出しになります）。「XRP への効き方」は、XRPL の仕組み（手数料の焼却・準備金・交換の橋・流動性の池・担保）から考えた経路と、効くための条件です。題名に XRP が出ていなくても、間接の経路があれば書いています。量の数字が公表されていないものは、経路として書いています。</p>';
+ const note='<p class="sub">リップル社の公式の発表・公式ブログと、公的機関・大手の報道（CoinDesk・ロイター・ブルームバーグなど）から、XRP に関わる事実を新しい順に並べています。値段の予想だけの記事は入れていません。報道の分は、題名と要約から書いた解説です。題名は日本語に訳したものです（新しく出た発表は、訳が入るまで、テーマと段階の見出しになります）。「XRP への効き方」は、XRPL の仕組み（手数料の焼却・準備金・交換の橋・流動性のプール・担保）から考えた経路と、効くための条件です。題名に XRP が出ていなくても、間接の経路があれば書いています。量の数字が公表されていないものは、経路として書いています。</p>';
  if($('nhome'))$('nhome').innerHTML=`<h2>最新の動向</h2>${N.length?N.filter(n=>n.th!=='other').slice(0,3).map(newsCard).join('')+'<div class="row"><button class="main" data-go="news">動向をもっと見る</button></div>':'<p class="sub">動向のデータがまだありません。</p>'}`;
  if($('news'))$('news').innerHTML=`<h2>リップル社と XRP の最新の動向</h2>${note}<div class="sub">解説の自動更新：${window.AUTO&&window.AUTO.at?esc(String(window.AUTO.at))+'（'+esc(String(window.AUTO.status||''))+'・自動で書いた解説 '+num(+window.AUTO.n||0,0)+'本）':'まだ動いていません'}</div>${N.length?N.slice(0,60).map(newsCard).join(''):'<p class="sub">動向のデータがまだありません。毎朝、新しい発表を取り込みます。</p>'}`;
 }
@@ -1098,7 +1139,7 @@ function renderRoad(){
  <p class="note">前提：今の保有数から始めて、毎月 ${yen(Math.max(0,+plan.monthly||0))}（上で入れた額）を買い続け、利率 年 ${num(+hold.rate||0,1)}%・貸し出す割合 ${num(+hold.share||0,0)}% で貸した場合の計算です。${plan.years}年で買う額の合計は ${yen(sc3[1].r.spent)}。値段の伸びは自分で置く前提で、当たるとは限りません。</p></details>
  <h3>1〜3年後の値段の目安</h3><div class="sub">過去の値動きの幅を、今の値段に当てた場合</div>
  ${range||'<p>データが足りません</p>'}
- <div class="legend"><span><i style="background:var(--no);width:3px;height:14px"></i>今の値段</span><span><i style="background:#fff;width:4px;height:14px"></i>真ん中</span><span><i style="background:linear-gradient(90deg,var(--acc),var(--go))"></i>よくあった幅（半分の日がこの中）</span><span><i style="background:rgba(53,224,255,.4);height:4px"></i>ほぼ全部の幅</span></div>
+ <div class="legend"><span><i style="background:var(--no);width:3px;height:14px"></i>今の値段</span><span><i style="background:var(--ink);width:4px;height:14px"></i>真ん中</span><span><i style="background:linear-gradient(90deg,var(--acc),var(--go))"></i>よくあった幅（半分の日がこの中）</span><span><i style="background:rgba(53,224,255,.4);height:4px"></i>ほぼ全部の幅</span></div>
  <p class="note">2018年から今までの毎日について、その日から1〜3年後に値段が何倍になったかを並べ、その幅を今の値段に掛けた数字です。過去と同じ幅で動いた場合の目安です。</p>
  <h3>これからの予定（自分で入れる）</h3>
  <div class="row"><input type="date" id="evDate" value="${today0}"><input type="text" id="evText" placeholder="例：ETF の審査の期限" maxlength="60" style="max-width:260px"><button class="main" id="evAdd">予定を足す</button></div>
@@ -1129,14 +1170,15 @@ function drawChart(){
  const cv=$('cv'),S=state.S,bt=state.bt;if(!cv||!bt)return;
  const dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;
  const g=cv.getContext('2d');g.scale(dpr,dpr);g.clearRect(0,0,W,H);
+ const cs=getComputedStyle(document.body),C_SUB=cs.getPropertyValue('--sub').trim()||'#93a4b8',C_LINE=cs.getPropertyValue('--line').trim()||'rgba(255,255,255,.09)',C_GO=cs.getPropertyValue('--go').trim()||'#27d9a3',C_OK=cs.getPropertyValue('--ok').trim()||'#4aa8ff',C_SKIP=(cs.getPropertyValue('color-scheme').trim()==='light')?'#9aa7b3':'#5b6b7e';
  const a=bt.start,n=S.n,L=46,R=6,T=8,B=22;let lo=Infinity,hi=0;for(let i=a;i<n;i++){lo=Math.min(lo,S.c[i]);hi=Math.max(hi,S.c[i])}
  const X=i=>L+(i-a)/(n-1-a)*(W-L-R),Y=v=>T+(Math.log(hi)-Math.log(v))/(Math.log(hi)-Math.log(lo))*(H-T-B);
- g.font='11px sans-serif';g.fillStyle='#93a4b8';g.strokeStyle='rgba(255,255,255,.09)';g.lineWidth=1;
+ g.font='11px sans-serif';g.fillStyle=C_SUB;g.strokeStyle=C_LINE;g.lineWidth=1;
  for(const v of[lo,Math.sqrt(lo*hi),hi]){g.beginPath();g.moveTo(L,Y(v));g.lineTo(W-R,Y(v));g.stroke();g.textAlign='right';g.textBaseline='middle';g.fillText(Math.round(v)+'円',L-4,Math.min(H-B-6,Math.max(T+6,Y(v))))}
  let ly=null,lx=-99;g.textAlign='center';g.textBaseline='alphabetic';
  for(let i=a;i<n;i++){const y=new Date(S.ts[i]).getUTCFullYear();if(y!==ly){if(ly!==null&&X(i)-lx>40&&X(i)<W-20){g.fillText(y,X(i),H-6);lx=X(i)}ly=y}}
- const col={strong:'#27d9a3',ok:'#4aa8ff',skip:'#5b6b7e'};g.lineWidth=1.6;
- for(let i=a+1;i<n;i++){g.strokeStyle=col[band(bt.scv[i])]||'#5b6b7e';g.beginPath();g.moveTo(X(i-1),Y(S.c[i-1]));g.lineTo(X(i),Y(S.c[i]));g.stroke()}
+ const col={strong:C_GO,ok:C_OK,skip:C_SKIP};g.lineWidth=1.6;
+ for(let i=a+1;i<n;i++){g.strokeStyle=col[band(bt.scv[i])]||C_SKIP;g.beginPath();g.moveTo(X(i-1),Y(S.c[i-1]));g.lineTo(X(i),Y(S.c[i]));g.stroke()}
 }
 
 function renderConf(){
@@ -1153,6 +1195,137 @@ function renderConf(){
  <label>「ふつう」の時の倍率<input type="number" step="any" min="0" data-c="mOk" value="${cfg.mOk}"></label>
  <label>「見送り」の時の倍率<input type="number" step="any" min="0" data-c="mSkip" value="${cfg.mSkip}"></label></div>
  <div class="row"><button id="reset">初めの値に戻す</button><span class="note">数字を変えると、判定と検証をすぐ計算し直します。</span></div>`;
+}
+
+/* ---------- Muse 分析用サマリー ---------- */
+function probSnapsPush(obj){
+const H=get('probSnaps',[]);const i=H.findIndex(x=>x.d===obj.d);
+if(i>=0)H[i]=obj;else H.push(obj);while(H.length>60)H.shift();set('probSnaps',H);return H;
+}
+function probForTarget(usd,snap){
+const curUsd=snap.usd;if(!curUsd||!usd)return null;
+const mult=usd/curUsd;
+const fill=snap.fill||0;
+const biz=snap.gs&&snap.gs.f||0;
+const struct=(fill+biz)/2;
+const penalty=Math.log10(Math.max(1,mult))*18;
+return Math.max(0,Math.min(95,struct-penalty+20));
+}
+function fetchProbSnap(){
+const S=state.S,B=state.biz,M=B&&B.mkt,i=S?S.n-1:0;
+const price=S?S.c[i]:null,usd=state.cg&&state.cg.usd;
+const pool=state.xsx&&state.xsx.amm,need=M?M.needX:null;
+const fill=pool&&need?Math.min(100,pool/need*100):null;
+const sc=state.total,gs=S?{p:total(S,i,'p'),f:total(S,i,'f'),w:total(S,i,'w'),t:total(S,i,'t')}:{};
+const d=today();const prev=(get('probSnaps',[])||[]).slice(-1)[0]||null;
+const snap={d,sc,gs,price,usd,pool,need,fill,rsiw:S?S.ind.rsiw[i]:null,fng:S?S.ind.fng[i]:null,fund:state.fund};
+snap.prob={p10:probForTarget(10,snap),p100:probForTarget(100,snap),p1k:probForTarget(1000,snap),p10k:probForTarget(10000,snap)};
+probSnapsPush(snap);return {snap,prev};
+}
+function fmtDiff(cur,prev,k,digits){
+if(cur==null||prev==null||cur[k]==null||prev[k]==null)return '';
+const d=cur[k]-prev[k];if(!isFinite(d)||d===0)return '（前回より±0）';
+return '（前回より'+(d>=0?'+':'')+num(d,digits==null?1:digits)+'）';
+}
+function renderMuse(){
+if(!$('muse'))return;const S=state.S;if(!S){$('muse').innerHTML='<h2>Muse 分析用サマリー</h2><p class="sub">データ読み込み中です。</p>';return}
+const {snap,prev}=fetchProbSnap();
+const i=S.n-1,b=state.biz,M=b&&b.mkt,xs=state.xsx||{},wh=state.wh,rl=state.rl;
+const high=Math.max.apply(null,S.c.slice(Math.max(0,i-365),i+1)),dd=snap.price?(1-snap.price/high)*100:null;
+const yd=S.c[i-1],chgY=yd&&snap.price?(snap.price/yd-1)*100:null;
+const line=(lab,v,d)=>lab+': '+v+(d?' '+d:'');
+const fail=v=>v==null||!isFinite(v);
+const txt=[
+'',
+line('総合点',fail(snap.sc)?'取得失敗':num(snap.sc,0)+'点',fmtDiff(snap,prev,'sc',0)),
+line('将来性(f)',fail(snap.gs.f)?'取得失敗':num(snap.gs.f,0)+'点'),
+line('割安(p)',fail(snap.gs.p)?'取得失敗':num(snap.gs.p,0)+'点'),
+line('大口(w)',fail(snap.gs.w)?'取得失敗':num(snap.gs.w,0)+'点'),
+line('テクニカル(t)',fail(snap.gs.t)?'取得失敗':num(snap.gs.t,0)+'点'),
+'',
+line('価格(円)',fail(snap.price)?'取得失敗':num(snap.price,3)+'円',fail(chgY)?'':'（昨日より'+(chgY>=0?'+':'')+num(chgY,2)+'%）'),
+line('価格(ドル)',fail(snap.usd)?'取得失敗':'$'+num(snap.usd,4)),
+line('直近1年高値からの下落',fail(dd)?'取得失敗':num(dd,1)+'%'),
+'',
+line('プール現在量',fail(xs.amm)?'取得失敗':num(xs.amm/1e4,0)+'万 XRP'),
+line('プール5年後必要量(中立)',M&&M.needX?num(M.needX/1e8,1)+'億 XRP / '+(M.need?num(M.need,0)+'億ドル':'—'):'取得失敗'),
+line('充足率',fail(snap.fill)?'取得失敗':num(snap.fill,1)+'%',fmtDiff(snap,prev,'fill',2)),
+line('1日の焼却',fail(xs.fee)?'取得失敗':num(xs.fee,0)+' XRP'),
+'',
+line('XRPL ステーブル残高',(state.lstb&&state.lstb.length)?num(state.lstb[state.lstb.length-1][1]/1e8,2)+'億ドル':'取得失敗'),
+line(' うち RLUSD',rl?num(rl.xrpl/1e8,2)+'億ドル（XRPL上）/ '+num(rl.now/1e8,2)+'億ドル（全体）':'取得失敗'),
+line('決済件数(その日)',fail(xs.pay)?'取得失敗':num(xs.pay,0)),
+'',
+line('取引所残高の30日増減',wh&&wh.exch&&wh.exch.pct!=null?(wh.exch.pct>=0?'+':'')+num(wh.exch.pct,2)+'%':'取得失敗'),
+line('大口残高の30日増減',wh&&wh.whale&&wh.whale.pct!=null?(wh.whale.pct>=0?'+':'')+num(wh.whale.pct,2)+'%':'取得失敗'),
+line('エスクロー残高',wh&&wh.escrow!=null?num(wh.escrow/1e8,2)+'億 XRP':'取得失敗'),
+'',
+line('週足 RSI',fail(snap.rsiw)?'取得失敗':num(snap.rsiw,1)),
+line('恐怖と欲(Alternative.me)',fail(snap.fng)?'取得失敗':num(snap.fng,0)),
+line('Bybit 資金調達率(7日平均)',fail(snap.fund)?'取得失敗':num(snap.fund,4)+'%'),
+].join('\n');
+const H=get('probSnaps',[]);const last7=H.slice(-7);
+const chips=[];
+if(prev&&snap.sc!=null&&prev.sc!=null){const d=snap.sc-prev.sc;chips.push({k:'総合点',v:(d>=0?'+':'')+num(d,1),c:d>=0?'go':'no'})}
+if(prev&&snap.fill!=null&&prev.fill!=null){const d=snap.fill-prev.fill;chips.push({k:'充足率',v:(d>=0?'+':'')+num(d,2)+'pt',c:d>=0?'go':'no'})}
+const fillPct=snap.fill==null?0:Math.min(100,Math.max(0,snap.fill));
+$('muse').innerHTML=`<h2>Muse 分析用サマリー</h2>
+<div class="kv"><div><span>プールはどれだけ埋まったか（5年後の必要量に対して）</span><b>${snap.fill==null?'—':num(snap.fill,1)+'%'}</b><span class="how">${xs.amm!=null&&M&&M.needX?num(xs.amm/1e4,0)+'万 / 必要 '+num(M.needX/1e4,0)+'万 XRP':'—'}</span><div class="bar"><i style="width:${fillPct}%"></i></div></div></div>
+${chips.length?'<div class="bd">'+chips.map(c=>`<span class="${c.c}">${esc(c.k)} ${esc(c.v)}</span>`).join('')+'</div>':''}
+<h3>直近7日</h3>
+<div class="wrap"><table><tr><th>日付</th><th>総合点</th><th>充足率</th><th>価格(円)</th></tr>
+${last7.map(x=>`<tr><td>${esc(x.d)}</td><td>${x.sc==null?'—':num(x.sc,0)}</td><td>${x.fill==null?'—':num(x.fill,1)+'%'}</td><td>${x.price==null?'—':num(x.price,2)}</td></tr>`).join('')}</table></div>
+<h3>コピー用テキスト</h3>
+<textarea id="museTxt" readonly style="min-height:260px;font-family:ui-monospace,Consolas,monospace;font-size:13px">${esc(txt)}</textarea>
+<div class="row"><button class="main" id="museCopy" type="button">コピー</button><span id="museMsg" class="note"></span></div>`;
+}
+function renderProb(){
+if(!$('prob'))return;const H=get('probSnaps',[]),last=H.slice(-1)[0];
+if(!last||!last.usd){$('prob').innerHTML='<h2>達成確率（モデル上の目安）</h2><p class="sub">まだデータがそろっていません。</p>';return}
+const T=[['$10',10],['$100',100],['$1,000',1000],['$10,000',10000]];
+const now=T.map(([n,u])=>({n,u,p:probForTarget(u,last)}));
+$('prob').innerHTML=`<h2>達成確率（モデル上の目安）</h2>
+<p class="sub">過去の値動きの分布ではなく、プールの充足・事業の勢いなど構造の進み具合から推定しています。モデル上の目安で、統計的な確率ではありません。日次の記録をためて、たまり次第「確率が70%まで上がる年」を出します。</p>
+<div class="kv">${now.map(x=>`<div><span>${esc(x.n)}（今の値段 $${num(last.usd,4)}）</span><b>${x.p==null?'—':num(x.p,0)+'%'}</b><span>記録 ${H.length}日分</span></div>`).join('')}</div>
+<p class="note">今は確率の値と記録だけです。必要ペースとの差と「70%まで上がる年」の表示は、記録が14日以上たまってから有効にします。</p>`;
+}
+/* ---------- 実用化への進み具合（手動台帳） ---------- */
+const GATE0=[
+{id:'xls',n:'XLS-65/66（レンディング）',st:'再検証・再投票待ち',note:'2026-12-02 に検証者が開始を見送り',up:''},
+{id:'fed',n:'Fed マスター口座',st:'2027 年が判断の時期',note:'銀行免許（OCC）は承認済み。Fed マスター口座は別審査',up:''},
+{id:'pq',n:'量子への備え（PQC）',st:'テスト網で移行成功、本番は 2028 目標',note:'CEO が 2027 年の最優先に設定',up:''},
+{id:'rl',n:'RLUSD の置き場所',st:'全体では大きいが XRPL 上の比率はまだ低い',note:'DefiLlama の取得値を参照',up:''}];
+function getGate(){const c=get('gateTracker',null);if(!Array.isArray(c)||!c.length)return JSON.parse(JSON.stringify(GATE0));return c}
+function renderGate(){
+if(!$('gate'))return;const L=getGate();
+$('gate').innerHTML=`<h2>実用化への進み具合</h2>
+<p class="sub">XRP が本当に使われるようになるまでの、4 つの区切り。発表が出たら今の段階とメモを書き換えます。中身はこの端末に保存されます。</p>
+${L.map((x,i)=>`<div class="tc"><div class="tch"><b>${esc(x.n)}</b></div>
+<label class="sub">今の段階<input type="text" data-gate="${i}" data-f="st" value="${esc(x.st)}" maxlength="80" style="width:100%;max-width:100%"></label>
+<label class="sub">補足メモ<textarea data-gate="${i}" data-f="note" maxlength="400">${esc(x.note)}</textarea></label>
+<label class="sub">最終更新<input type="date" data-gate="${i}" data-f="up" value="${esc(x.up||today())}"></label>
+</div>`).join('')}
+<div class="row"><button id="gateReset" type="button">はじめの内容に戻す</button></div>`;
+}
+/* ---------- 担保の広がり（手動台帳） ---------- */
+const COLL0=[
+{id:'fin',n:'Fintertech',start:'2026-12-01',ltv:'30%',mem:'日本国内で XRP 担保ローン提供開始'},
+{id:'sbi',n:'SBI VC トレード',start:'2027 予定',ltv:'—',mem:'担保貸付計画の公表'},
+{id:'two',n:'Two Prime',start:'—',ltv:'—',mem:'XRP 担保の機関向け貸付'},
+{id:'rpm',n:'Ripple Prime',start:'拡大中',ltv:'—',mem:'2025-11 発表「XRP 担保つき貸付に拡大中」'},
+{id:'sc',n:'Standard Chartered',start:'計画中',ltv:'—',mem:'RLUSD 保管＋担保化計画に参加'}];
+function getColl(){const c=get('collTracker',null);if(!Array.isArray(c)||!c.length)return JSON.parse(JSON.stringify(COLL0));return c}
+function renderColl(){
+if(!$('coll'))return;const L=getColl();
+$('coll').innerHTML=`<h2>担保の広がり</h2>
+<p class="sub">XRP を担保にしてお金を貸す動き。始める会社が増えるほど、XRP は「持つ理由」のある資産になります。中身はこの端末に保存されます。</p>
+${L.map((x,i)=>`<div class="tc"><div class="tch"><b>${esc(x.n)}</b></div>
+<label class="sub">提供者<input type="text" data-coll="${i}" data-f="n" value="${esc(x.n)}" maxlength="60" style="width:100%;max-width:100%"></label>
+<label class="sub">開始<input type="text" data-coll="${i}" data-f="start" value="${esc(x.start)}" maxlength="40" style="width:100%;max-width:100%"></label>
+<label class="sub">LTV（担保に対する貸出割合）<input type="text" data-coll="${i}" data-f="ltv" value="${esc(x.ltv)}" maxlength="20" style="width:100%;max-width:100%"></label>
+<label class="sub">メモ<textarea data-coll="${i}" data-f="mem" maxlength="400">${esc(x.mem)}</textarea></label>
+</div>`).join('')}
+<div class="row"><button id="collAdd" type="button">行を増やす</button><button id="collReset" type="button">はじめの内容に戻す</button></div>`;
 }
 
 function renderRef(){
@@ -1201,6 +1374,8 @@ document.addEventListener('change',e=>{const t=e.target;
  else if(t.dataset.view){cfg.view=cfg.view||{};cfg.view[t.dataset.view]=+t.value;set('cfg',cfg);renderAll()}
  else if(t.dataset.link){cfg.link=cfg.link||{};cfg.link[t.dataset.link]=+t.value;set('cfg',cfg);renderAll()}
  else if(t.dataset.fm){fm.v[t.dataset.fm]=+t.value;fm.at=today();set('fm',fm);renderAll()}
+ else if(t.dataset.gate!=null){const L=getGate(),i=+t.dataset.gate;if(L[i]){L[i][t.dataset.f]=String(t.value).slice(0,t.dataset.f==='note'?400:80);set('gateTracker',L);renderGate()}}
+ else if(t.dataset.coll!=null){const L=getColl(),i=+t.dataset.coll;if(L[i]){L[i][t.dataset.f]=String(t.value).slice(0,t.dataset.f==='mem'?400:60);set('collTracker',L);renderColl()}}
  else if(t.id==='imp'&&t.files[0]){const fr=new FileReader();fr.onload=()=>{try{const j=JSON.parse(fr.result);if(j.app!=='xrp-accumulator')throw new Error('このツールのファイルではありません');
    if(j.cfg){set('cfg',j.cfg);cfg=loadCfg()}if(j.hold){hold=j.hold;if(!Array.isArray(hold.buys))hold.buys=[];set('hold',hold)}if(typeof j.memo==='string'){memo=j.memo;set('memo',memo)}if(j.plan&&typeof j.plan==='object'){plan=Object.assign({},PLAN0);for(const k of['monthly','goal','years','bear','base','bull','reinvest'])if(isFinite(j.plan[k]))plan[k]=Number(j.plan[k]);plan.events=Array.isArray(j.plan.events)?j.plan.events.map(x=>({id:String(x.id),d:String(x.d),t:String(x.t)})):[];set('plan',plan)}if(j.fm&&j.fm.v){fm={v:j.fm.v,at:String(j.fm.at||'')};set('fm',fm)}if(j.snaps&&typeof j.snaps==='object'){snaps=j.snaps;set('snaps',snaps)}
    renderAll();$('fileMsg').textContent='読み込みました（'+(j.exported||'')+' に書き出したファイル）'}catch(err){$('fileMsg').textContent='読み込めません：'+err.message}};fr.readAsText(t.files[0])}
@@ -1210,6 +1385,10 @@ noteMode(get('notes',false));
 go(['home','news','fore','asset','more'].includes(get('tab','home'))?get('tab','home'):'home');
 document.addEventListener('click',async e=>{const t=e.target;
  if(t.dataset.go){go(t.dataset.go);return}
+ if(t.id==='museCopy'){const ta=$('museTxt');if(ta){ta.select();try{document.execCommand('copy');$('museMsg').textContent='コピーしました';}catch(e){$('museMsg').textContent='コピー失敗：手動で選択してください'}}return}
+ if(t.id==='gateReset'){if(confirm('はじめの内容に戻しますか？')){set('gateTracker',null);renderGate()}return}
+ if(t.id==='collAdd'){const L=getColl();L.push({id:'c'+Date.now(),n:'新しい提供者',start:'',ltv:'',mem:''});set('collTracker',L);renderColl();return}
+ if(t.id==='collReset'){if(confirm('はじめの内容に戻しますか？')){set('collTracker',null);renderColl()}return}
  if(t.id==='thAdd'){thesisEdit(L=>{if(L.length<12)L.push({n:'新しい段',si:3,f:'ここに裏付けを書きます。',w:'',th:[]})});return}
  if(t.dataset.thdel!=null){if(confirm('この段を消しますか？'))thesisEdit(L=>{L.splice(+t.dataset.thdel,1)});return}
  if(t.id==='thReset'){if(confirm('自分で直した内容を消して、調べた内容に戻しますか？')){delete cfg.thesis;delete cfg.thesisAt;set('cfg',cfg);renderAll()}return}
@@ -1254,6 +1433,7 @@ async function load(){
    daily('ltvl','llama','https://api.llama.fi/v2/historicalChainTvl/XRPL',j=>j.map(d=>[d.date*1000,Math.round(d.tvl)]),'XRPL に預けられた資産（DefiLlama）'),
    daily('lstb','llama','https://stablecoins.llama.fi/stablecoincharts/XRPL',j=>j.map(d=>[d.date*1000,Math.round((d.totalCirculatingUSD&&d.totalCirculatingUSD.peggedUSD)||0)]),'XRPL のステーブルコイン残高（DefiLlama）'),
    daily('ldex','llama','https://api.llama.fi/overview/dexs/XRPL?excludeTotalDataChart=false&excludeTotalDataChartBreakdown=true',j=>(j.totalDataChart||[]).map(d=>[d[0]*1000,Math.round(d[1])]),'XRPL の DEX の出来高（DefiLlama）')]);
+  state.ltvl=ltvl;state.lstb=lstb;state.ldex=ldex;
   const ago90=a=>{if(!a||a.length<95)return null;return {now:a[a.length-1][1],ago:a[a.length-91][1]}};
   const [rl,fl,stAll,defi,am,press]=await Promise.all([
    daily('rl','llama','https://stablecoins.llama.fi/stablecoin/250',j=>{let now=0,ago=0,xrpl=0;const cut=Date.now()/1000-90*86400;for(const [ch,v] of Object.entries(j.chainBalances||{})){const tk=v.tokens||[];if(!tk.length)continue;const val=t=>(t.circulating&&t.circulating.peggedUSD)||0,last=val(tk[tk.length-1]);now+=last;if(ch==='XRPL')xrpl=last;let a=0;for(const t of tk){if(t.date<=cut)a=val(t);else break}ago+=a}return {now,ago,xrpl}},'RLUSD の発行額（DefiLlama）'),
