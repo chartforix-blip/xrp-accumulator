@@ -9,239 +9,223 @@
 <meta name="apple-mobile-web-app-title" content="XRP 点数">
 <title>XRP 買い増しの点数</title>
 <style>
-:root{--bg:#f4f6f8;--card:#fff;--ink:#1c2530;--sub:#5b6875;--line:#d9dfe5;--go:#0a7d4b;--ok:#2b6cb0;--no:#8a6d1a;--bad:#b3261e}
+/* 一新版（v3）：Meta アプリ風。箱で囲まず、面・区切り線・余白で分ける。色は端末のライト／ダークに合わせる */
+:root{color-scheme:light;
+ --bg:#F0F2F5;--card:#FFFFFF;--ink:#050505;--sub:#65676B;--line:#E4E6EB;--acc:#0082FB;
+ --go:#31A24C;--ok:#0082FB;--no:#B07800;--bad:#E41E3F;
+ --acc-soft:#E7F3FF;--track:#E4E6EB;--field:#F0F2F5;--shadow:0 1px 2px rgba(0,0,0,.1);
+ --font:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI",Meiryo,sans-serif;
+ --numf:ui-rounded,-apple-system,"Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;
+ --bg:#18191A;--card:#242526;--ink:#E4E6EB;--sub:#B0B3B8;--line:#3E4042;--acc:#2D88FF;
+ --go:#45BD62;--ok:#2D88FF;--no:#F7B928;--bad:#F3425F;
+ --acc-soft:#263951;--track:#3A3B3C;--field:#3A3B3C;--shadow:none}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Yu Gothic UI","Hiragino Sans","Noto Sans JP",sans-serif;overflow-wrap:anywhere}
-header,main{max-width:980px;margin:0 auto;padding:0 16px}
-h1{font-size:22px;margin:18px 0 4px}
-h2{font-size:18px;margin:0 0 10px}
-h3{font-size:15px;margin:16px 0 6px}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--font);overflow-wrap:anywhere;padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+a{color:var(--acc)}
 p{margin:6px 0}
-.note{color:var(--sub);font-size:14px}
-section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
-.big{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
-.score{font-size:56px;font-weight:700;line-height:1.1;min-width:120px}
-.score small{font-size:16px;font-weight:400;color:var(--sub)}
-.verdict{font-size:22px;font-weight:700;line-height:1.4}
-.go{color:var(--go)}.okc{color:var(--ok)}.no{color:var(--no)}.bad{color:var(--bad)}
-.wrap{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:14px}
-th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:right;vertical-align:top}
-td{white-space:nowrap}
-th:first-child,td:first-child{text-align:left;min-width:150px;white-space:normal}
-th{color:var(--sub);font-weight:600;white-space:nowrap}
-tr.cur td{background:#eef7f1;font-weight:700}
-input,button,textarea{font:inherit}
-input[type=number],input[type=date],input[type=text]{width:100%;max-width:130px;padding:4px 6px;border:1px solid var(--line);border-radius:6px}
-td input[type=number]{max-width:90px}
-textarea{width:100%;min-height:110px;padding:8px;border:1px solid var(--line);border-radius:6px}
-button{padding:6px 12px;border:1px solid #9aa7b3;border-radius:6px;background:#fff;cursor:pointer}
-button.main{background:#1c2530;color:#fff;border-color:#1c2530}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
-.grid label{display:block;font-size:14px;color:var(--sub)}
-.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:10px}
-.kv div{border:1px solid var(--line);border-radius:8px;padding:8px 10px}
-.kv b{display:block;font-size:20px}
-.kv span{font-size:13px;color:var(--sub)}
-.bar{height:8px;background:#e6eaee;border-radius:4px;min-width:80px}
-.bar i{display:block;height:8px;border-radius:4px;background:var(--go)}
-canvas{width:100%;height:260px;display:block}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
-a{color:#1a56a0}
-footer{max-width:980px;margin:0 auto;padding:8px 16px 40px;color:var(--sub);font-size:13px}
-.kv .how{display:block;font-size:11.5px;color:var(--sub);line-height:1.5}
-.mine{margin:8px 0;padding:10px;border:1px solid var(--line);border-radius:12px}
-</style>
-<style>
-/* 見た目（未来・SF の色合い） */
-:root{color-scheme:dark;--bg:#070b14;--card:rgba(17,25,41,.88);--ink:#e8eef6;--sub:#93a4b8;--line:rgba(120,160,200,.2);--go:#27d9a3;--ok:#4aa8ff;--no:#f0b45a;--bad:#ff7b7b;--acc:#35e0ff}
-body{background:
- radial-gradient(900px 480px at 85% -8%,rgba(53,224,255,.16),transparent 60%),
- radial-gradient(700px 420px at -10% 18%,rgba(39,217,163,.12),transparent 60%),
- linear-gradient(rgba(120,160,200,.045) 1px,transparent 1px) 0 0/100% 34px,
- linear-gradient(90deg,rgba(120,160,200,.045) 1px,transparent 1px) 0 0/34px 100%,
- var(--bg)}
-.brand{display:flex;align-items:center;gap:14px;margin:20px 0 6px}
-.brand svg{width:46px;height:38px;flex:none;color:#fff;filter:drop-shadow(0 0 10px rgba(53,224,255,.75))}
-.brand h1{margin:0;font-size:22px;letter-spacing:.03em}
-.brand span{display:block;font-size:12px;color:var(--acc);letter-spacing:.18em}
-section{border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.04)}
-h2{display:flex;align-items:center;gap:9px;letter-spacing:.02em}
-h2::before{content:"";width:4px;height:18px;border-radius:2px;flex:none;background:linear-gradient(var(--acc),var(--go))}
-th{color:var(--sub)}
-tr.cur td{background:rgba(39,217,163,.11)}
-.bar{background:rgba(255,255,255,.09)}
-.bar i{background:linear-gradient(90deg,var(--acc),var(--go))}
-input[type=number],input[type=date],input[type=text],textarea,select{background:#0c1423;color:var(--ink);border:1px solid var(--line);border-radius:8px}
-select{font:inherit;padding:4px 6px}
-button{background:rgba(255,255,255,.06);color:var(--ink);border:1px solid var(--line);border-radius:8px}
-button.main{background:linear-gradient(90deg,var(--acc),var(--go));color:#04121a;border:0;font-weight:700}
-a{color:#6cc8ff}
-.kv div{background:rgba(255,255,255,.035);border-radius:12px}
-.kv .bar{margin-top:6px}
-.pill{display:inline-block;padding:6px 18px;border-radius:999px;font-weight:700;font-size:20px;line-height:1.5}
-.pill.on{color:var(--go);background:rgba(39,217,163,.13);border:1px solid var(--go);box-shadow:0 0 22px rgba(39,217,163,.35)}
-.pill.off{color:var(--no);background:rgba(240,180,90,.1);border:1px solid var(--no)}
-.ring{width:136px;height:136px;flex:none}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
-.steps div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:rgba(255,255,255,.03);font-size:14px}
-.steps b{display:block;color:var(--acc);font-size:13px;letter-spacing:.12em}
-.steps strong{display:block;font-size:16px}
-/* 文を減らして、図で見せる */
-body:not(.notes) main .note{display:none}
-.guidebox{display:none;margin:10px 0 0;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:13px;line-height:1.7}
-body.notes .guidebox{display:block}
-.guidebox b{color:var(--acc,var(--ok))}.guidebox ul{margin:6px 0 0;padding-left:18px}.guidebox li{margin:3px 0}
-body main details[open] .note{display:block}
-section>h2{cursor:pointer;margin:0}
-section:not(.closed)>h2{margin-bottom:12px}
-section>h2::after{content:"▾";margin-left:auto;color:var(--sub);font-size:14px}
-section.closed>h2::after{content:"▸"}
-section.closed>*:not(h2){display:none}
+h1{margin:0}
+h2{font-size:19px;font-weight:800;letter-spacing:-.01em;margin:0;line-height:1.4}
+h3{font-size:15px;font-weight:700;margin:18px 0 6px;line-height:1.5}
+.num,.score,.amt b,.kv b,.gbig,.sbig,.top .tp b{font-family:var(--numf);font-variant-numeric:tabular-nums}
+.note{color:var(--sub);font-size:13.5px}
 .sub{color:var(--sub);font-size:13px}
+.go{color:var(--go)}.okc{color:var(--ok)}.no{color:var(--no)}.bad{color:var(--bad)}
+.nw{white-space:nowrap}
+
+/* 上に固定：総合点と価格 */
+.top{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);padding:8px 16px;display:flex;align-items:center;gap:10px}
+.top .brand{flex:1;display:flex;align-items:center;gap:8px;min-width:0}
+.top .brand svg{width:26px;height:22px;flex:none;color:var(--acc)}
+.top h1{font-size:19px;font-weight:800;color:var(--acc);letter-spacing:-.02em;white-space:nowrap}
+.top .ts{display:flex;align-items:center;gap:4px;background:var(--acc-soft);color:var(--acc);border-radius:999px;padding:5px 12px;font-weight:700;font-size:14px;white-space:nowrap}
+.top .ts b{font-size:17px}
+.top .tp{text-align:right;line-height:1.15;white-space:nowrap}
+.top .tp b{display:block;font-size:16px}
+.top .tp span{font-size:11.5px;color:var(--sub)}
+.up{color:var(--go)}.down{color:var(--bad)}
+.info{max-width:680px;margin:0 auto;padding:8px 16px 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.info .sub{flex:1;min-width:0}
+.info .note{flex:1 1 100%;margin:0;font-size:12px}
+.guidebox{display:none;max-width:680px;margin:8px auto 0;padding:14px 16px;background:var(--card);font-size:13.5px;line-height:1.7;box-shadow:var(--shadow)}
+body.notes .guidebox{display:block}
+.guidebox b{color:var(--acc)}.guidebox ul{margin:6px 0 0;padding-left:18px}.guidebox li{margin:3px 0}
+
+/* 面（セクション） */
+main{max-width:680px;margin:0 auto;padding:4px 0 8px}
+section{background:var(--card);margin:8px 0;padding:18px 16px;box-shadow:var(--shadow)}
+@media (min-width:600px){section,.guidebox{border-radius:14px;margin-left:12px;margin-right:12px}main{padding-top:8px}section{margin-top:12px;margin-bottom:12px}}
+main>section{display:none}
+body[data-tab=home] main>section[data-tab=home],body[data-tab=news] main>section[data-tab=news],body[data-tab=fore] main>section[data-tab=fore],body[data-tab=asset] main>section[data-tab=asset],body[data-tab=more] main>section[data-tab=more]{display:block;animation:fadein .25s ease}
+section>h2{cursor:pointer;display:flex;align-items:center;gap:8px}
+section:not(.closed)>h2{margin-bottom:10px}
+section>h2::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:rotate(45deg) translate(-2px,-2px);flex:none}
+section.closed>h2::after{transform:rotate(-45deg)}
+section.closed>*:not(h2){display:none}
+.eyebrow{font-size:13px;color:var(--sub);font-weight:600;margin-bottom:2px}
+body:not(.notes) main .note{display:none}
+body main details[open] .note{display:block}
+.lead{color:var(--sub);font-size:13.5px;margin:-4px 0 6px}
+
+/* 主役1：プールのゲージ */
+.gauge{display:flex;flex-direction:column;align-items:center;margin:14px 0 4px}
+.gauge svg{width:240px;max-width:80%;height:auto}
+.gbig{font-size:44px;font-weight:800;margin-top:-58px;line-height:1.2}
+.gbig small{font-size:20px;font-weight:700}
+.gauge .cap{color:var(--sub);font-size:13.5px}
+.facts{display:grid;grid-template-columns:1fr 1fr;margin-top:16px;border-top:1px solid var(--line)}
+.facts div{padding:12px 0;min-width:0}
+.facts div+div{padding-left:16px;border-left:1px solid var(--line)}
+.facts span{display:block;font-size:13px;color:var(--sub)}
+.facts b{font-size:19px}
+
+/* 主役2：今の点数 */
+.scorehead{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;margin-top:8px}
+.sbig{font-size:64px;font-weight:800;line-height:1}
+.sbig small{font-size:20px;font-weight:700;margin-left:2px}
+.verdict{display:inline-block;border-radius:8px;padding:6px 12px;font-weight:700;font-size:15px;background:var(--field);color:var(--ink);line-height:1.4}
+.verdict.go{background:var(--go);color:#fff}.verdict.okc{background:var(--acc);color:#fff}.verdict.no{background:var(--field);color:var(--no)}
 .amt span{display:block;color:var(--sub);font-size:13px}
-.amt b{font-size:34px;line-height:1.2}
-.verdict{font-size:24px}
-details>summary{color:#6cc8ff;font-size:14px;margin-top:10px}
+.amt b{font-size:22px;line-height:1.3}
+.amount{color:var(--sub);font-size:13.5px;margin-top:6px}.amount b{color:var(--ink);font-size:17px}
+.grows{margin-top:14px}
+.grow{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;padding:11px 0;border-top:1px solid var(--line)}
+.grow .val{font-size:17px;font-weight:700;font-family:var(--numf)}
+.grow .bar{grid-column:1/3}
+
+/* よく使う部品 */
+.big{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.score{font-size:56px;font-weight:800;line-height:1.1}
+.score small{font-size:16px;font-weight:400;color:var(--sub)}
+.bar{height:6px;background:var(--track);border-radius:3px;min-width:60px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:3px;background:var(--acc);transform-origin:left;animation:grow .8s cubic-bezier(.2,.8,.2,1)}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0 16px;margin-top:6px}
+.kv>div{padding:11px 0;border-top:1px solid var(--line);min-width:0}
+.kv span{display:block;font-size:13px;color:var(--sub);line-height:1.5}
+.kv b{display:block;font-size:21px;line-height:1.35}
+.kv .how{font-size:11.5px}
+.kv .bar{margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px 16px}
+.grid label{display:block;font-size:13px;color:var(--sub)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 8px;text-align:right;vertical-align:top}
+td{white-space:nowrap}
+th:first-child,td:first-child{text-align:left;min-width:140px;white-space:normal;padding-left:0}
+th{color:var(--sub);font-weight:600;white-space:nowrap;font-size:12.5px}
+tr.cur td{background:var(--acc-soft);font-weight:700}
+input,button,textarea,select{font:inherit}
+input[type=number],input[type=date],input[type=text],textarea,select{width:100%;max-width:140px;padding:7px 10px;background:var(--field);color:var(--ink);border:1px solid transparent;border-radius:8px}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--acc);outline-offset:0}
+td input[type=number]{max-width:90px}
+textarea{max-width:100%;min-height:110px}
+button{appearance:none;padding:8px 14px;border:0;border-radius:8px;background:var(--field);color:var(--ink);font-weight:700;font-size:14px;cursor:pointer}
+button.main{background:var(--acc);color:#fff}
+button:active{opacity:.75}
+.pill{display:inline-block;padding:6px 14px;border-radius:8px;font-weight:700;font-size:16px;line-height:1.5}
+.pill.on{background:var(--go);color:#fff}
+.pill.off{background:var(--field);color:var(--sub)}
+.ring{width:136px;height:136px;flex:none}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 16px}
+.steps div{padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.steps b{display:block;color:var(--acc);font-size:12.5px;letter-spacing:.06em}
+.steps strong{display:block;font-size:16px}
+.mine{margin:8px 0;padding:12px 0;border-top:1px solid var(--line)}
+details>summary{color:var(--acc);font-size:14px;font-weight:600;margin-top:12px;cursor:pointer}
+details p{margin:4px 0 2px}
 .rg{margin:14px 0}
-.rgh{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;font-size:14px}
-.rgh span{color:var(--sub)} .rgh span b{color:var(--ink);font-size:16px}
-.rgt{position:relative;height:18px;margin-top:6px;background:rgba(255,255,255,.05);border-radius:9px}
+.rgh{font-size:14px}.rgh span{color:var(--sub);display:block}.rgh span b{color:var(--ink);font-size:16px}
+.rgt{position:relative;height:16px;margin-top:6px;background:var(--track);border-radius:8px}
 .rgt i{position:absolute;display:block}
-.rw{top:7px;height:4px;background:rgba(53,224,255,.4);border-radius:2px}
-.rb{top:0;height:18px;background:linear-gradient(90deg,var(--acc),var(--go));border-radius:9px;opacity:.85}
-.rm{top:-3px;height:24px;width:4px;margin-left:-2px;background:#fff;border-radius:2px}
-.rc{top:-6px;height:30px;width:2px;margin-left:-1px;background:var(--no)}
-.tcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:12px}
-.tc{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:rgba(255,255,255,.035)}
-.tch{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
-.svgc{display:block;width:100%;max-width:640px;height:auto;margin:10px 0;overflow:visible}
-.lg{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-.chip{font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.rw{top:6px;height:4px;background:var(--acc-soft);border-radius:2px}
+.rb{top:0;height:16px;background:var(--acc);border-radius:8px;opacity:.85}
+.rm{top:-3px;height:22px;width:4px;margin-left:-2px;background:var(--ink);border-radius:2px}
+.rc{top:-5px;height:26px;width:2px;margin-left:-1px;background:var(--no)}
+.tcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 20px;margin-top:6px}
+.tc{padding:12px 0;border-top:1px solid var(--line);min-width:0}
+.tch{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:6px}
+.tch>b{flex:1 1 100%;font-size:16px;line-height:1.45}
 .tc ul{margin:4px 0;padding-left:18px;font-size:13px}
 .tc details p{margin:6px 0;font-size:14px}
-/* タブ式の画面と動き */
-body{padding-bottom:86px}
-main>section{display:none}
-body[data-tab=home] main>section[data-tab=home],body[data-tab=news] main>section[data-tab=news],body[data-tab=fore] main>section[data-tab=fore],body[data-tab=asset] main>section[data-tab=asset],body[data-tab=more] main>section[data-tab=more]{display:block;animation:fadeup .35s ease}
-body:not([data-tab=more]) footer{display:none}
-#tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));background:rgba(8,13,24,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line)}
-#tabs button{flex:1;max-width:120px;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;color:var(--sub);font-size:11px;padding:6px 2px;border-radius:12px}
-#tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
-#tabs span{pointer-events:none}
-#tabs button.on{color:var(--acc);background:rgba(53,224,255,.1)}
-#tabs button.on svg{filter:drop-shadow(0 0 6px rgba(53,224,255,.8))}
-@keyframes fadeup{from{opacity:.5;transform:translateY(8px)}}
-@keyframes grow{from{transform:scaleX(0)}}
-@keyframes ringin{from{stroke-dasharray:0 351.9}}
-.bar i{transform-origin:left;animation:grow .9s cubic-bezier(.2,.8,.2,1)}
-.ring circle:nth-of-type(2){animation:ringin 1.1s cubic-bezier(.2,.8,.2,1)}
-.stg i.on,.stg i.nx{transform-origin:left;animation:grow .7s ease}
-.nc{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;background:rgba(255,255,255,.035)}
+.tc .sub{line-height:1.7}
+.chip{font-size:12px;padding:2px 10px;border-radius:999px;background:var(--field);white-space:nowrap;font-weight:600}
+.svgc{display:block;width:100%;max-width:640px;height:auto;margin:10px 0;overflow:visible}
+.lg{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--sub)}
+.legend span{white-space:nowrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+canvas{width:100%;height:260px;display:block}
+.nc{padding:14px 0;border-top:1px solid var(--line)}
+.nc:first-of-type{border-top:0;padding-top:4px}
 .nc h4{margin:6px 0 8px;font-size:16px;line-height:1.5}
 .nc .chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.nc dl{margin:4px 0 0;display:block;font-size:15px;line-height:1.75}
-.nc dt{display:flex;align-items:center;gap:6px;margin:12px 0 4px;color:var(--acc);font-size:12.5px;font-weight:700;letter-spacing:.04em}
-.nc dt::before{content:"";width:3px;height:13px;border-radius:2px;background:var(--acc)}
+.nc dl{margin:4px 0 0;font-size:15px;line-height:1.75}
+.nc dt{margin:12px 0 2px;color:var(--sub);font-size:12.5px;font-weight:700}
 .nc dd{margin:0}
 .nc dd p{margin:0 0 6px}.nc dd p:last-child{margin-bottom:0}
-.nc dd.watch{padding:8px 10px;border-radius:10px;background:rgba(53,224,255,.07);border:1px solid rgba(53,224,255,.18)}
-@media (max-width:600px){header,main{padding:0 8px}section{padding:12px 11px}.nc{padding:11px 11px;margin:8px 0}.nc h4{font-size:16px}}
+.nc dd.watch{padding:10px 12px;border-radius:10px;background:var(--acc-soft)}
 .bd{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.bd span{padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--sub);font-size:13px}
-.bd span.got{color:#04121a;background:linear-gradient(90deg,var(--acc),var(--go));border:0;font-weight:700;box-shadow:0 0 14px rgba(39,217,163,.4)}
-/* 文字が変な所で折れないようにする：印は1つのかたまりで次の行へ、金額は途中で切らない */
-.tch{flex-wrap:wrap;justify-content:flex-start;gap:6px 10px}
-.tch>b{flex:1 1 100%;font-size:17px;line-height:1.45}
-.chip{white-space:nowrap}
-.nw{white-space:nowrap}
-.tc .sub{line-height:1.7}
-.mrow{margin:8px 0}
-.mrow>span{display:block;font-size:12.5px;color:var(--sub);line-height:1.6}
-.mrow>b{display:block;font-size:17px;line-height:1.5}
-/* 行の長さをそろえて、1〜2文字だけ次の行に落ちるのを防ぐ */
-h1,h2,h3,h4,.tch>b,.rbl,.verdict,.kv span,.kv b,.mrow>*,.cmp>span,summary,td,th,.sub,label,.pill{text-wrap:balance}
-p,dd,li{text-wrap:pretty}
-.legend span{white-space:nowrap}
-.rg .rgh,.rg .rgh span{display:block}
-section>h2{font-size:17px}
-h3{font-size:15px;line-height:1.5}
+.bd span{padding:5px 12px;border-radius:999px;background:var(--field);color:var(--sub);font-size:13px;font-weight:600}
+.bd span.got{background:var(--acc);color:#fff}
+.bd span.go{color:var(--go)}.bd span.no{color:var(--no)}
+.mrow{margin:8px 0}.mrow>span{display:block;font-size:12.5px;color:var(--sub)}.mrow>b{display:block;font-size:17px}
 .big.rs{justify-content:space-around;align-items:flex-start;gap:8px}
 .rn{flex:1 1 0;min-width:0;text-align:center}
 .rn .rbl,.rn .sub{white-space:nowrap}
 .rn .ring{width:92px;height:92px}
-.rn.main{width:200px}
-.rn.main .ring{width:140px;height:140px}
+.rn.main{width:200px}.rn.main .ring{width:140px;height:140px}
 .rbl{font-size:13px;line-height:1.4;margin-top:2px}
 .stg{display:flex;gap:4px;margin:6px 0}
-.stg i{flex:1;height:9px;border-radius:5px;background:rgba(255,255,255,.09)}
-.stg i.on{background:linear-gradient(90deg,var(--acc),var(--go))}
-.stg i.nx{background:rgba(39,217,163,.35)}
+.stg i{flex:1;height:8px;border-radius:4px;background:var(--track)}
+.stg i.on{background:var(--acc);transform-origin:left;animation:grow .7s ease}
+.stg i.nx{background:var(--acc-soft)}
 .cmp{margin:8px 0}.cmp span{font-size:13px;color:var(--sub)}.cmp .bar{margin-top:3px}
-.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--sub)}
-.legend i{display:inline-block;width:14px;height:8px;border-radius:4px;margin-right:4px;vertical-align:middle}
-#noteBtn{font-size:13px;padding:4px 10px}
-details summary{cursor:pointer}
-details p{margin:4px 0 2px}
-</style>
-<style>
-/* ライトモード：Meta 風の見え方（OS のテーマに合わせる） */
-@media (prefers-color-scheme: light){
- :root{color-scheme:light;--bg:#F0F2F5;--card:#FFFFFF;--ink:#1C1E21;--sub:#65676B;--line:#E4E6EB;--go:#0a7d4b;--ok:#0082FB;--no:#8a6d1a;--bad:#b3261e;--acc:#0082FB}
- body{background:#F0F2F5;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP",sans-serif}
- .brand svg{filter:drop-shadow(0 0 6px rgba(0,130,251,.35))}
- section{background:#fff;border:1px solid #E4E6EB;box-shadow:0 1px 2px rgba(0,0,0,.08);border-radius:16px}
- h2::before{background:linear-gradient(#0082FB,#00B5FF)}
- tr.cur td{background:#E7F3FF}
- .bar{background:#E4E6EB}.bar i{background:linear-gradient(90deg,#0082FB,#00B5FF)}
- input[type=number],input[type=date],input[type=text],textarea,select{background:#fff;color:#1C1E21;border:1px solid #CED0D4}
- button{background:#F0F2F5;color:#1C1E21;border:1px solid #CED0D4}
- button.main{background:linear-gradient(90deg,#0082FB,#00B5FF);color:#fff;border:0}
- a{color:#0082FB}
- .kv div{background:#F0F2F5;border:1px solid #E4E6EB}
- .pill.on{color:#0a7d4b;background:#E7F8EF;border-color:#0a7d4b;box-shadow:none}
- .pill.off{color:#8a6d1a;background:#FFF7E6;border-color:#8a6d1a}
- .steps div,.tc,.nc,.mine,.guidebox{background:#fff;border:1px solid #E4E6EB}
- .nc dd.watch{background:#E7F3FF;border-color:#B0D4FF}
- .nc dt{color:#0082FB}.nc dt::before{background:#0082FB}
- #tabs{background:rgba(255,255,255,.95);border-top:1px solid #E4E6EB}
- #tabs button.on{color:#0082FB;background:#E7F3FF}
- #tabs button.on svg{filter:none}
- .rgt{background:#E4E6EB}.rw{background:rgba(0,130,251,.35)}.rb{background:linear-gradient(90deg,#0082FB,#00B5FF)}.rm{background:#1C1E21}.rc{background:#8a6d1a}
- .bd span{background:#F0F2F5;border-color:#E4E6EB}
- .bd span.got{background:linear-gradient(90deg,#0082FB,#00B5FF);color:#fff;box-shadow:none}
- .stg i{background:#E4E6EB}.stg i.on{background:linear-gradient(90deg,#0082FB,#00B5FF)}.stg i.nx{background:rgba(0,130,251,.35)}
- body{font-size:15px}
- .amt b,.kv b{font-size:22px}
- #tabs button{min-height:48px}
-}
-section{padding:18px}
-section>h2{font-size:18px}
-h3{font-size:16px}
-.kv b{font-size:22px}
+/* Muse に渡すまとめ */
+#museTxt{display:block;width:100%;max-width:100%;min-height:200px;background:var(--bg);border-radius:12px;font:12.5px/1.6 ui-monospace,Consolas,monospace;color:var(--sub)}
+/* 下のタブ */
+#tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);padding:4px 0 calc(4px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line)}
+#tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;color:var(--sub);font-size:11px;font-weight:600;padding:6px 2px;min-height:50px;border-radius:0;position:relative}
+#tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#tabs span{pointer-events:none}
+#tabs button.on{color:var(--acc)}
+#tabs button.on::before{content:"";position:absolute;top:-4px;left:22%;right:22%;height:3px;border-radius:0 0 3px 3px;background:var(--acc)}
+footer{max-width:680px;margin:0 auto;padding:8px 16px 24px;color:var(--sub);font-size:12.5px}
+body:not([data-tab=more]) footer{display:none}
+#noteBtn{font-size:12.5px;padding:5px 12px}
+@keyframes fadein{from{opacity:.4}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes ringin{from{stroke-dasharray:0 351.9}}
+.ring circle:nth-of-type(2){animation:ringin 1s cubic-bezier(.2,.8,.2,1)}
+h1,h2,h3,h4,.tch>b,.rbl,.verdict,.kv span,.kv b,.mrow>*,.cmp>span,summary,td,th,.sub,label,.pill{text-wrap-style:balance}
+p,dd,li{text-wrap-style:pretty}
 </style>
 
 </head>
 <body>
-<header>
-<div class="brand">
-<svg viewBox="0 0 512 424" aria-label="XRP のシンボル" role="img"><path fill="currentColor" d="M437,0h74L357,152.48c-55.77,55.19-146.19,55.19-202,0L.94,0H75L192,115.83a91.11,91.11,0,0,0,127.91,0Z"/><path fill="currentColor" d="M74.05,424H0L155,270.58c55.77-55.19,146.19-55.19,202,0L512,424H438L320,307.23a91.11,91.11,0,0,0-127.91,0Z"/></svg>
-<div><span>XRP ACCUMULATOR</span><h1>XRP 買い増しの点数</h1></div>
-</div>
-<p class="note">指標の状態を見せる道具です。利益を約束するものではありません。</p>
-<div class="row"><span id="status" class="sub">データを読み込んでいます…</span><button id="noteBtn" type="button">説明を表示</button></div>
-<div id="guide" class="guidebox"></div>
+<header class="top">
+<div class="brand"><svg viewBox="0 0 512 424" aria-label="XRP のシンボル" role="img"><path fill="currentColor" d="M437,0h74L357,152.48c-55.77,55.19-146.19,55.19-202,0L.94,0H75L192,115.83a91.11,91.11,0,0,0,127.91,0Z"/><path fill="currentColor" d="M74.05,424H0L155,270.58c55.77-55.19,146.19-55.19,202,0L512,424H438L320,307.23a91.11,91.11,0,0,0-127.91,0Z"/></svg><h1>XRP 点数</h1></div>
+<div class="ts" id="topScore"><b>—</b>点</div>
+<div class="tp" id="topPrice"><b>—</b><span>読み込み中</span></div>
 </header>
+<div class="info"><span id="status" class="sub">データを読み込んでいます…</span><button id="noteBtn" type="button">説明を表示</button><p class="note">指標の状態を見せる道具です。利益を約束するものではありません。</p></div>
+<div id="guide" class="guidebox"></div>
 <main>
-<section id="muse" data-tab="home"></section>
-<section id="sig" data-tab="home"></section>
+<section id="pool" data-tab="home"></section>
 <section id="now" data-tab="home"></section>
 <section id="lock" data-tab="home"></section>
 <section id="payts" data-tab="home"></section>
+<section id="sig" data-tab="home"></section>
 <section id="nhome" data-tab="home"></section>
+<section id="muse" data-tab="home"></section>
 <section id="news" data-tab="news"></section>
 <section id="biz" data-tab="fore"></section>
 <section id="road" data-tab="fore"></section>
+<section id="fmap" data-tab="fore"></section>
+<section id="gate" data-tab="fore"></section>
+<section id="coll" data-tab="fore"></section>
+<section id="prob" data-tab="fore"></section>
 <section id="hold" data-tab="asset"></section>
 <section id="fm" class="closed" data-tab="more"></section>
 <section id="detail" class="closed" data-tab="more"></section>
@@ -250,17 +234,13 @@ h3{font-size:16px}
 <section id="ref" class="closed" data-tab="more"></section>
 <section id="file" class="closed" data-tab="more"></section>
 <section id="src" class="closed" data-tab="more"></section>
-<section id="fmap" data-tab="fore"></section>
-<section id="gate" data-tab="fore"></section>
-<section id="coll" data-tab="fore"></section>
-<section id="prob" data-tab="fore"></section>
 </main>
 <nav id="tabs">
 <button data-go="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>ホーム</span></button>
-<button data-go="news"><svg viewBox="0 0 24 24"><path d="M4 4h13v16H5a1 1 0 0 1-1-1zM17 8h3v11a1 1 0 0 1-1 1h-2M7 8h7M7 12h7M7 16h4"/></svg><span>動向</span></button>
-<button data-go="fore"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 16l4-5 4 3 6-8M19 6v4M19 6h-4"/></svg><span>予測</span></button>
+<button data-go="fore"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 16l4-5 4 3 6-8M19 6v4M19 6h-4"/></svg><span>将来</span></button>
+<button data-go="news"><svg viewBox="0 0 24 24"><path d="M4 4h13v16H5a1 1 0 0 1-1-1zM17 8h3v11a1 1 0 0 1-1 1h-2M7 8h7M7 12h7M7 16h4"/></svg><span>ニュース</span></button>
 <button data-go="asset"><svg viewBox="0 0 24 24"><path d="M3 7h18v12H3zM3 11h18M16 15h2"/></svg><span>資産</span></button>
-<button data-go="more"><svg viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg><span>その他</span></button>
+<button data-go="more"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>設定</span></button>
 </nav>
 <footer>XRP のシンボルは、コミュニティが作った XRP の印を使っています。この道具はリップル社や XRP の公式のものではありません。注文や送金の機能はありません。API の鍵や個人情報は使いません。記録はこの端末のブラウザの中だけに保存します。</footer>
 <script src="analysis.js"></script>
@@ -650,7 +630,7 @@ function thesisHtml2(){
  ${T.list.map((t,i)=>{const st=STS[t.si]||STS[4],nn=news.filter(x=>x.d&&x.d>T.date&&(t.th||[]).includes(x.th)).length;
  return `<div class="tc" style="margin-top:8px"><div class="tch"><b><span class="go" style="margin-right:6px">${i+1}</span>${esc(t.n)}</b><span class="chip ${st[0]}">${st[1]}</span>${nn?`<span class="chip go">新しい発表 ${nn}本</span>`:''}</div>
  <details><summary>根拠・次に見る数字・直す</summary><p>${esc(t.f)}</p>${t.w?`<p><b>次に見る数字</b>：${esc(t.w)}</p>`:''}
- ${nn?`<p class="go">調べた日より後に、この段に関わる発表が ${nn}本 出ています。「動向」のタブで中身を見て、下の裏付けを見直してください。</p>`:''}
+ ${nn?`<p class="go">調べた日より後に、この段に関わる発表が ${nn}本 出ています。「ニュース」のタブで中身を見て、下の裏付けを見直してください。</p>`:''}
  <p class="sub">この段を直す</p>
  <input type="text" data-th="${i}" data-f="n" value="${esc(t.n)}" maxlength="40" style="max-width:100%;width:100%">
  <div class="row"><select data-th="${i}" data-f="si">${STS.map((s,k)=>`<option value="${k}" ${k===t.si?'selected':''}>${s[1]}</option>`).join('')}</select><button data-thdel="${i}" type="button">この段を消す</button></div>
@@ -819,13 +799,13 @@ function renderAll(){
  <h3>ほかの条件との比べ</h3>
  <div class="wrap"><table><tr><th>条件</th><th>今</th><th>1年後に上だった割合</th><th>うち 2021年まで / 2022年から</th><th>1年後でいちばん悪かった例</th><th>2年後に上だった割合</th><th>数えた日数・時期の数</th></tr>${sg.map(sgRow).join('')}</table></div>
  <p class="note">合図にしたのは、1年後の割合が70%以上で、前半と後半のどちらでも60%以上、別々の時期が10回以上あった条件です。ほかの条件は、どちらかの期間で50%を下回っています。合図の数字は「設定」で変えられます。</p></details>`:'<h2>買い増しの合図</h2><p>データが足りません。</p>';
- $('now').innerHTML=`<h2>総合点と買う額の目安</h2>
- <div class="big"><svg class="ring ${cls}" viewBox="0 0 136 136" role="img" aria-label="総合点 ${s==null?'なし':num(s,0)+'点'}"><circle cx="68" cy="68" r="56" fill="none" stroke="var(--line)" stroke-width="10"/><circle cx="68" cy="68" r="56" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(s||0)/100*351.9} 351.9" transform="rotate(-90 68 68)"/><text x="68" y="76" text-anchor="middle" font-size="42" font-weight="700" fill="currentColor">${s==null?'—':num(s,0)}</text><text x="68" y="98" text-anchor="middle" font-size="13" fill="var(--sub)">点 / 100</text></svg>
- <div><div class="verdict ${cls}">${msg}</div>
- <div class="amt"><span>今月買う額の目安</span><b>${amt==null?'—':yen(amt)}</b></div>
- <div class="sub">XRP${num(price,3)}円（bitbank・${dstr(S.ts[i])} の日足）</div></div></div>
+ $('now').innerHTML=`<h2>今の点数</h2>
+ <div class="scorehead"><div class="sbig">${s==null?'—':num(s,0)}<small>点</small></div>
+ <div><span class="verdict ${cls}">${msg}</span>
+ <div class="amount">今月の目安 <b class="num">${amt==null?'—':yen(amt)}</b></div></div></div>
+ <div class="sub" style="margin-top:6px">XRP ${num(price,3)}円（bitbank・${dstr(S.ts[i])} の日足）</div>
  ${down?`<p class="bad">将来性の点（${num(gs.f,0)}点）が下限の ${cfg.minF}点より低いので、判定を1段下げています。</p>`:''}
- <div class="kv">${GO.map(g=>`<div><span>${{f:'将来性',p:'値段の安さ',w:'大口の動き',t:'売られすぎ'}[g]}</span><b>${gs[g]==null?'—':num(gs[g],0)+' 点'}</b><div class="bar"><i style="width:${gs[g]||0}%"></i></div></div>`).join('')}</div>
+ <div class="grows">${GO.map(g=>`<div class="grow"><span>${{f:'将来性',p:'値段の安さ',w:'大口の動き',t:'売られすぎ'}[g]}</span><span class="val">${gs[g]==null?'—':num(gs[g],0)}</span><div class="bar"><i style="width:${gs[g]||0}%"></i></div></div>`).join('')}</div>
  <p class="note">考え方：相場の勢い（トレンド）ではなく、「将来の価値に対して今の値段が安いか」を見ます。将来性の点が保たれていて、値段が安い時に総合点が高くなります。相場の過熱の指標は重みを小さくしています。</p>
  <details><summary>点数と買う額の決まりを見る</summary>
  <div class="wrap"><table><tr><th>総合点</th><th>買う額</th><th>過去にこの点数だった日の割合</th><th>1年後に値段が上だった割合</th><th>1年後の値段（真ん中の値）</th></tr>
@@ -838,7 +818,7 @@ function renderAll(){
  ${GO.map(g=>`<tr><td colspan="6"><b>${GN[g]}：${gs[g]==null?'—':num(gs[g],0)+' 点'}</b></td></tr>`+cfg.inds.filter(d=>d.g===g).map(line).join('')).join('')}
  <tr><td><b>総合点</b></td><td></td><td></td><td></td><td>${sw}</td><td><b>${s==null?'—':num(s,1)}</b></td></tr></table></div>
  <p class="note">点数は「0点の値」から「100点の値」までをまっすぐ結んで出します。取れていない指標は外し、残りの重みで計算します。</p>`;
- renderMuse();renderLock();renderPayTs();renderFmap();renderGate();renderColl();renderProb();renderNews();renderBiz2();renderFm();renderHold();renderRoad();renderTest();renderConf();renderRef();renderFile();renderSrc();setTimeout(balanceFallback,0);
+ renderMuse();renderTop();renderLock();renderPayTs();renderFmap();renderGate();renderColl();renderProb();renderNews();renderBiz2();renderFm();renderHold();renderRoad();renderTest();renderConf();renderRef();renderFile();renderSrc();setTimeout(balanceFallback,0);
 }
 function renderBiz(){
  const B=state.biz;if(!B||!$('biz'))return;const am=state.am||[];
@@ -1013,7 +993,7 @@ const R_HEAD=['この分野の発表','計画・方針の発表','提携・申�
 const R_WHAT=['','リップル社が、この分野の計画・方針を発表しました。','提携または申請の発表です。稼働や数字は、まだ出ていません。','許可・契約・買収が成立したという発表です。事業を始める土台ができました。','サービスの開始・拡大の発表です。実際に使える状態になりました。','数字（売上・処理額・残高など）を公表した発表です。'];
 const R_IMP={bank:'免許や許可がある国では、銀行や機関投資家が取引の相手にしやすくなります。決済と預かりの市場を取る土台です。次は、開業や預かり額の数字が出るかを見ます。',
  pay:'企業間の送金の市場に関わります。ステーブルコインを使う分は、今 約2,260億ドルで、2030年に 5,000億〜1兆ドルの予測があります。取り分が広がるかを見ます。',
- rlusd:'ステーブルコインの市場の中で、RLUSD の割合を上げる動きです。市場と RLUSD の発行額は「予測」のタブで毎日更新しています。',
+ rlusd:'ステーブルコインの市場の中で、RLUSD の割合を上げる動きです。市場と RLUSD の発行額は「将来」のタブで毎日更新しています。',
  inst:'機関投資家の預かり・担保・売買の市場に関わります。担保に XRP が使われるようになると、預けられて動かない XRP が増えます。',
  rwa:'資産のトークン化の市場に関わります。今 約388億ドルで、2030年に 1〜4兆ドルの予測があります。試験から本番に進むかを見ます。',
  multi:'ほかのチェーンでの利用を広げる動きです。ブリッジの市場は頭打ちの傾向があるので、預けられた XRP の量が増えるかを見ます。',
@@ -1041,7 +1021,7 @@ function renderNews(){
  for(const e of EX){let i=N.findIndex(n=>n.d&&n.d<e.d);if(i<0)i=N.length;N.splice(i,0,e)}
  state.newsAll=N;
  const note='<p class="sub">リップル社の公式の発表・公式ブログと、公的機関・大手の報道（CoinDesk・ロイター・ブルームバーグなど）から、XRP に関わる事実を新しい順に並べています。値段の予想だけの記事は入れていません。報道の分は、題名と要約から書いた解説です。題名は日本語に訳したものです（新しく出た発表は、訳が入るまで、テーマと段階の見出しになります）。「XRP への効き方」は、XRPL の仕組み（手数料の焼却・準備金・交換の橋・流動性のプール・担保）から考えた経路と、効くための条件です。題名に XRP が出ていなくても、間接の経路があれば書いています。量の数字が公表されていないものは、経路として書いています。</p>';
- if($('nhome'))$('nhome').innerHTML=`<h2>最新の動向</h2>${N.length?N.filter(n=>n.th!=='other').slice(0,3).map(newsCard).join('')+'<div class="row"><button class="main" data-go="news">動向をもっと見る</button></div>':'<p class="sub">動向のデータがまだありません。</p>'}`;
+ if($('nhome'))$('nhome').innerHTML=`<h2>最新のニュース</h2>${N.length?N.filter(n=>n.th!=='other').slice(0,3).map(newsCard).join('')+'<div class="row"><button class="main" data-go="news">ニュースをもっと見る</button></div>':'<p class="sub">動向のデータがまだありません。</p>'}`;
  if($('news'))$('news').innerHTML=`<h2>リップル社と XRP の最新の動向</h2>${note}<div class="sub">解説の自動更新：${window.AUTO&&window.AUTO.at?esc(String(window.AUTO.at))+'（'+esc(String(window.AUTO.status||''))+'・自動で書いた解説 '+num(+window.AUTO.n||0,0)+'本）':'まだ動いていません'}</div>${N.length?N.slice(0,60).map(newsCard).join(''):'<p class="sub">動向のデータがまだありません。毎朝、新しい発表を取り込みます。</p>'}`;
 }
 /* 行の長さをそろえる機能がないブラウザ（古い iPhone など）用：幅をせばめて、行の長さをそろえる */
@@ -1053,11 +1033,11 @@ function balanceFallback(force){
   e.style.maxWidth=Math.ceil(hi)+'px'})}
 document.addEventListener('toggle',()=>setTimeout(balanceFallback,0),true);
 const GUIDE={
- home:['ホームの見方',['「買い増しの合図」は、週足 RSI が 40 以下の時に出ます。過去にその日に買った場合、1年後に値段が上だった割合を下に出しています。','「総合点」は、将来性・値段の安さ・大口の動き・相場の過熱を 0〜100点にまとめた数字です。70点以上は多めに、50〜69点は予定額、50点未満は見送りの目安です。','「最新の動向」は、新しい情報の上から3つです。全部は「動向」タブにあります。']],
+ home:['ホームの見方',['「買い増しの合図」は、週足 RSI が 40 以下の時に出ます。過去にその日に買った場合、1年後に値段が上だった割合を下に出しています。','「総合点」は、将来性・値段の安さ・大口の動き・相場の過熱を 0〜100点にまとめた数字です。70点以上は多めに、50〜69点は予定額、50点未満は見送りの目安です。','「最新の動向」は、新しい情報の上から3つです。全部は「ニュース」タブにあります。']],
  news:['動向の見方',['リップル社の発表・公式ブログと、公的機関・大手の報道から、XRP に関わる事実を新しい順に並べています。3時間ごとに自動で取り込みます。','色の付いた札は、出どころ・テーマ・段階・XRP への効き方（直接・間接・遠い）です。','「XRP への効き方」は、どの仕組みを通ると XRP が使われるかと、その条件です。報道の分は、題名と要約から書いています。']],
  fore:['予測の見方',['上の輪は「事業の分析の点」です。市場の伸び・許可と契約・XRP の確かさの3つを、重みを付けて合わせています。重みは下のつまみで変えられます。','「考え方の段」は、AI×金融×経済 → ブロックチェーン → XRPL という考え方を段に分けて、今の裏付けを書いたものです。新しい事実が入ると自動で見直します。','「今後の予測」は、あなたの保有数・毎月の買い増し額・利率を入れると、値段の伸びを3つ置いた場合の資産額と利息を計算します。値段の伸びは自分で置く前提で、当たるとは限りません。']],
  asset:['資産の見方',['保有数・平均の買値・貸し出しの利率を入れると、今の資産額と利息を出します。','買い増しの記録を足すと、平均の買値と保有数に入ります。数字はこの端末の中だけに保存されます。']],
- more:['その他の見方',['点数のもとになる指標の表、過去の検証、設定、記録の書き出し・読み込み、データの出どころがあります。','各欄の細かい説明も、「説明を表示」を押している間は出ます。']]};
+ more:['設定とくわしい見方',['点数のもとになる指標の表、過去の検証、設定、記録の書き出し・読み込み、データの出どころがあります。','各欄の細かい説明も、「説明を表示」を押している間は出ます。']]};
 function guide(tab){const g=GUIDE[tab]||GUIDE.home,el=$('guide');if(el)el.innerHTML='<b>'+g[0]+'</b><ul>'+g[1].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><div class="sub" style="margin-top:6px">もう一度押すと隠れます。</div>'}
 function go(tab){guide(tab);setTimeout(balanceFallback,60);document.body.dataset.tab=tab;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.go===tab));set('tab',tab);window.scrollTo(0,0);if(tab==='more')setTimeout(drawChart,50)}
 function renderFm(){
@@ -1274,15 +1254,28 @@ const chips=[];
 if(prev&&snap.sc!=null&&prev.sc!=null){const d=snap.sc-prev.sc;chips.push({k:'総合点',v:(d>=0?'+':'')+num(d,1),c:d>=0?'go':'no'})}
 if(prev&&snap.fill!=null&&prev.fill!=null){const d=snap.fill-prev.fill;chips.push({k:'充足率',v:(d>=0?'+':'')+num(d,2)+'pt',c:d>=0?'go':'no'})}
 const fillPct=snap.fill==null?0:Math.min(100,Math.max(0,snap.fill));
-$('muse').innerHTML=`<h2>Muse 分析用サマリー</h2>
-<div class="kv"><div><span>プールはどれだけ埋まったか（5年後の必要量に対して）</span><b>${snap.fill==null?'—':num(snap.fill,1)+'%'}</b><span class="how">${xs.amm!=null&&M&&M.needX?num(xs.amm/1e4,0)+'万 / 必要 '+num(M.needX/1e4,0)+'万 XRP':'—'}</span><div class="bar"><i style="width:${fillPct}%"></i></div></div></div>
+const fd=prev&&snap.fill!=null&&prev.fill!=null?snap.fill-prev.fill:null;
+if($('pool'))$('pool').innerHTML=`<h2>プールはどれだけ埋まったか</h2>
+<p class="lead">5年後に必要になる量に対して、今プールに入っている XRP の割合</p>
+<div class="gauge"><svg viewBox="0 0 200 110" role="img" aria-label="プール ${snap.fill==null?'なし':num(snap.fill,1)+'%'}"><path d="M15 100 A85 85 0 0 1 185 100" fill="none" stroke="var(--track)" stroke-width="16" stroke-linecap="round"/>${snap.fill==null?'':`<path d="M15 100 A85 85 0 0 1 185 100" fill="none" stroke="var(--acc)" stroke-width="16" stroke-linecap="round" stroke-dasharray="267" stroke-dashoffset="${num(267*(1-fillPct/100),1).replace(/,/g,'')}"/>`}</svg>
+<div class="gbig">${snap.fill==null?'—':num(snap.fill,1)}<small>%</small></div>
+<div class="cap">${xs.amm!=null&&M&&M.needX?[xs.amm,M.needX].map(v=>v>=1e8?num(v/1e8,1)+'億':num(v/1e4,0)+'万').join(' / 必要 ')+' XRP':'プールの量を取れていません'}</div></div>
+<div class="facts"><div><span>前回より</span><b class="${fd==null?'':fd>=0?'up':'down'}">${fd==null?'—':(fd>=0?'+':'')+num(fd,2)+'pt'}</b></div><div><span>1日の焼却</span><b>${fail(xs.fee)?'—':num(xs.fee,0)+' XRP'}</b></div></div>`;
+$('muse').innerHTML=`<h2>Muse に渡すまとめ</h2>
+<p class="lead">コピーして Muse に貼りつけると、今の状態をそのまま伝えられます</p>
+<textarea id="museTxt" readonly>${esc(txt)}</textarea>
+<div class="row"><button class="main" id="museCopy" type="button">コピー</button><span id="museMsg" class="sub"></span></div>
 ${chips.length?'<div class="bd">'+chips.map(c=>`<span class="${c.c}">${esc(c.k)} ${esc(c.v)}</span>`).join('')+'</div>':''}
-<h3>直近7日</h3>
+<details><summary>直近7日を見る</summary>
 <div class="wrap"><table><tr><th>日付</th><th>総合点</th><th>充足率</th><th>価格(円)</th></tr>
-${last7.map(x=>`<tr><td>${esc(x.d)}</td><td>${x.sc==null?'—':num(x.sc,0)}</td><td>${x.fill==null?'—':num(x.fill,1)+'%'}</td><td>${x.price==null?'—':num(x.price,2)}</td></tr>`).join('')}</table></div>
-<h3>コピー用テキスト</h3>
-<textarea id="museTxt" readonly style="min-height:260px;font-family:ui-monospace,Consolas,monospace;font-size:13px">${esc(txt)}</textarea>
-<div class="row"><button class="main" id="museCopy" type="button">コピー</button><span id="museMsg" class="note"></span></div>`;
+${last7.map(x=>`<tr><td>${esc(x.d)}</td><td>${x.sc==null?'—':num(x.sc,0)}</td><td>${x.fill==null?'—':num(x.fill,1)+'%'}</td><td>${x.price==null?'—':num(x.price,2)}</td></tr>`).join('')}</table></div></details>`;
+}
+/* 上に固定した帯：総合点と価格（表示だけ。計算は renderAll の結果を使う） */
+function renderTop(){
+const S=state.S;if(!S||!$('topScore'))return;
+const i=S.n-1,s=state.total,p=S.c[i],y=S.c[i-1],ch=p&&y?(p/y-1)*100:null;
+$('topScore').innerHTML=`<b>${s==null?'—':num(s,0)}</b>点`;
+$('topPrice').innerHTML=`<b>${p==null?'—':num(p,2)+'円'}</b><span class="${ch==null?'':ch>=0?'up':'down'}">${ch==null?'—':'昨日より '+(ch>=0?'+':'−')+num(Math.abs(ch),1)+'%'}</span>`;
 }
 function renderProb(){
 if(!$('prob'))return;const H=get('probSnaps',[]),last=H.slice(-1)[0];
