@@ -1329,21 +1329,23 @@ return `<svg class="svgc" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${esc(
 /* ---------- 市場に出ない XRP（取得値＋手動台帳） ---------- */
 const XRP_MAX=1e11; /* 定義：XRP の発行上限 1,000億枚 */
 /* 初期値は岡田さん確認済みの調査結果（2026-12-07）。保存済みの入力があればそちらが優先 */
-const LOCK0={coll:'0',etf:'11.9',up:'2026-12-07',memo:'ETF：XRP Insights 集計（発行体の公表値ベース）2026-12-04 時点。スポット6本で約11.7億枚＋指数ETF（BITW）の XRP 分。\n担保：公表値なし（2026-12-07調査）。Fintertech が XRP 担保融資を開始 2026-12-01（LTV30%・法人向け）／Two Prime が担保に追加 2026-11-18／SBI VCトレードは 2027 年開始予定。'};
+/* ETF が持っている XRP：ここだけを書き換えて更新する（手入力・保存はしない。Muse が更新して GitHub に反映） */
+const ETF_XRP={v:1189119574,day:'2026-12-04',src:'XRP Insights（発行体の公表値ベース、米国スポット6本＋BITW）'};
+const LOCK0={coll:'0',up:'2026-12-07',memo:'担保：公表値なし（2026-12-07調査）。Fintertech が XRP 担保融資を開始 2026-12-01（LTV30%・法人向け）／Two Prime が担保に追加 2026-11-18／SBI VCトレードは 2027 年開始予定。'};
 function getLock(){const c=get('lockLedger',null);return Object.assign({},LOCK0,c&&typeof c==='object'?c:{})}
 function renderLock(){
 if(!$('lock'))return;const L=getLock(),OPN=!!($("lock").querySelector("details")||{}).open,cg=state.cg||{},sup=cg.sup,usd=cg.usd,jpy=state.price,xs=state.xsx||{},pool=xs.amm;
 let escv=state.wh&&state.wh.escrow!=null?state.wh.escrow:null,escD=state.wh?state.wh.day:null;
 if(escv==null){const ks=Object.keys(snaps).sort();for(let k=ks.length-1;k>=0;k--){if(snaps[ks[k]].escrow!=null){escv=snaps[ks[k]].escrow;escD=ks[k];break}}}
 const n=v=>{const x=parseFloat(v);return isFinite(x)&&x>=0?x*1e8:null};
-const coll=n(L.coll),etf=n(L.etf);
+const coll=n(L.coll),etf=ETF_XRP.v;/* ETF は保存値を見ず、常にコードの定数 */
 /* 流通量にエスクローが含まれているかを毎回確かめる（流通量＋エスクローが発行上限を超えるなら、含まれている） */
 const escIn=sup!=null&&escv!=null?sup+escv>XRP_MAX*1.001:null;
 const items=[
  {k:'エスクロー（Ripple が預けて鍵をかけた分）',v:escv,src:escv==null?'取れていません':'取得値'+(escD?'（'+esc(escD)+'）':''),c:'var(--sub)'},
  {k:'プール（XRPL の交換プールに入っている分）',v:pool,src:pool==null?'取れていません':'取得値（XRPSCAN）',c:'var(--ok)'},
  {k:'担保に入っている分',v:coll,src:coll==null?'未入力（0として計算）':'台帳の入力値',c:'var(--no)'},
- {k:'ETF が持っている分',v:etf,src:etf==null?'未入力（0として計算）':'台帳の入力値',c:'var(--bad)'}];
+ {k:'ETF が持っている分',v:etf,src:esc(ETF_XRP.day)+'時点・出典：XRP Insights',c:'var(--bad)'}];
 const sum=items.reduce((a,x)=>a+(x.v||0),0);
 const outOfSup=(pool||0)+(coll||0)+(etf||0)+(escIn?(escv||0):0);
 const free=sup!=null?Math.max(0,sup-outOfSup):null;
@@ -1359,12 +1361,11 @@ ${bar}
 <div class="wrap"><table><tr><th>中身</th><th>枚数</th><th>出どころ</th></tr>
 ${items.map(x=>`<tr><td><i class="lg" style="background:${x.c}"></i>${x.k}</td><td>${x.v==null?'—':num(x.v/1e8,2)+'億'}</td><td>${x.src}</td></tr>`).join('')}
 <tr><td><i class="lg" style="background:var(--go)"></i>実際に動く量</td><td>${free==null?'—':num(free/1e8,2)+'億'}</td><td>流通量 − 差し引く分</td></tr></table></div>
-<details${OPN?" open":""}><summary>担保と ETF の枚数を書き換える（手動台帳）</summary>
+<details${OPN?" open":""}><summary>担保の枚数を書き換える（手動台帳）</summary>
 <div class="row"><label>担保に入っている XRP（億枚）<input type="number" step="any" min="0" data-lock="coll" value="${esc(L.coll)}"></label>
-<label>ETF が持っている XRP（億枚）<input type="number" step="any" min="0" data-lock="etf" value="${esc(L.etf)}"></label>
 <label>最終更新<input type="date" data-lock="up" value="${esc(L.up)}"></label></div>
 <label class="sub">出どころのメモ<textarea data-lock="memo" maxlength="400" style="min-height:60px">${esc(L.memo)}</textarea></label>
-<p class="note">ここに入れた数字はこの端末に保存されます。分からない間は空のままで大丈夫です（0として計算し、「未入力」と表示します）。</p></details>
+<p class="note">ここに入れた数字はこの端末に保存されます。分からない間は空のままで大丈夫です（0として計算し、「未入力」と表示します）。ETF の枚数は書き換えられません（${esc(ETF_XRP.day)}時点の確定値 ${num(ETF_XRP.v,0)}枚、出典：${esc(ETF_XRP.src)}。更新はコードの定数で行います）。</p></details>
 <p class="note">差し引き方：${escIn==null?'エスクローか流通量が取れていないため、エスクローは流通量から差し引いていません。':escIn?'今の流通量にはエスクローが含まれているので、エスクローも差し引いています。':'今の流通量（CoinGecko）はエスクローを含まない数字なので、二重に引かないようにエスクローは差し引いていません（合計には含めています）。'}プール・担保・ETF は流通量から差し引いています。流通量の数字は取得値で、発行上限は 1,000億枚（定義）です。</p>`;
 }
 /* ---------- 決済の実需と値段の動き（保存済みの毎日の記録） ---------- */
