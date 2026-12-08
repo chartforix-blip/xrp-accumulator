@@ -9,6 +9,17 @@
     <link>https://stripe.com/blog</link>
     <description>The Stripe Blog</description>
     <item>
+      <title>What 3.13 quadrillion tokens processed on OpenRouter show about the AI economy in 2026</title>
+      <link>https://stripe.com/blog/analyzing-quadrillions-of-tokens-processed-on-openrouter-2026</link>
+      <description>OpenRouter analyzed quadrillions of tokens used across 209 billion requests from December 2025 through November 30, 2026 to track which models people used, what they used them for, and how token prices changed.</description>
+      <enclosure url="https://images.ctfassets.net/fzn2n1nzq965/2RgY7VjArtJEZGRD7oWvqx/2d80ebb093eaf0d3e03bc2be411b976f/openrouter-index.jpg"
+        length="280714"
+        type="image/jpeg"/>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="true">https://stripe.com/blog/analyzing-quadrillions-of-tokens-processed-on-openrouter-2026</guid>
+      <dc:date>2026-12-08T00:00:00+00:00</dc:date>
+    </item>
+    <item>
       <title>Securing internet commerce with post-quantum cryptography (PQC)</title>
       <link>https://stripe.com/blog/pqc</link>
       <description>To balance the urgency of PQC migration with the reliability Stripe users expect, we’re accelerating our rollout of PQC support over the coming weeks. Stripe expects to support post-quantum key exchange algorithms for compatible clients across our customer-facing dashboard and API by December 31, 2026.</description>
@@ -103,17 +114,6 @@
       <pubDate>Mon, 19 Oct 2026 00:00:00 +0000</pubDate>
       <guid isPermaLink="true">https://stripe.com/blog/saas-platform-trends-in-AI-era</guid>
       <dc:date>2026-10-19T00:00:00+00:00</dc:date>
-    </item>
-    <item>
-      <title>New ways for fintechs to move money and expand globally</title>
-      <link>https://stripe.com/blog/new-ways-for-fintechs-to-move-money-and-expand-globally</link>
-      <description>We’re introducing three updates to help fintechs launch products and grow internationally more easily: simpler payout management with Stripe Global Payouts, support for stablecoin cards in more countries, and unified APIs for building global financial products. </description>
-      <enclosure url="https://images.ctfassets.net/fzn2n1nzq965/eKftRVNsIvc86x4rTK06w/9f89d806876c97cb253098c787818baf/Index_image__appears_on_the_blog_index_page_._Specs__1250x1250px_with_padding__2_.png"
-        length="432758"
-        type="image/png"/>
-      <pubDate>Fri, 16 Oct 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="true">https://stripe.com/blog/new-ways-for-fintechs-to-move-money-and-expand-globally</guid>
-      <dc:date>2026-10-16T00:00:00+00:00</dc:date>
     </item>
   </channel>
 </rss>

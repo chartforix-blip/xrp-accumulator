@@ -6,6 +6,27 @@
 <atom:link href="http://www.boj.or.jp/rss/whatsnew.xml?id=1001" rel="self" type="application/rss+xml" />
 <description></description>
 <item>
+<title>バーゼル銀行監督委員会によるプレス・リリースの公表について</title>
+<description></description>
+<pubDate>Tue, 08 Dec 2026 17:00:00 +0900</pubDate>
+<link>http://www.boj.or.jp/finsys/intlact_fs/kisei/kis261208a.htm</link>
+<guid>http://www.boj.or.jp/finsys/intlact_fs/kisei/kis261208a.htm</guid>
+</item>
+<item>
+<title>日本銀行やその役職員の関与を装った不審な連絡・勧誘・ウェブサイト・SNSアカウントなどにご注意ください</title>
+<description></description>
+<pubDate>Tue, 08 Dec 2026 10:00:00 +0900</pubDate>
+<link>http://www.boj.or.jp/about/organization/notice/index.htm</link>
+<guid>http://www.boj.or.jp/about/organization/notice/index.htm</guid>
+</item>
+<item>
+<title>貸出・預金動向（11月）</title>
+<description></description>
+<pubDate>Tue, 08 Dec 2026 08:50:00 +0900</pubDate>
+<link>http://www.boj.or.jp/statistics/dl/depo/kashi/kasi2611.pdf</link>
+<guid>http://www.boj.or.jp/statistics/dl/depo/kashi/kasi2611.pdf</guid>
+</item>
+<item>
 <title>バーゼル銀行監督委員会による市中協議文書「技術的改訂―各種の技術的改訂」の公表について</title>
 <description></description>
 <pubDate>Mon, 07 Dec 2026 17:00:00 +0900</pubDate>
@@ -165,13 +186,6 @@
 <pubDate>Thu, 26 Nov 2026 16:00:00 +0900</pubDate>
 <link>http://www.boj.or.jp/finsys/rfs/rfs261126.pdf</link>
 <guid>http://www.boj.or.jp/finsys/rfs/rfs261126.pdf</guid>
-</item>
-<item>
-<title>【挨拶】田村審議委員「わが国の経済・物価情勢と金融政策」（山梨）</title>
-<description></description>
-<pubDate>Thu, 26 Nov 2026 10:00:00 +0900</pubDate>
-<link>http://www.boj.or.jp/about/press/koen_2026/ko261126a.htm</link>
-<guid>http://www.boj.or.jp/about/press/koen_2026/ko261126a.htm</guid>
 </item>
 <item>
 <title>日本銀行が保有する国債の銘柄別残高</title>
@@ -417,27 +431,6 @@
 <pubDate>Mon, 09 Nov 2026 08:50:00 +0900</pubDate>
 <link>http://www.boj.or.jp/statistics/boj/fm/ope/m_release/2026/ope2610.xlsx</link>
 <guid>http://www.boj.or.jp/statistics/boj/fm/ope/m_release/2026/ope2610.xlsx</guid>
-</item>
-<item>
-<title>（金研ニュースレター）2026年カナダ銀行・フィラデルフィア連銀・日本銀行共催ワークショップ</title>
-<description></description>
-<pubDate>Fri, 06 Nov 2026 16:00:00 +0900</pubDate>
-<link>http://www.boj.or.jp/about/release_2026/rel261106b.htm</link>
-<guid>http://www.boj.or.jp/about/release_2026/rel261106b.htm</guid>
-</item>
-<item>
-<title>金融研究所ディスカッション・ペーパー・シリーズ（E-Series : 英語版）（2026年収録分）</title>
-<description></description>
-<pubDate>Fri, 06 Nov 2026 11:00:00 +0900</pubDate>
-<link>http://www.boj.or.jp/research/imes/dps/dps26_e.htm</link>
-<guid>http://www.boj.or.jp/research/imes/dps/dps26_e.htm</guid>
-</item>
-<item>
-<title>金融研究所ディスカッション・ペーパー・シリーズ（2026年収録分）</title>
-<description></description>
-<pubDate>Fri, 06 Nov 2026 11:00:00 +0900</pubDate>
-<link>http://www.boj.or.jp/research/imes/dps/dps26.htm</link>
-<guid>http://www.boj.or.jp/research/imes/dps/dps26.htm</guid>
 </item>
 </channel>
 </rss>
