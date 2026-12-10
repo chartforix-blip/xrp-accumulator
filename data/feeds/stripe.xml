@@ -9,6 +9,28 @@
     <link>https://stripe.com/blog</link>
     <description>The Stripe Blog</description>
     <item>
+      <title>Launch and grow your business faster with Stripe in Claude Duet</title>
+      <link>https://stripe.com/blog/launch-and-grow-your-business-faster-with-stripe-in-claude-duet</link>
+      <description>Today, we’re expanding what you can delegate to Claude Duet with Stripe so you can build, launch, and run your business faster. Describe what you want to achieve, like building an app, setting up your business’s tax ID, or managing your business finances. Then, let Claude Duet plan and carry out that work for you.</description>
+      <enclosure url="https://images.ctfassets.net/fzn2n1nzq965/5PuFziasclXj5Khyhc9wae/bd0ddc8074f74a90a51b264b0b0c625a/index-9.jpg"
+        length="245088"
+        type="image/jpeg"/>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="true">https://stripe.com/blog/launch-and-grow-your-business-faster-with-stripe-in-claude-duet</guid>
+      <dc:date>2026-12-10T00:00:00+00:00</dc:date>
+    </item>
+    <item>
+      <title>Inside the 100 fastest-growing AI companies on Stripe: Insights from our data</title>
+      <link>https://stripe.com/blog/inside-the-100-fastest-growing-ai-companies-on-stripe-insights-from-our-data</link>
+      <description>To see which products and business models are outpacing the market, we ranked AI companies on Stripe using a composite score that combines year-over-year payment volume growth, recent payment volume growth, and total payment volume. Here’s what sets the fastest-growing AI companies apart.</description>
+      <enclosure url="https://images.ctfassets.net/fzn2n1nzq965/5zGvou6yk2UyuBtYRdDKAy/d4e894a50b9e0f673355874e7a87b0d2/Index.png"
+        length="395370"
+        type="image/png"/>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="true">https://stripe.com/blog/inside-the-100-fastest-growing-ai-companies-on-stripe-insights-from-our-data</guid>
+      <dc:date>2026-12-10T00:00:00+00:00</dc:date>
+    </item>
+    <item>
       <title>What 3.13 quadrillion tokens processed on OpenRouter show about the AI economy in 2026</title>
       <link>https://stripe.com/blog/analyzing-quadrillions-of-tokens-processed-on-openrouter-2026</link>
       <description>OpenRouter analyzed quadrillions of tokens used across 209 billion requests from December 2025 through November 30, 2026 to track which models people used, what they used them for, and how token prices changed.</description>
@@ -92,28 +114,6 @@
       <pubDate>Tue, 27 Oct 2026 00:00:00 +0000</pubDate>
       <guid isPermaLink="true">https://stripe.com/blog/how-the-fastest-growing-enterprises-on-stripe-scale-globally</guid>
       <dc:date>2026-10-27T00:00:00+00:00</dc:date>
-    </item>
-    <item>
-      <title>Trends from Money20/20 2026: The rise of “hidden” financial services </title>
-      <link>https://stripe.com/blog/trends-from-money20-20-2026-the-rise-of-hidden-financial-services</link>
-      <description>As fintech products become increasingly capable, the infrastructure behind them fades into the background. Three trends from Money20/20 show how stablecoins, agents, and always-on money are changing financial services. </description>
-      <enclosure url="https://images.ctfassets.net/fzn2n1nzq965/E9ooMiF7naLlOUr4gwWaz/c585d798f67d5126c04aa475213241af/Index_image-1.png"
-        length="486039"
-        type="image/png"/>
-      <pubDate>Thu, 22 Oct 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="true">https://stripe.com/blog/trends-from-money20-20-2026-the-rise-of-hidden-financial-services</guid>
-      <dc:date>2026-10-22T00:00:00+00:00</dc:date>
-    </item>
-    <item>
-      <title>Stripe survey: Four trends reshaping how SaaS platforms compete in the AI era</title>
-      <link>https://stripe.com/blog/saas-platform-trends-in-AI-era</link>
-      <description>AI is creating more SaaS competition, and platforms are feeling the pressure. A Stripe survey of 200 platform leaders shows how they plan to evolve pricing, grow revenue, and retain customers.</description>
-      <enclosure url="https://images.ctfassets.net/fzn2n1nzq965/3PIdC4MKe2BXnn4EY4vVNk/d461ea6886dd076a35f1313419f19f4d/4_ways_SaaS_platforms_are_evolving_in_the_age_of_AI_-_INDEX.png"
-        length="392431"
-        type="image/png"/>
-      <pubDate>Mon, 19 Oct 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="true">https://stripe.com/blog/saas-platform-trends-in-AI-era</guid>
-      <dc:date>2026-10-19T00:00:00+00:00</dc:date>
     </item>
   </channel>
 </rss>
