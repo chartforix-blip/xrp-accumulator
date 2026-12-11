@@ -4,7 +4,7 @@
 	<cf:treatAs>list</cf:treatAs>
 
                                 <generator>Rhythmyx</generator>
-		<pubdate>10 Dec 2026 11:56:21 -0500</pubdate>
+		<pubdate>10 Dec 2026 18:16:35 -0500</pubdate>
 <title>OCC News</title>
 <description></description>
 <link>/rss/occ_news.xml?utm_source=RSS_feed&amp;utm_medium=RSS</link>
@@ -19,6 +19,20 @@
 <geography></geography>
 <webmaster>webmaster@occ.treas.gov</webmaster>
 <item>
+		<title>Comptroller Gould Issues Statement at Financial Stability Oversight Council Meeting</title>
+		<description>Comptroller of the Currency Jonathan V. Gould issued the following statement today at the Financial Stability Oversight Council (FSOC) meeting about nonbank designations.</description>
+			<pubDate>10 Dec 2026 18:00:00 -0500</pubDate>
+		<link>https://www.occ.gov/news-issuances/news-releases/2026/nr-occ-2026-114.html</link>
+		<author>Office of the Comptroller of the Currency</author>			
+		<category>		    		
+									
+			
+												FSOC Statements
+		
+</category>
+		<source url="https://www.occ.gov">Office of the Comptroller of the Currency</source>
+</item>
+   <item>
 		<title>Comptroller Gould Statement on Modernizing the Regulatory Capital Framework </title>
 		<description>Comptroller Gould Statement on Modernizing the Regulatory Capital Framework 
 
@@ -142,20 +156,6 @@ WASHINGTON - Comptroller of the Currency Jonathan V. Gould issued the following 
 									
 			
 																																				Appraisals, Credit, Mortgage Banking / Residential Lending, Retail Credit
-		
-</category>
-		<source url="https://www.occ.gov">Office of the Comptroller of the Currency</source>
-</item>
-   <item>
-		<title>OCC Announces Enforcement Actions for November 2026</title>
-		<description>The Office of the Comptroller of the Currency (OCC) today released enforcement actions for November 2026.</description>
-			<pubDate>24 Nov 2026 16:00:00 -0500</pubDate>
-		<link>https://www.occ.gov/news-issuances/news-releases/2026/nr-occ-2026-104.html</link>
-		<author>Office of the Comptroller of the Currency</author>			
-		<category>		    		
-									
-			
-												Enforcement Actions
 		
 </category>
 		<source url="https://www.occ.gov">Office of the Comptroller of the Currency</source>
