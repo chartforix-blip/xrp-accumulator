@@ -816,22 +816,169 @@ ${[[-2,'−2 かなり悪い'],[-1,'−1 少し悪い'],[0,'±0 ふつう'],[1,'
 }
 
 /* ===== Panel 10: ニュース ===== */
+const JA={
+'ripple-and-waterorg-deepen-partnership-to-drive-global-access-to-safe-water':'リップルと Water.org、安全な水を世界に届ける提携を深める',
+'ripple-reports-banner-year-approaching-900m-product-revenue-run-rate-signs-multi-solution-partnerships':'リップル、好調な1年を報告：製品の売上が年換算で9億ドルに近づく',
+'ripple-expands-collaboration-with-bny-across-custody-and-tokenized-trade-finance':'リップル、BNY との協力を拡大：預かりと、トークン化した貿易金融',
+'ripple-and-coinbase-partner-to-expand-access-to-rlusd':'リップルと Coinbase、RLUSD を使える場を広げる提携',
+'c2fo-and-ripple-partner-to-modernize-trade-finance-using-the-xrp-ledger':'C2FO とリップル、XRP Ledger で貿易金融を新しくする提携',
+'ripple-and-robinhood-partner-to-power-the-next-generation-of-finance':'リップルと Robinhood、次の世代の金融に向けて提携',
+'ripple-receives-final-occ-approval-to-establish-national-trust-bank':'リップル、米国の信託銀行の設立について OCC の最終承認を取得',
+'ripple-treasury-introduces-always-on-corporate-treasury-platform-to-modernize-corporate-cash-management':'Ripple Treasury、24時間動く企業の資金管理の仕組みを発表',
+'aviva-investors-expands-its-tokenised-offering-with-the-launch-of-a-sterling-liquidity-fund-tokenised-share-class':'Aviva Investors、ポンド建ての流動性ファンドのトークン化を開始',
+'ripple-launches-support-for-institutions-to-access-real-world-asset-perpetual-swaps':'リップル、機関投資家向けに実物資産の無期限先物の取り扱いを開始',
+'drivewealth-and-ripple-partner-to-bring-institutional-digital-asset-infrastructure-to-global-investing':'DriveWealth とリップル、機関向けのデジタル資産の基盤で提携',
+'ripple-and-meritz-securities-partner-to-bring-institutional-custody-and-tokenization-to-korea-s-capital-markets':'リップルとメリッツ証券、韓国の資本市場で預かりとトークン化の提携',
+'standard-chartered-launches-rlusd-custody-and-joins-planned-collateral-integration-with-ripple-and-lmax-group':'Standard Chartered、RLUSD の預かりを開始：リップル・LMAX との担保の連携の計画に参加',
+'ripple-and-brevan-howard-deepen-relationship':'リップルと Brevan Howard、関係を深める',
+'csdbr-and-ripple-use-the-xrpl-blockchain-to-expand-brazils-financial-market-infrastructure':'CSD BR とリップル、XRPL でブラジルの金融市場の基盤を広げる',
+'ripple-treasury-brings-industry-s-first-governed-ai-for-enterprise-treasury':'Ripple Treasury、企業の資金管理に、管理された AI を導入',
+'ripple-prime-launches-delta-one-business-expanding-equity-derivatives-capabilities-for-institutional-clients':'Ripple Prime、株のデリバティブ（デルタワン）の事業を開始',
+'ripple-and-jeonbuk-bank-partner-to-modernize-cross-border-payments-for-korea-s-regional-banking-sector':'リップルと全北銀行、韓国の地方銀行の国際送金を新しくする提携',
+'ripple-prime-closes-275-million-senior-notes-offering':'Ripple Prime、2.75億ドルの社債の発行を完了',
+'ripple-strengthens-digital-capital-markets-infrastructure-with-investments-in-zilo-and-licuido':'リップル、Zilo と Licuido に出資：デジタルの資本市場の基盤を強化',
+'ripple-receives-full-eu-mica-casp-license':'リップル、EU の MiCA の正式な免許を取得',
+'ripple-and-sbi-group-partner-to-launch-ripple-usd-in-japan':'リップルと SBI グループ、日本で RLUSD を始める提携',
+'ripple-secures-preliminary-MiCA-CASP-license':'リップル、EU の MiCA の仮の免許を取得',
+'ripple-and-bitso-expand-partnership':'リップルと Bitso、提携を拡大',
+'ripple-expands-washington-dc-presence':'リップル、ワシントン DC の拠点を拡大',
+'new-partnerships-bring-rlusd-to-turkiye':'新しい提携で、RLUSD がトルコへ',
+'ripple-prime-partners-with-edx-to-bridge-institutional-access-to-digital-asset-liquidity':'Ripple Prime、EDX と提携：機関投資家がデジタル資産の流動性を使いやすく',
+'ripple-prime-secures-usd200-million-debt-facility-from-neuberger-specialty-finance-to-expand-capacity':'Ripple Prime、Neuberger から2億ドルの借入枠を確保',
+'ripple-reinforces-commitment-to-the-middle-east-with-expanded-presence-in-the-uae':'リップル、UAE の拠点を拡大して中東への取り組みを強化',
+'ripple-partners-with-kbank-to-deploy-scalable-digital-asset-wallet-infrastructure-through-ripple-custody':'リップル、KBank と提携：Ripple Custody でデジタル資産のウォレットの基盤を提供',
+'ripple-and-kyobo-life-insurance-partner-to-pioneer-korea-s-first-tokenised-government-bond-settlement-on-blockchain':'リップルと教保生命、韓国で初めての、トークン化した国債の決済に取り組む',
+'ripple-treasury-launches-the-first-treasury-management-system-tms-with-native-digital-asset-capabilities':'Ripple Treasury、デジタル資産に対応した資金管理システムを開始',
+'ripple-joins-monetary-authority-of-singapore-s-bloom-initiative-and-partners-with-unloq-to-advance-programmable-settlement-infrastructure-in-trade-finance':'リップル、シンガポール金融管理局の BLOOM に参加：貿易金融の決済の基盤で Unloq と提携',
+'ripple-deepens-commitment-to-brazil-with-expanded-payments-offering-growing-customer-momentum-and-vasp-license-application':'リップル、ブラジルで決済を拡大し、VASP の免許を申請',
+'ripple-to-secure-australian-financial-services-license-expanding-payments-offering-across-apac':'リップル、オーストラリアの金融サービス免許を取得へ：アジア太平洋で決済を拡大',
+'ripple-redefines-payments-with-end-to-end-stablecoin-platform-and-global-customer-momentum':'リップル、ステーブルコインで送金を一貫して扱う仕組みを発表：顧客が世界で増加',
+'aviva-investors-seeks-to-tokenise-products-on-the-xrp-ledger-in-collaboration-with-ripple':'Aviva Investors、リップルと協力して XRP Ledger で商品のトークン化を目指す',
+'ripple-accelerates-institutional-custody-adoption-with-security-compliance-and-staking-capabilities':'リップル、機関向けの預かりを強化：セキュリティ・法令対応・ステーキングの機能',
+'ripple-announces-support-for-hyperliquid-expanding-institutional-access-to-onchain-liquidity':'リップル、Hyperliquid に対応：機関投資家がチェーン上の流動性を使えるように',
+'ripple-receives-full-eu-electronic-money-institution-license-in-luxembourg':'リップル、ルクセンブルクで EU の電子マネー機関の正式な免許を取得',
+'ripple-expands-european-regulatory-footprint-with-preliminary-emi-approval-in-luxembourg':'リップル、ルクセンブルクで電子マネー機関の仮の承認を取得',
+'ripple-receives-fca-permissions-to-scale-ripple-payments-in-the-uk':'リップル、英国 FCA の許可を取得：英国で Ripple Payments を拡大',
+'ripple-expands-partnership-with-tjm-to-enhance-institutional-trade-execution-and-clearing-services':'リップル、TJM との提携を拡大：機関向けの売買の執行と清算を強化',
+'ripple-payments-sees-first-european-bank-adoption-with-amina-bank':'Ripple Payments、欧州の銀行で初めて AMINA Bank が採用',
+'ripple-secures-federal-approval-to-establish-national-trust-bank':'リップル、米国の信託銀行の設立について連邦の承認を取得',
+'tech-against-scams-coalition-launches-scamberry-pie-to-spark-holiday-conversations-about-online-safety':'詐欺対策の団体、ネットの安全を話し合う取り組みを開始',
+'redotpay-integrates-ripple-payments-to-extend-stablecoin-reach-and-launches-send-crypto-receive-ngn':'RedotPay、Ripple Payments を導入：ステーブルコインの送金を拡大',
+'ripple-expands-scope-of-payment-activities-in-singapore-for-its-major-payment-institution-license':'リップル、シンガポールの決済の免許で扱える範囲を拡大',
+'rlusd-recognized-as-accepted-fiat-referenced-token-for-use-within-abu-dhabis-adgm':'RLUSD、アブダビの ADGM で使える通貨連動トークンとして認められる',
+'ripple-teams-up-with-mastercard-webbank-and-gemini':'リップル、Mastercard・WebBank・Gemini と協力'};
+const TN={bank:'銀行免許・許可',pay:'決済・送金',multi:'マルチチェーン',inst:'機関投資家・担保',rwa:'トークン化',rlusd:'RLUSD',ai:'AI エージェント',xrp:'XRP・XRPL',other:'その他'};
+const R_HEAD=['この分野の発表','計画・方針の発表','提携・申請の発表','許可・契約・買収の成立','サービスの開始・拡大','数字の公表'];
+const STN=['','構想・計画','提携・申請','許可・契約の成立','稼働','数字の公表'];
+const XS={d:['直接','go'],i:['間接','okc'],f:['遠い','no']};
+const XI={
+'ripple-and-waterorg-deepen-partnership-to-drive-global-access-to-safe-water':['f','社会貢献の取り組みで、XRP の需要につながる経路はほぼありません。'],
+'ripple-reports-banner-year-approaching-900m-product-revenue-run-rate-signs-multi-solution-partnerships':['i','会社の売上が伸びると、決済・預かり・担保の事業を広げる力が増えます。それぞれの事業で XRPL と XRP が使われる分だけ効きます。売上のうち XRP が関わる割合は出ていません。'],
+'ripple-expands-collaboration-with-bny-across-custody-and-tokenized-trade-finance':['i','大手の信託銀行が預かりとトークン化で組むと、機関投資家が XRP と XRPL の資産を持つ時の受け皿が広がります。貿易金融の決済が XRPL の上で行われれば、手数料・準備金・交換の橋として XRP が使われます。'],
+'ripple-and-coinbase-partner-to-expand-access-to-rlusd':['i','RLUSD が XRPL の上で配られる分は、持つ人ごとに XRP の準備金が要り、RLUSD と XRP を交換するプールにも XRP が置かれます。イーサリアムや Base の上で配られる分は、XRP を使いません。どのチェーンで増えるかが分かれ目です。'],
+'c2fo-and-ripple-partner-to-modernize-trade-finance-using-the-xrp-ledger':['d','貿易金融の決済を XRP Ledger の上で行う発表です。取引のたびに手数料として XRP が焼かれ、参加する会社の口座に XRP の準備金が要ります。通貨の交換が入れば、XRP が橋として使われます。量は取引の規模しだいです。'],
+'ripple-and-robinhood-partner-to-power-the-next-generation-of-finance':['i','個人投資家の多い証券会社と組むと、XRP と RLUSD を扱う窓口が増えます。Robinhood は XRP を大量に預かっている会社なので、XRPL の上のサービスにつながれば、XRP の使い道が増えます。'],
+'ripple-receives-final-occ-approval-to-establish-national-trust-bank':['i','連邦の免許を持つ信託銀行ができると、規制を受ける金融機関が、XRP と RLUSD をリップル社に預けやすくなります。預けられた XRP が担保や貸し借りに使われるようになると、市場に出る量が減ります。開業と預かり額が次の確認点です。'],
+'ripple-treasury-introduces-always-on-corporate-treasury-platform-to-modernize-corporate-cash-management':['i','企業の資金管理の中に、RLUSD と XRP を動かす道ができます。企業が24時間の送金に XRPL を使えば、手数料と交換の橋で XRP が使われます。初めは法定通貨とステーブルコインが中心になる見込みです。'],
+'aviva-investors-expands-its-tokenised-offering-with-the-launch-of-a-sterling-liquidity-fund-tokenised-share-class':['d','ファンドを XRPL の上でトークンにする取り組みです。発行する側と持つ側の口座に XRP の準備金が要り、売買や決済のたびに XRP が焼かれます。XRPL の取引所で売買されれば、XRP が交換の橋になります。'],
+'ripple-launches-support-for-institutions-to-access-real-world-asset-perpetual-swaps':['i','機関投資家が Ripple Prime を通して取引する商品が増えます。取引の担保に XRP が使えるようになるほど、XRP を持ったまま運用する理由が増えます。この商品そのものは XRP を使いません。'],
+'drivewealth-and-ripple-partner-to-bring-institutional-digital-asset-infrastructure-to-global-investing':['i','証券会社向けの基盤に、デジタル資産の預かりと売買が入ります。その先の証券会社が XRP を扱えば、買い手の窓口が増えます。'],
+'ripple-and-meritz-securities-partner-to-bring-institutional-custody-and-tokenization-to-korea-s-capital-markets':['i','韓国は XRP の保有が多い国です。証券会社が預かりとトークン化を始めると、機関が XRP を持つ受け皿ができ、XRPL の上で証券を発行する道も開きます。'],
+'standard-chartered-launches-rlusd-custody-and-joins-planned-collateral-integration-with-ripple-and-lmax-group':['i','大手銀行が RLUSD を預かり、担保に使う計画に入りました。同じ担保の仕組みに XRP が加われば、XRP を売らずに資金を借りられるようになり、市場に出る XRP が減ります。今は RLUSD が対象で、計画の段階です。'],
+'ripple-and-brevan-howard-deepen-relationship':['i','大手の運用会社との関係が深まると、機関投資家の資金が XRP と XRPL の商品に入る道が太くなります。具体的な金額は出ていません。'],
+'csdbr-and-ripple-use-the-xrpl-blockchain-to-expand-brazils-financial-market-infrastructure':['d','ブラジルの証券保管機関が XRPL を使います。記録や照会の取引が XRPL に乗るたびに、XRP が手数料として焼かれます。XRPL が国の金融の基盤に組み込まれる例として、ほかの国への広がりにもつながります。'],
+'ripple-treasury-brings-industry-s-first-governed-ai-for-enterprise-treasury':['i','AI が企業の資金の動かし方を提案する機能です。AI が24時間の送金を選ぶようになると、XRPL を通る送金が増える道ができます。今は人が承認する形で、XRPL との結びつきは書かれていません。'],
+'ripple-prime-launches-delta-one-business-expanding-equity-derivatives-capabilities-for-institutional-clients':['i','Ripple Prime の取り扱いが株のデリバティブに広がります。顧客が増え、担保に XRP を使えるようになるほど、XRP を持つ理由が増えます。この事業そのものは XRP を使いません。'],
+'ripple-and-jeonbuk-bank-partner-to-modernize-cross-border-payments-for-korea-s-regional-banking-sector':['i','銀行の国際送金にリップル社の仕組みが入ります。送金で XRP を橋に使う場合は、送るたびに XRP の売買が起き、流動性として XRP が置かれます。ステーブルコインで送る場合は、XRPL の上なら手数料と準備金で効きます。'],
+'ripple-prime-closes-275-million-senior-notes-offering':['i','Ripple Prime が事業を広げる資金を得ました。顧客に貸せる枠が増えると、XRP を担保にした貸し付けも広げやすくなります。'],
+'ripple-strengthens-digital-capital-markets-infrastructure-with-investments-in-zilo-and-licuido':['i','資本市場の基盤の会社への出資です。出資先の仕組みが XRPL につながれば、証券の発行と決済で XRP が使われます。今は出資の段階です。'],
+'ripple-receives-full-eu-mica-casp-license':['i','EU 全体で、暗号資産のサービスを正式に出せるようになります。銀行や企業に、XRP を使う送金と預かりを売れる国が増えます。使われるかどうかは、これからの契約しだいです。'],
+'ripple-and-sbi-group-partner-to-launch-ripple-usd-in-japan':['i','SBI は XRP を多く持ち、XRP を使う送金も行っている会社です。日本で RLUSD が XRPL の上で配られれば、XRP の準備金と、RLUSD と XRP を交換する流動性が要ります。日本の利用者にとって、XRPL を使う入口が増えます。'],
+'ripple-secures-preliminary-MiCA-CASP-license':['i','EU の免許の前の段階です。正式な免許につながり、EU で XRP を使うサービスを出す土台になります。'],
+'ripple-and-bitso-expand-partnership':['i','Bitso は、XRP を橋に使う中南米向けの送金で組んできた相手です。提携が広がると、XRP を通る送金の額が増える道があります。額は公表されていません。'],
+'ripple-expands-washington-dc-presence':['f','政策に関わる拠点の拡大です。XRP の扱いを決める法律づくりに働きかける力になりますが、需要に直接はつながりません。'],
+'new-partnerships-bring-rlusd-to-turkiye':['i','RLUSD を使える国が増えます。XRPL の上で配られる分は、XRP の準備金と交換の流動性が要ります。'],
+'ripple-prime-partners-with-edx-to-bridge-institutional-access-to-digital-asset-liquidity':['i','機関投資家が XRP などを売買する場所とつながります。売買しやすくなるほど、機関が XRP を持ちやすくなります。'],
+'ripple-prime-secures-usd200-million-debt-facility-from-neuberger-specialty-finance-to-expand-capacity':['i','Ripple Prime が顧客に貸せる資金が増えます。XRP を担保にした貸し付けを広げる余力になります。'],
+'ripple-reinforces-commitment-to-the-middle-east-with-expanded-presence-in-the-uae':['i','中東は、XRP を使う送金の相手が多い地域です。拠点が広がると、送金と預かりの契約を取りやすくなります。'],
+'ripple-partners-with-kbank-to-deploy-scalable-digital-asset-wallet-infrastructure-through-ripple-custody':['i','韓国の銀行が、リップル社の預かりの仕組みでウォレットを出します。銀行の利用者が XRP と XRPL の資産を持つ受け皿になります。'],
+'ripple-and-kyobo-life-insurance-partner-to-pioneer-korea-s-first-tokenised-government-bond-settlement-on-blockchain':['i','国債の決済をブロックチェーンで行う試みです。XRPL の上で行われれば、決済のたびに XRP が焼かれ、参加者に準備金が要ります。どのチェーンで行うかが確認点です。'],
+'ripple-treasury-launches-the-first-treasury-management-system-tms-with-native-digital-asset-capabilities':['i','企業の資金管理のソフトで、デジタル資産を直接扱えるようになります。企業が XRP と RLUSD を持って動かす入口になります。'],
+'ripple-joins-monetary-authority-of-singapore-s-bloom-initiative-and-partners-with-unloq-to-advance-programmable-settlement-infrastructure-in-trade-finance':['i','シンガポールの当局の取り組みに入り、貿易金融の決済の基盤を作ります。RLUSD と XRPL が決済に使われれば、XRP の手数料・準備金・交換の橋として効きます。'],
+'ripple-deepens-commitment-to-brazil-with-expanded-payments-offering-growing-customer-momentum-and-vasp-license-application':['i','ブラジルは、XRP を橋に使う送金が行われてきた国です。免許が取れて決済が広がると、XRP を通る送金が増える道があります。'],
+'ripple-to-secure-australian-financial-services-license-expanding-payments-offering-across-apac':['i','アジア太平洋で決済を広げる免許です。XRP を橋に使う送金を出せる国が増えます。'],
+'ripple-redefines-payments-with-end-to-end-stablecoin-platform-and-global-customer-momentum':['i','送金の中心をステーブルコインに置く仕組みです。XRPL の上で動く分は、手数料と準備金で XRP を使い、通貨の交換では XRP が橋になります。XRP をはさまない送金が増える面もあります。'],
+'aviva-investors-seeks-to-tokenise-products-on-the-xrp-ledger-in-collaboration-with-ripple':['d','運用会社が XRP Ledger の上で商品をトークンにします。発行・保有・売買のたびに、XRP の準備金と手数料が要ります。'],
+'ripple-accelerates-institutional-custody-adoption-with-security-compliance-and-staking-capabilities':['i','機関向けの預かりの機能が増えます。機関が XRP を安全に持てる受け皿が広がり、預けた資産を運用に回す道もできます。'],
+'ripple-announces-support-for-hyperliquid-expanding-institutional-access-to-onchain-liquidity':['i','機関投資家が、チェーンの上の取引の場を使えるようになります。XRP を担保や取引の対象として使える場が増えれば、XRP を持つ理由が増えます。'],
+'ripple-receives-full-eu-electronic-money-institution-license-in-luxembourg':['i','EU でお金を預かって送る免許です。RLUSD と XRP を使う送金を、EU の企業に正式に出せます。'],
+'ripple-expands-european-regulatory-footprint-with-preliminary-emi-approval-in-luxembourg':['i','EU の送金の免許の前の段階です。正式な免許につながり、XRP を使う送金を出す土台になります。'],
+'ripple-receives-fca-permissions-to-scale-ripple-payments-in-the-uk':['i','英国で決済を広げる許可です。リップル社の送金は XRP を橋に使えるので、英国の企業の送金に XRP が入る道ができます。'],
+'ripple-expands-partnership-with-tjm-to-enhance-institutional-trade-execution-and-clearing-services':['i','機関向けの売買の執行と清算が強くなります。Ripple Prime の顧客が増えるほど、XRP の売買と担保の利用が増える道があります。'],
+'ripple-payments-sees-first-european-bank-adoption-with-amina-bank':['i','欧州の銀行が、リップル社の送金を初めて採用しました。銀行の送金に XRPL が入り、XRP を橋に使う道ができます。'],
+'ripple-secures-federal-approval-to-establish-national-trust-bank':['i','信託銀行の設立に向けた連邦の承認です。最終承認につながり、金融機関が XRP と RLUSD を預ける受け皿になります。'],
+'tech-against-scams-coalition-launches-scamberry-pie-to-spark-holiday-conversations-about-online-safety':['f','詐欺対策の取り組みで、XRP の需要につながる経路はほぼありません。'],
+'redotpay-integrates-ripple-payments-to-extend-stablecoin-reach-and-launches-send-crypto-receive-ngn':['i','支払いのサービスが、リップル社の送金を組み込みます。暗号資産で送って現地の通貨で受け取る流れに XRPL が入れば、XRP の手数料と交換の橋で効きます。'],
+'ripple-expands-scope-of-payment-activities-in-singapore-for-its-major-payment-institution-license':['i','シンガポールで出せる決済の範囲が広がります。XRP を橋に使う送金を、アジアの企業に出しやすくなります。'],
+'rlusd-recognized-as-accepted-fiat-referenced-token-for-use-within-abu-dhabis-adgm':['i','アブダビの金融の特区で、RLUSD が使えるようになります。XRPL の上で使われる分は、XRP の準備金と交換の流動性が要ります。'],
+'ripple-teams-up-with-mastercard-webbank-and-gemini':['d','カードの決済の清算に、XRPL の上の RLUSD を使う試みです。清算の取引のたびに XRP が焼かれます。カードの大きな流れが XRPL に乗れば、XRPL の利用が大きく増えます。今は試験の段階です。']};
+const R_WHAT=['','リップル社が、この分野の計画・方針を発表しました。','提携または申請の発表です。稼働や数字は、まだ出ていません。','許可・契約・買収が成立したという発表です。事業を始める土台ができました。','サービスの開始・拡大の発表です。実際に使える状態になりました。','数字（売上・処理額・残高など）を公表した発表です。'];
+const R_IMP={bank:'免許や許可がある国では、銀行や機関投資家が取引の相手にしやすくなります。決済と預かりの市場を取る土台です。次は、開業や預かり額の数字が出るかを見ます。',
+ pay:'企業間の送金の市場に関わります。ステーブルコインを使う分は、今 約2,260億ドルで、2030年に 5,000億〜1兆ドルの予測があります。取り分が広がるかを見ます。',
+ rlusd:'ステーブルコインの市場の中で、RLUSD の割合を上げる動きです。市場と RLUSD の発行額は「予測」のタブで毎日更新しています。',
+ inst:'機関投資家の預かり・担保・売買の市場に関わります。担保に XRP が使われるようになると、預けられて動かない XRP が増えます。',
+ rwa:'資産のトークン化の市場に関わります。今 約388億ドルで、2030年に 1〜4兆ドルの予測があります。試験から本番に進むかを見ます。',
+ multi:'ほかのチェーンでの利用を広げる動きです。ブリッジの市場は頭打ちの傾向があるので、預けられた XRP の量が増えるかを見ます。',
+ ai:'AI が自動で支払う市場は、今はとても小さく、伸びの幅が大きい分野です。実際の支払いの量が公表されるかを見ます。',
+ xrp:'XRPL と XRP そのものの機能・利用に関わる動きです。XRP の需要に、いちばん直接つながります。',
+ other:'事業の市場への影響は小さい発表です（社会貢献・人事・拠点など）。'};
+const XPATH={
+ bank:['i','免許や許可が出ると、その国で XRP を使う送金・預かりを正式に出せます。金融機関が XRP を預けて運用する受け皿にもなります。効くための条件は、取った免許の上で、実際に XRP を使う契約が増えることです。'],
+ pay:['i','リップル社の送金は、XRP を橋に使えます。その場合は、送るたびに XRP の売買が起き、流動性として XRP が置かれます。ステーブルコインで送る場合も、XRPL の上なら手数料と準備金で XRP を使います。'],
+ rlusd:['i','RLUSD が XRPL の上で増える分は、持つ人ごとに XRP の準備金が要り、RLUSD と XRP を交換するプールにも XRP が置かれます。ほかのチェーンで増える分は、XRP を使いません。'],
+ inst:['i','機関投資家が XRP を預けて、担保や運用に回せる場が広がります。担保に入った XRP は市場に出ないので、量への効きが大きい経路です。'],
+ rwa:['d','XRPL の上で資産を発行・保有・売買するたびに、XRP の準備金と手数料が要ります。XRPL の取引所で売買されれば、XRP が交換の橋になります。'],
+ multi:['i','XRP と RLUSD がほかのチェーンで使えるようになると、XRP を預けて使う場が増えます。ほかのチェーンに預けられた XRP は、市場に出ません。'],
+ ai:['i','AI が自動で支払う時に XRPL が選ばれれば、少額の取引が大量に起き、手数料として XRP が焼かれます。XRP そのもので払う場合は、支払いのための XRP が要ります。'],
+ xrp:['d','XRP と XRPL そのものの機能・利用の発表です。XRP の需要に、いちばん直接つながります。'],
+ other:['f','事業の中心ではない発表で、XRP の需要につながる経路は遠いです。']};
+function ruleNews(s,d){
+ const th=/water|charit|donat|pledge|nonprofit|appoint|board-of|presence|office|hub|accelerator|university|scam/.test(s)?'other':/rlusd|ripple-usd|rippleusd|stablecoin/.test(s)?'rlusd':/tokeni[sz]|real-world-asset|money-market|mmf|treasur(y-bills|ies)|government-bond|liquidity-fund|private-credit|capital-markets/.test(s)?'rwa':/occ|trust-bank|licen[sc]e|mica|emi-|fca|permissions|approval|vasp|charter|dfsa|adgm/.test(s)?'bank':/custody|prime|collateral|institution|brokerage|derivatives|perpetual|brevan|clearing|staking/.test(s)?'inst':/payment|cross-border|remittance|treasury|trade-finance|settlement/.test(s)?'pay':/bridge|evm|cross-chain|multichain|wormhole|axelar|chainlink|hyperliquid/.test(s)?'multi':/(^|-)ai(-|$)|agent/.test(s)?'ai':/xrp/.test(s)?'xrp':'other';
+ const st=/reports|surpass|milestone|record|billion|million/.test(s)?5:/launch|introduc|live|available|expands|rolls-out|integrat|opens/.test(s)?4:/receives|secures|approval|licen[sc]e|granted|acquires|completes|closes/.test(s)?3:/partner|collaborat|joins|plans|seeks|applies|selects/.test(s)?2:1;
+ const xm=/xrp/.test(s),X=XI[s]||(xm&&th!=='other'?['d',XPATH[th][1]]:XPATH[th]);
+ return {s,d,ai:true,rule:true,ja:'',th,st:th==='other'?0:st,xm,xs:X[0],what:th==='other'?'事業の中心ではない分野の発表です。':R_WHAT[st],impact:R_IMP[th],xrp:X[1]}}
 function renderNews(){
- if(!$('s-news'))return;const news=state.news;
- if(!news||!news.length){$('s-news').innerHTML='<h2>ニュース</h2><p class="sub">読み込み中…</p>';return}
- const thTag={inst:'機関',xrp:'XRPL機能',bank:'銀行免許',pay:'決済',multi:'ブリッジ',rwa:'RWA',rlusd:'RLUSD',ai:'AI',other:'その他'};
- const items=news.slice(0,20);
+ if(!$('s-news'))return;
+ const dm=new Map((state.news||[]).map(n=>[n.s,n]));
+ const DEEP=window.DEEP||{},cl=(v,n)=>String(v||'').slice(0,n);
+ const N=(state.press||PRESS0).filter(x=>!/-(ja|ko|kr|pt)$|^ripple-(reforca|lanca)-/.test(x.s)).slice(0,40).map(x=>{const a=dm.get(x.s);if(a&&a.ai)return a;
+  const r=ruleNews(x.s,x.d||(a&&a.d)||''),D=DEEP[x.s];
+  if(D&&typeof D==='object'){
+   if(D.what)r.what=cl(D.what,400);if(D.impact)r.impact=cl(D.impact,700);if(D.xrp)r.xrp=cl(D.xrp,600);if(D.watch)r.watch=cl(D.watch,200);
+   if(D.t&&!JA[x.s])r.ja=cl(D.t,60);if(XS[D.xs])r.xs=D.xs;if(TN[D.th])r.th=D.th;if(isFinite(D.st))r.st=Math.max(0,Math.min(5,Math.round(+D.st)));if(/^\d{4}-\d\d-\d\d$/.test(D.d||''))r.d=r.d||D.d;r.deep=D.src!=='未読'}
+  return r});
+ const EX=(Array.isArray(window.EXTRA)?window.EXTRA:[]).filter(e=>e&&typeof e==='object'&&/^\d{4}-\d\d-\d\d$/.test(e.d||'')&&/^https:\/\//.test(e.url||'')&&e.what).slice(0,60)
+  .map(e=>({s:'x-'+cl(e.id,70),d:e.d,ai:true,deep:true,ext:true,src:cl(e.src,40),url:cl(e.url,500),ja:cl(e.t,60)||'（題名なし）',th:TN[e.th]?e.th:'other',st:isFinite(e.st)?Math.max(0,Math.min(5,Math.round(+e.st))):0,what:cl(e.what,400),xrp:cl(e.xrp,600)}))
+  .sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0);
+ for(const e of EX){let i=N.findIndex(n=>n.d&&n.d<e.d);if(i<0)i=N.length;N.splice(i,0,e)}
+ state.newsAll=N;
+ const items=N.slice(0,20);
+ if(!items.length){$('s-news').innerHTML='<h2>ニュース</h2><p class="sub">読み込み中…</p>';return}
  $('s-news').innerHTML=`<h2>ニュース</h2>
-${items.map(n=>`<div class="nc">
+${items.map(n=>{const ja=n.ja||JA[n.s]||'',en=esc(n.s.replace(/-/g,' ').replace(/^./,c=>c.toUpperCase()));
+ const title=ja?esc(ja):`【${TN[n.th]||'その他'}】${R_HEAD[n.st||0]}<div class="note" style="font-weight:400">原題：${en}</div>`;
+ return `<div class="nc">
  <div class="chips">
-  <span class="badge ok">${esc(thTag[n.th]||n.th)}</span>
+  <span class="badge ok">${esc(TN[n.th]||'その他')}</span>
   ${n.d?`<span class="badge sub">${esc(n.d)}</span>`:''}
-  ${n.st>=4?'<span class="badge go">注目</span>':''}
+  ${n.ext?`<span class="badge sub">${esc(n.src||'外部')}</span>`:''}
+  ${n.st?`<span class="badge ${n.st>=4?'go':'sub'}">段階${n.st}：${STN[n.st]||''}</span>`:''}
  </div>
- <h4>${esc(n.ja||n.s)}</h4>
+ <h4>${title}</h4>
  ${n.what?`<p class="note">${esc(n.what)}</p>`:''}
  ${n.xrp?`<p class="note" style="color:var(--acc)">${esc(n.xrp)}</p>`:''}
-</div>`).join('')}`;
+ <p class="note"><a href="${n.ext?esc(n.url):'https://ripple.com/ripple-press/'+esc(n.s)+'/'}" target="_blank" rel="noopener">${n.ext?'元の記事を読む':'公式の原文を読む'}</a></p>
+</div>`}).join('')}`;
 }
 
 /* ===== Panel 11: 記録・履歴 ===== */
