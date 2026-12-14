@@ -9,6 +9,17 @@
     <link>https://stripe.com/blog</link>
     <description>The Stripe Blog</description>
     <item>
+      <title>Expanding Stripe Radar to protect AI companies from token abuse </title>
+      <link>https://stripe.com/blog/expanding-stripe-radar-to-protect-ai-companies-from-token-abuse</link>
+      <description>You can now more easily add abuse checks to your sign-up and login flows and block abuse across more payment methods and checkout surfaces. You can also evaluate a customer’s overall risk of fraud and abuse for the first time rather than assessing risk at the payment level alone.</description>
+      <enclosure url="https://images.ctfassets.net/fzn2n1nzq965/5c8ZheOwchzhXohNlhW9Eb/4f08bc07cedd62819c1254b758fc9ac9/alt_recommendation.jpg"
+        length="361157"
+        type="image/jpeg"/>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="true">https://stripe.com/blog/expanding-stripe-radar-to-protect-ai-companies-from-token-abuse</guid>
+      <dc:date>2026-12-14T00:00:00+00:00</dc:date>
+    </item>
+    <item>
       <title>Launch and grow your business faster with Stripe in Claude Duet</title>
       <link>https://stripe.com/blog/launch-and-grow-your-business-faster-with-stripe-in-claude-duet</link>
       <description>Today, we’re expanding what you can delegate to Claude Duet with Stripe so you can build, launch, and run your business faster. Describe what you want to achieve, like building an app, setting up your business’s tax ID, or managing your business finances. Then, let Claude Duet plan and carry out that work for you.</description>
@@ -103,17 +114,6 @@
       <pubDate>Fri, 30 Oct 2026 00:00:00 +0000</pubDate>
       <guid isPermaLink="true">https://stripe.com/blog/stripe-on-stripe-what-we-learned-moving-1b-in-vendor-payments-to-global-payouts</guid>
       <dc:date>2026-10-30T00:00:00+00:00</dc:date>
-    </item>
-    <item>
-      <title>How the fastest-growing enterprises on Stripe scale globally</title>
-      <link>https://stripe.com/blog/how-the-fastest-growing-enterprises-on-stripe-scale-globally</link>
-      <description>Despite slower global economic growth and greater geopolitical fragmentation, the fastest-growing enterprises continue to look beyond their home markets and are investing in tools and workflows that make expansion faster and more repeatable.</description>
-      <enclosure url="https://images.ctfassets.net/fzn2n1nzq965/21c4x9WtPapHdlzus7DrLH/44290482640b8f21eafc45f3857210b1/1250x1250.png"
-        length="982109"
-        type="image/png"/>
-      <pubDate>Tue, 27 Oct 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="true">https://stripe.com/blog/how-the-fastest-growing-enterprises-on-stripe-scale-globally</guid>
-      <dc:date>2026-10-27T00:00:00+00:00</dc:date>
     </item>
   </channel>
 </rss>

@@ -6,6 +6,18 @@
     <description>金融庁の公式ウェブサイトです。現在、「金融庁職員」や著名人を装った詐欺等が多発しています。くれぐれもご注意ください。金融庁の組織、報道発表、政策・審議会等、所管法令等に関する情報、広報誌「アクセスFSA」などを掲載しています。</description>
     <dc:language>ja</dc:language>
     <item>
+      <title>記者会見,片山財務大臣兼内閣府特命担当大臣閣議後記者会見の概要（令和８年12月４日）：金融庁</title>
+      <link>https://www.fsa.go.jp/common/conference/minister/2026b/20261204-1.html</link>
+      <description />
+      <pubDate>Mon, 14 Dec 2026 11:00:00 JST</pubDate>
+    </item>
+    <item>
+      <title>「インターネット取引サービスへの不正アクセス・不正取引にご注意ください」のページを更新しました。</title>
+      <link>https://www.fsa.go.jp/ordinary/chuui/chuui_phishing.html</link>
+      <description />
+      <pubDate>Fri, 11 Dec 2026 16:00:00 JST</pubDate>
+    </item>
+    <item>
       <title>破綻金融機関の処理のために講じた措置の内容等に関する報告について公表しました。</title>
       <link>https://www.fsa.go.jp/news/r8/ginkou/20261211/20261211.html</link>
       <description />
@@ -82,18 +94,6 @@
       <link>https://www.fsa.go.jp/common/about/research/20261208/20261208.html</link>
       <description />
       <pubDate>Tue, 08 Dec 2026 16:00:00 JST</pubDate>
-    </item>
-    <item>
-      <title>「自己資本比率規制（第１の柱・第３の柱）に関する告示の一部改正（案）」について公表しました。</title>
-      <link>https://www.fsa.go.jp/news/r8/ginkou/20261208.html</link>
-      <description />
-      <pubDate>Tue, 08 Dec 2026 15:00:00 JST</pubDate>
-    </item>
-    <item>
-      <title>記者会見,片山財務大臣兼内閣府特命担当大臣閣議後記者会見の概要（令和８年12月１日）について掲載しました。</title>
-      <link>https://www.fsa.go.jp/common/conference/minister/2026b/20261201-1.html</link>
-      <description />
-      <pubDate>Tue, 08 Dec 2026 10:00:00 JST</pubDate>
     </item>
   </channel>
 </rss>
