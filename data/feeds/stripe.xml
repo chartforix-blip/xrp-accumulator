@@ -9,26 +9,26 @@
     <link>https://stripe.com/blog</link>
     <description>The Stripe Blog</description>
     <item>
+      <title>Giving Tuesday 2026 on Stripe, and four new ways nonprofits can build for 2027</title>
+      <link>https://stripe.com/blog/giving-tuesday-2026-on-stripe-and-four-new-ways-nonprofits-can-build-for-2027</link>
+      <description>More than 3.5 million donors gave to 157,000 organizations on Stripe this Giving Tuesday. We’ve also added new features to help nonprofits accept agentic donations, distribute money globally, and expand their impact.</description>
+      <enclosure url="https://images.ctfassets.net/fzn2n1nzq965/20A03FG62zAT5wEmLXpkNw/007200006e6ed2531af5d1da0d993684/GivingTuesday_index.png"
+        length="975524"
+        type="image/png"/>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="true">https://stripe.com/blog/giving-tuesday-2026-on-stripe-and-four-new-ways-nonprofits-can-build-for-2027</guid>
+      <dc:date>2026-12-15T00:00:00+00:00</dc:date>
+    </item>
+    <item>
       <title>Expanding Stripe Radar to protect AI companies from token abuse </title>
       <link>https://stripe.com/blog/expanding-stripe-radar-to-protect-ai-companies-from-token-abuse</link>
       <description>You can now more easily add abuse checks to your sign-up and login flows and block abuse across more payment methods and checkout surfaces. You can also evaluate a customer’s overall risk of fraud and abuse for the first time rather than assessing risk at the payment level alone.</description>
-      <enclosure url="https://images.ctfassets.net/fzn2n1nzq965/5c8ZheOwchzhXohNlhW9Eb/4f08bc07cedd62819c1254b758fc9ac9/alt_recommendation.jpg"
-        length="361157"
+      <enclosure url="https://images.ctfassets.net/fzn2n1nzq965/5c8ZheOwchzhXohNlhW9Eb/c536efe15213026303aee1434a41be67/final-radar-index.jpg"
+        length="372152"
         type="image/jpeg"/>
       <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
       <guid isPermaLink="true">https://stripe.com/blog/expanding-stripe-radar-to-protect-ai-companies-from-token-abuse</guid>
       <dc:date>2026-12-14T00:00:00+00:00</dc:date>
-    </item>
-    <item>
-      <title>Launch and grow your business faster with Stripe in Claude Duet</title>
-      <link>https://stripe.com/blog/launch-and-grow-your-business-faster-with-stripe-in-claude-duet</link>
-      <description>Today, we’re expanding what you can delegate to Claude Duet with Stripe so you can build, launch, and run your business faster. Describe what you want to achieve, like building an app, setting up your business’s tax ID, or managing your business finances. Then, let Claude Duet plan and carry out that work for you.</description>
-      <enclosure url="https://images.ctfassets.net/fzn2n1nzq965/5PuFziasclXj5Khyhc9wae/3b4360f7c0b89e83381030c14db2b1d5/10-index.jpg"
-        length="256000"
-        type="image/jpeg"/>
-      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="true">https://stripe.com/blog/launch-and-grow-your-business-faster-with-stripe-in-claude-duet</guid>
-      <dc:date>2026-12-10T00:00:00+00:00</dc:date>
     </item>
     <item>
       <title>Inside the 100 fastest-growing AI companies on Stripe: Insights from our data</title>
@@ -39,6 +39,17 @@
         type="image/png"/>
       <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
       <guid isPermaLink="true">https://stripe.com/blog/inside-the-100-fastest-growing-ai-companies-on-stripe-insights-from-our-data</guid>
+      <dc:date>2026-12-10T00:00:00+00:00</dc:date>
+    </item>
+    <item>
+      <title>Launch and grow your business faster with Stripe in Claude Duet</title>
+      <link>https://stripe.com/blog/launch-and-grow-your-business-faster-with-stripe-in-claude-duet</link>
+      <description>Today, we’re expanding what you can delegate to Claude Duet with Stripe so you can build, launch, and run your business faster. Describe what you want to achieve, like building an app, setting up your business’s tax ID, or managing your business finances. Then, let Claude Duet plan and carry out that work for you.</description>
+      <enclosure url="https://images.ctfassets.net/fzn2n1nzq965/5PuFziasclXj5Khyhc9wae/3b4360f7c0b89e83381030c14db2b1d5/10-index.jpg"
+        length="256000"
+        type="image/jpeg"/>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="true">https://stripe.com/blog/launch-and-grow-your-business-faster-with-stripe-in-claude-duet</guid>
       <dc:date>2026-12-10T00:00:00+00:00</dc:date>
     </item>
     <item>
@@ -103,17 +114,6 @@
       <pubDate>Thu, 05 Nov 2026 00:00:00 +0000</pubDate>
       <guid isPermaLink="true">https://stripe.com/blog/analyze-your-stripe-data-directly-with-your-agent</guid>
       <dc:date>2026-11-05T00:00:00+00:00</dc:date>
-    </item>
-    <item>
-      <title>Stripe on Stripe: What we learned moving $1B in vendor payments to Global Payouts</title>
-      <link>https://stripe.com/blog/stripe-on-stripe-what-we-learned-moving-1b-in-vendor-payments-to-global-payouts</link>
-      <description>In early 2026, we began moving our vendor payments to Global Payouts, Stripe’s product for paying recipients in 160+ countries. New-market setup fell from six weeks to one, with a 99.9% payout success rate. Here’s what we learned.</description>
-      <enclosure url="https://images.ctfassets.net/fzn2n1nzq965/1x8frf1UltiAXw1qMcAwix/13d61cb5340a488872e3d5603542a973/Index_image__appears_on_the_blog_index_page_._Specs__1250x1250px_with_padding.jpg"
-        length="432628"
-        type="image/jpeg"/>
-      <pubDate>Fri, 30 Oct 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="true">https://stripe.com/blog/stripe-on-stripe-what-we-learned-moving-1b-in-vendor-payments-to-global-payouts</guid>
-      <dc:date>2026-10-30T00:00:00+00:00</dc:date>
     </item>
   </channel>
 </rss>

@@ -6,6 +6,27 @@
 <atom:link href="http://www.boj.or.jp/rss/whatsnew.xml?id=1001" rel="self" type="application/rss+xml" />
 <description></description>
 <item>
+<title>金融安定理事会による市中協議文書「国債市場におけるノンバンクのレバレッジ取引戦略：金融安定モニタリングのための指標」の公表について</title>
+<description></description>
+<pubDate>Tue, 15 Dec 2026 17:00:00 +0900</pubDate>
+<link>http://www.boj.or.jp/intl_finance/meeting/group/gro261215a.htm</link>
+<guid>http://www.boj.or.jp/intl_finance/meeting/group/gro261215a.htm</guid>
+</item>
+<item>
+<title>バーゼル銀行監督委員会による市中協議文書「『健全な流動性リスク管理及びその監督のための諸原則』の的を絞った改訂」の公表について</title>
+<description></description>
+<pubDate>Tue, 15 Dec 2026 17:00:00 +0900</pubDate>
+<link>http://www.boj.or.jp/finsys/intlact_fs/kisei/kis261215a.htm</link>
+<guid>http://www.boj.or.jp/finsys/intlact_fs/kisei/kis261215a.htm</guid>
+</item>
+<item>
+<title>短観（12月）＜調査全容＞</title>
+<description></description>
+<pubDate>Tue, 15 Dec 2026 08:50:00 +0900</pubDate>
+<link>http://www.boj.or.jp/statistics/tk/tankan12b.htm</link>
+<guid>http://www.boj.or.jp/statistics/tk/tankan12b.htm</guid>
+</item>
+<item>
 <title>日本銀行が保有する国債の銘柄別残高</title>
 <description></description>
 <pubDate>Mon, 14 Dec 2026 17:00:00 +0900</pubDate>
@@ -389,20 +410,6 @@
 <pubDate>Mon, 16 Nov 2026 17:00:00 +0900</pubDate>
 <link>http://www.boj.or.jp/statistics/boj/other/cabs/cabs.xlsx</link>
 <guid>http://www.boj.or.jp/statistics/boj/other/cabs/cabs.xlsx</guid>
-</item>
-<item>
-<title>【記者会見】浅田審議委員（長崎、11月12日分）</title>
-<description></description>
-<pubDate>Fri, 13 Nov 2026 16:30:00 +0900</pubDate>
-<link>http://www.boj.or.jp/about/press/kaiken_2026/kk261113a.pdf</link>
-<guid>http://www.boj.or.jp/about/press/kaiken_2026/kk261113a.pdf</guid>
-</item>
-<item>
-<title>被災地金融機関を支援するための資金供給オペレーションの実施結果</title>
-<description></description>
-<pubDate>Fri, 13 Nov 2026 16:00:00 +0900</pubDate>
-<link>http://www.boj.or.jp/mopo/mpmdeci/mpr_2026/mpr261113a.pdf</link>
-<guid>http://www.boj.or.jp/mopo/mpmdeci/mpr_2026/mpr261113a.pdf</guid>
 </item>
 </channel>
 </rss>
