@@ -6,6 +6,27 @@
 <atom:link href="http://www.boj.or.jp/rss/whatsnew.xml?id=1001" rel="self" type="application/rss+xml" />
 <description></description>
 <item>
+<title>業態別の日銀当座預金残高（11月）</title>
+<description></description>
+<pubDate>Wed, 16 Dec 2026 17:00:00 +0900</pubDate>
+<link>http://www.boj.or.jp/statistics/boj/other/cabs/cabs.xlsx</link>
+<guid>http://www.boj.or.jp/statistics/boj/other/cabs/cabs.xlsx</guid>
+</item>
+<item>
+<title>中学生・高校生等を対象とするコンクールの日本銀行総裁賞が決まりました</title>
+<description></description>
+<pubDate>Wed, 16 Dec 2026 14:05:00 +0900</pubDate>
+<link>http://www.boj.or.jp/about/release_2026/rel261216a.htm</link>
+<guid>http://www.boj.or.jp/about/release_2026/rel261216a.htm</guid>
+</item>
+<item>
+<title>本店見学案内担当者の募集について</title>
+<description></description>
+<pubDate>Wed, 16 Dec 2026 11:00:00 +0900</pubDate>
+<link>http://www.boj.or.jp/about/recruit/rec261216a.htm</link>
+<guid>http://www.boj.or.jp/about/recruit/rec261216a.htm</guid>
+</item>
+<item>
 <title>金融安定理事会による市中協議文書「国債市場におけるノンバンクのレバレッジ取引戦略：金融安定モニタリングのための指標」の公表について</title>
 <description></description>
 <pubDate>Tue, 15 Dec 2026 17:00:00 +0900</pubDate>
@@ -403,13 +424,6 @@
 <pubDate>Mon, 16 Nov 2026 17:00:00 +0900</pubDate>
 <link>http://www.boj.or.jp/mopo/outlook/highlight/ten202610.htm</link>
 <guid>http://www.boj.or.jp/mopo/outlook/highlight/ten202610.htm</guid>
-</item>
-<item>
-<title>業態別の日銀当座預金残高（10月）</title>
-<description></description>
-<pubDate>Mon, 16 Nov 2026 17:00:00 +0900</pubDate>
-<link>http://www.boj.or.jp/statistics/boj/other/cabs/cabs.xlsx</link>
-<guid>http://www.boj.or.jp/statistics/boj/other/cabs/cabs.xlsx</guid>
 </item>
 </channel>
 </rss>
