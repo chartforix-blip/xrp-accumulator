@@ -9,6 +9,17 @@
     <link>https://stripe.com/blog</link>
     <description>The Stripe Blog</description>
     <item>
+      <title>The 10-year Stripe Atlas census: How AI is reshaping startups</title>
+      <link>https://stripe.com/blog/atlas-10-year-census</link>
+      <description>We asked more than 1,000 Stripe Atlas founders who started companies over the past decade how AI has affected their decisions across hiring, fundraising, and spending. The data shows how much the work of starting and running a company has changed.</description>
+      <enclosure url="https://images.ctfassets.net/fzn2n1nzq965/7k9ucvH226Oi9zyUhIPnGn/eb167182179c1e7e591a082295c64694/Index_image__appears_on_the_blog_index_page_._Specs__1250x1250px_with_padding-1.png"
+        length="416889"
+        type="image/png"/>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="true">https://stripe.com/blog/atlas-10-year-census</guid>
+      <dc:date>2026-12-17T00:00:00+00:00</dc:date>
+    </item>
+    <item>
       <title>Giving Tuesday 2026 on Stripe, and four new ways nonprofits can build for 2027</title>
       <link>https://stripe.com/blog/giving-tuesday-2026-on-stripe-and-four-new-ways-nonprofits-can-build-for-2027</link>
       <description>More than 3.5 million donors gave to 157,000 organizations on Stripe this Giving Tuesday. We’ve also added new features to help nonprofits accept agentic donations, distribute money globally, and expand their impact.</description>
@@ -103,17 +114,6 @@
       <pubDate>Thu, 19 Nov 2026 00:00:00 +0000</pubDate>
       <guid isPermaLink="true">https://stripe.com/blog/give-your-agents-controlled-access-to-analyze-your-data-and-move-funds</guid>
       <dc:date>2026-11-19T00:00:00+00:00</dc:date>
-    </item>
-    <item>
-      <title>Analyze your Stripe data directly with your agent </title>
-      <link>https://stripe.com/blog/analyze-your-stripe-data-directly-with-your-agent</link>
-      <description>You can now use natural language to create an investor slide deck highlighting where your business outperformed in the previous quarter, or build a custom dashboard to understand why your Stripe revenue changed.</description>
-      <enclosure url="https://images.ctfassets.net/fzn2n1nzq965/1kTCeRYmJdq4abWCeuLLlx/69b9bad3105952e65ae48d48286db95b/index-crop.jpg"
-        length="644590"
-        type="image/jpeg"/>
-      <pubDate>Thu, 05 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="true">https://stripe.com/blog/analyze-your-stripe-data-directly-with-your-agent</guid>
-      <dc:date>2026-11-05T00:00:00+00:00</dc:date>
     </item>
   </channel>
 </rss>
