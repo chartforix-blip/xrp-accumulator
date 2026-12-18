@@ -6,6 +6,48 @@
 <atom:link href="http://www.boj.or.jp/rss/whatsnew.xml?id=1001" rel="self" type="application/rss+xml" />
 <description></description>
 <item>
+<title>総裁記者会見（12月18日）動画の配信開始</title>
+<description></description>
+<pubDate>Fri, 18 Dec 2026 16:50:00 +0900</pubDate>
+<link>http://www.boj.or.jp/about/release/sousaidouga.htm</link>
+<guid>http://www.boj.or.jp/about/release/sousaidouga.htm</guid>
+</item>
+<item>
+<title>金融市場調節方針の変更について</title>
+<description></description>
+<pubDate>Fri, 18 Dec 2026 12:40:00 +0900</pubDate>
+<link>http://www.boj.or.jp/mopo/mpmdeci/mpr_2026/k261218a.pdf</link>
+<guid>http://www.boj.or.jp/mopo/mpmdeci/mpr_2026/k261218a.pdf</guid>
+</item>
+<item>
+<title>「補完当座預金制度基本要領」の一部改正について</title>
+<description></description>
+<pubDate>Fri, 18 Dec 2026 12:08:00 +0900</pubDate>
+<link>http://www.boj.or.jp/mopo/mpmdeci/mpr_2026/mpr261218a.pdf</link>
+<guid>http://www.boj.or.jp/mopo/mpmdeci/mpr_2026/mpr261218a.pdf</guid>
+</item>
+<item>
+<title>（参考）金融市場調節方針の変更（2026年12月金融政策決定会合）</title>
+<description></description>
+<pubDate>Fri, 18 Dec 2026 11:53:00 +0900</pubDate>
+<link>http://www.boj.or.jp/mopo/mpmdeci/mpr_2026/k261218b.pdf</link>
+<guid>http://www.boj.or.jp/mopo/mpmdeci/mpr_2026/k261218b.pdf</guid>
+</item>
+<item>
+<title>報告省令レート（1月分）</title>
+<description></description>
+<pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+<link>http://www.boj.or.jp/about/services/tame/tame_rate/syorei/hou2701.htm</link>
+<guid>http://www.boj.or.jp/about/services/tame/tame_rate/syorei/hou2701.htm</guid>
+</item>
+<item>
+<title>基準外国為替相場及び裁定外国為替相場（1月分）</title>
+<description></description>
+<pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+<link>http://www.boj.or.jp/about/services/tame/tame_rate/kijun/kiju2701.htm</link>
+<guid>http://www.boj.or.jp/about/services/tame/tame_rate/kijun/kiju2701.htm</guid>
+</item>
+<item>
 <title>実質輸出入の動向</title>
 <description></description>
 <pubDate>Thu, 17 Dec 2026 16:00:00 +0900</pubDate>
@@ -417,20 +459,6 @@
 <pubDate>Tue, 17 Nov 2026 08:50:00 +0900</pubDate>
 <link>http://www.boj.or.jp/statistics/outline/notice_2026/not261117a.htm</link>
 <guid>http://www.boj.or.jp/statistics/outline/notice_2026/not261117a.htm</guid>
-</item>
-<item>
-<title>バーゼル銀行監督委員会による市中協議文書「銀行勘定の金利リスクに関する追加的な第2の柱ガイダンス」の公表について</title>
-<description></description>
-<pubDate>Mon, 16 Nov 2026 17:00:00 +0900</pubDate>
-<link>http://www.boj.or.jp/finsys/intlact_fs/kisei/kis261116a.htm</link>
-<guid>http://www.boj.or.jp/finsys/intlact_fs/kisei/kis261116a.htm</guid>
-</item>
-<item>
-<title>展望レポートのハイライト （2026年10月）</title>
-<description></description>
-<pubDate>Mon, 16 Nov 2026 17:00:00 +0900</pubDate>
-<link>http://www.boj.or.jp/mopo/outlook/highlight/ten202610.htm</link>
-<guid>http://www.boj.or.jp/mopo/outlook/highlight/ten202610.htm</guid>
 </item>
 </channel>
 </rss>
