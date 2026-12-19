@@ -633,6 +633,7 @@ function renderPoolGap(){
  const xs=state.xsx||{},cg=state.cg||{},sup=cg.sup,usd=cg.usd,jpy=state.price;
  const pool=xs.amm,B=state.biz,M=B&&B.mkt;
  const coll=collEstimate();const etf=ETF_XRP*1e8;
+ const rl=state.rl,rlc=get('rl',null),rlRatio=rl&&rl.now?rl.xrpl/rl.now*100:null,rlAt=rlc&&rlc.at?new Date(rlc.at).toLocaleString('ja-JP'):null;
  let escv=state.wh&&state.wh.escrow!=null?state.wh.escrow:null;
  if(escv==null){const ks=Object.keys(snaps).sort();for(let k=ks.length-1;k>=0;k--){if(snaps[ks[k]].escrow!=null){escv=snaps[ks[k]].escrow;break}}}
  const escIn=sup!=null&&escv!=null?sup+escv>XRP_MAX*1.001:null;
@@ -650,6 +651,10 @@ function renderPoolGap(){
  <div class="kv-item"><span>1日の焼却</span><b>${xs.fee!=null?num(xs.fee,0)+' XRP':'—'}</b></div>
 </div>
 <div class="bar" style="margin:10px 0"><i style="width:${fill||0}%"></i></div>
+<div class="kv" style="margin-top:8px">
+ <div class="kv-item"><span>RLUSD XRPL比率</span><b>${rlRatio!=null?num(rlRatio,1)+'%':'取得できませんでした'}</b><small>${rl?'XRPL上 '+num(rl.xrpl/1e8,2)+'億ドル / 全体 '+num(rl.now/1e8,2)+'億ドル':''}</small></div>
+</div>
+<p class="note">RLUSD のチェーン別流通量の出典は DefiLlama${rlAt?'（取得 '+rlAt+'）':''}。取得できない時は比率を出しません。</p>
 <details><summary>内訳と実際に動く量</summary>
 <div class="kv" style="margin-top:8px">
  <div class="kv-item"><span>エスクロー</span><b>${escv!=null?num(escv/1e8,2)+'億':'—'}</b></div>
