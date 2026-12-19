@@ -9,6 +9,17 @@
     <link>https://stripe.com/blog</link>
     <description>The Stripe Blog</description>
     <item>
+      <title>Store and protect payment credentials with Stripe Vault</title>
+      <link>https://stripe.com/blog/introducing-stripe-vault</link>
+      <description>Stripe has run a vault for over a decade, helping you reduce the PCI burden by keeping sensitive card credentials in Stripe. Today, we’re introducing Stripe Vault for every transaction, human or agentic, whether you process on Stripe or elsewhere.</description>
+      <enclosure url="https://images.ctfassets.net/fzn2n1nzq965/3kkPsPjoi6oR3daNSHSIoA/f065f378e4ae9f25478076e38295201e/index-vault-blog-flow-v2--1250x1250.png"
+        length="219873"
+        type="image/png"/>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="true">https://stripe.com/blog/introducing-stripe-vault</guid>
+      <dc:date>2026-12-18T00:00:00+00:00</dc:date>
+    </item>
+    <item>
       <title>The 10-year Stripe Atlas census: How AI is reshaping startups</title>
       <link>https://stripe.com/blog/atlas-10-year-census</link>
       <description>We asked more than 1,000 Stripe Atlas founders who started companies over the past decade how AI has affected their decisions across hiring, fundraising, and spending. The data shows how much the work of starting and running a company has changed.</description>
@@ -42,17 +53,6 @@
       <dc:date>2026-12-14T00:00:00+00:00</dc:date>
     </item>
     <item>
-      <title>Inside the 100 fastest-growing AI companies on Stripe: Insights from our data</title>
-      <link>https://stripe.com/blog/inside-the-100-fastest-growing-ai-companies-on-stripe-insights-from-our-data</link>
-      <description>To see which products and business models are outpacing the market, we ranked AI companies on Stripe using a composite score that combines year-over-year payment volume growth, recent payment volume growth, and total payment volume. Here’s what sets the fastest-growing AI companies apart.</description>
-      <enclosure url="https://images.ctfassets.net/fzn2n1nzq965/5zGvou6yk2UyuBtYRdDKAy/d4e894a50b9e0f673355874e7a87b0d2/Index.png"
-        length="395370"
-        type="image/png"/>
-      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="true">https://stripe.com/blog/inside-the-100-fastest-growing-ai-companies-on-stripe-insights-from-our-data</guid>
-      <dc:date>2026-12-10T00:00:00+00:00</dc:date>
-    </item>
-    <item>
       <title>Launch and grow your business faster with Stripe in Claude Duet</title>
       <link>https://stripe.com/blog/launch-and-grow-your-business-faster-with-stripe-in-claude-duet</link>
       <description>Today, we’re expanding what you can delegate to Claude Duet with Stripe so you can build, launch, and run your business faster. Describe what you want to achieve, like building an app, setting up your business’s tax ID, or managing your business finances. Then, let Claude Duet plan and carry out that work for you.</description>
@@ -61,6 +61,17 @@
         type="image/jpeg"/>
       <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
       <guid isPermaLink="true">https://stripe.com/blog/launch-and-grow-your-business-faster-with-stripe-in-claude-duet</guid>
+      <dc:date>2026-12-10T00:00:00+00:00</dc:date>
+    </item>
+    <item>
+      <title>Inside the 100 fastest-growing AI companies on Stripe: Insights from our data</title>
+      <link>https://stripe.com/blog/inside-the-100-fastest-growing-ai-companies-on-stripe-insights-from-our-data</link>
+      <description>To see which products and business models are outpacing the market, we ranked AI companies on Stripe using a composite score that combines year-over-year payment volume growth, recent payment volume growth, and total payment volume. Here’s what sets the fastest-growing AI companies apart.</description>
+      <enclosure url="https://images.ctfassets.net/fzn2n1nzq965/5zGvou6yk2UyuBtYRdDKAy/d4e894a50b9e0f673355874e7a87b0d2/Index.png"
+        length="395370"
+        type="image/png"/>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="true">https://stripe.com/blog/inside-the-100-fastest-growing-ai-companies-on-stripe-insights-from-our-data</guid>
       <dc:date>2026-12-10T00:00:00+00:00</dc:date>
     </item>
     <item>
@@ -103,17 +114,6 @@
       <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
       <guid isPermaLink="true">https://stripe.com/blog/custom-software-specialized-workflows-and-other-new-growth-paths-from-saas-platform-summit</guid>
       <dc:date>2026-11-23T00:00:00+00:00</dc:date>
-    </item>
-    <item>
-      <title>Give your agents controlled access to analyze your data and move funds</title>
-      <link>https://stripe.com/blog/give-your-agents-controlled-access-to-analyze-your-data-and-move-funds</link>
-      <description>Stripe Treasury now lets agents transfer funds, convert currencies, and pay vendors within limits you set. Give agents the access they need to help run your business, with customizable controls and human approvals.</description>
-      <enclosure url="https://images.ctfassets.net/fzn2n1nzq965/10A3T8HQCDd7rLV6grrGb1/b0d613db23d292c18597f389b7ec44cd/index-image.png"
-        length="767365"
-        type="image/png"/>
-      <pubDate>Thu, 19 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="true">https://stripe.com/blog/give-your-agents-controlled-access-to-analyze-your-data-and-move-funds</guid>
-      <dc:date>2026-11-19T00:00:00+00:00</dc:date>
     </item>
   </channel>
 </rss>
