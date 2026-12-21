@@ -6,25 +6,53 @@
 <atom:link href="http://www.boj.or.jp/rss/whatsnew.xml?id=1001" rel="self" type="application/rss+xml" />
 <description></description>
 <item>
+<title>金融経済調査および統計作成事務に関する「短期リサーチスタッフ」の募集について</title>
+<description></description>
+<pubDate>Mon, 21 Dec 2026 15:00:00 +0900</pubDate>
+<link>http://www.boj.or.jp/about/recruit/rec261221a.htm</link>
+<guid>http://www.boj.or.jp/about/recruit/rec261221a.htm</guid>
+</item>
+<item>
+<title>【記者会見】植田総裁（12月18日分）</title>
+<description></description>
+<pubDate>Mon, 21 Dec 2026 14:10:00 +0900</pubDate>
+<link>http://www.boj.or.jp/about/press/kaiken_2026/kk261221a.pdf</link>
+<guid>http://www.boj.or.jp/about/press/kaiken_2026/kk261221a.pdf</guid>
+</item>
+<item>
+<title>（金研ニュースレター）Economics of Payments XV conference</title>
+<description></description>
+<pubDate>Mon, 21 Dec 2026 13:00:00 +0900</pubDate>
+<link>http://www.boj.or.jp/about/release_2026/rel261221a.htm</link>
+<guid>http://www.boj.or.jp/about/release_2026/rel261221a.htm</guid>
+</item>
+<item>
+<title>（論文）金融研究所DPS：金融・財政の連関と意図せざる均衡</title>
+<description></description>
+<pubDate>Mon, 21 Dec 2026 11:00:00 +0900</pubDate>
+<link>http://www.boj.or.jp/research/imes/dps/dps261221b.htm</link>
+<guid>http://www.boj.or.jp/research/imes/dps/dps261221b.htm</guid>
+</item>
+<item>
+<title>（論文）金融研究所DPS：グローバル・バリュー・チェーンにおける供給ショックとインフレ圧力：ネットワーク中心性の役割</title>
+<description></description>
+<pubDate>Mon, 21 Dec 2026 11:00:00 +0900</pubDate>
+<link>http://www.boj.or.jp/research/imes/dps/dps261221a.htm</link>
+<guid>http://www.boj.or.jp/research/imes/dps/dps261221a.htm</guid>
+</item>
+<item>
+<title>FSBレポ統計の日本分集計結果</title>
+<description></description>
+<pubDate>Mon, 21 Dec 2026 08:50:00 +0900</pubDate>
+<link>http://www.boj.or.jp/statistics/bis/repo/index.htm</link>
+<guid>http://www.boj.or.jp/statistics/bis/repo/index.htm</guid>
+</item>
+<item>
 <title>総裁記者会見（12月18日）動画の配信開始</title>
 <description></description>
 <pubDate>Fri, 18 Dec 2026 16:50:00 +0900</pubDate>
 <link>http://www.boj.or.jp/about/release/sousaidouga.htm</link>
 <guid>http://www.boj.or.jp/about/release/sousaidouga.htm</guid>
-</item>
-<item>
-<title>金融市場調節方針の変更について</title>
-<description></description>
-<pubDate>Fri, 18 Dec 2026 12:40:00 +0900</pubDate>
-<link>http://www.boj.or.jp/mopo/mpmdeci/mpr_2026/k261218a.pdf</link>
-<guid>http://www.boj.or.jp/mopo/mpmdeci/mpr_2026/k261218a.pdf</guid>
-</item>
-<item>
-<title>「補完当座預金制度基本要領」の一部改正について</title>
-<description></description>
-<pubDate>Fri, 18 Dec 2026 12:08:00 +0900</pubDate>
-<link>http://www.boj.or.jp/mopo/mpmdeci/mpr_2026/mpr261218a.pdf</link>
-<guid>http://www.boj.or.jp/mopo/mpmdeci/mpr_2026/mpr261218a.pdf</guid>
 </item>
 <item>
 <title>（参考）金融市場調節方針の変更（2026年12月金融政策決定会合）</title>
@@ -396,13 +424,6 @@
 <pubDate>Tue, 24 Nov 2026 13:30:00 +0900</pubDate>
 <link>http://www.boj.or.jp/about/bcp/fso/fso261124a.pdf</link>
 <guid>http://www.boj.or.jp/about/bcp/fso/fso261124a.pdf</guid>
-</item>
-<item>
-<title>FSBレポ統計の日本分集計結果</title>
-<description></description>
-<pubDate>Tue, 24 Nov 2026 08:50:00 +0900</pubDate>
-<link>http://www.boj.or.jp/statistics/bis/repo/index.htm</link>
-<guid>http://www.boj.or.jp/statistics/bis/repo/index.htm</guid>
 </item>
 <item>
 <title>情報セキュリティ・セミナー「モノをどう見分け、どう認証するか」開催のお知らせ</title>
