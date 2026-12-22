@@ -6,6 +6,48 @@
 <atom:link href="http://www.boj.or.jp/rss/whatsnew.xml?id=1001" rel="self" type="application/rss+xml" />
 <description></description>
 <item>
+<title>日本銀行が保有する国債の銘柄別残高</title>
+<description></description>
+<pubDate>Tue, 22 Dec 2026 17:00:00 +0900</pubDate>
+<link>http://www.boj.or.jp/statistics/boj/other/mei/release/2026/mei261218.xlsx</link>
+<guid>http://www.boj.or.jp/statistics/boj/other/mei/release/2026/mei261218.xlsx</guid>
+</item>
+<item>
+<title>日本銀行政策委員会月報（令和8年11月号）</title>
+<description></description>
+<pubDate>Tue, 22 Dec 2026 16:30:00 +0900</pubDate>
+<link>http://www.boj.or.jp/about/organization/policyboard/pb_geppo/pbgp2611.htm</link>
+<guid>http://www.boj.or.jp/about/organization/policyboard/pb_geppo/pbgp2611.htm</guid>
+</item>
+<item>
+<title>気候変動対応オペにおける貸付対象先公募の結果について</title>
+<description></description>
+<pubDate>Tue, 22 Dec 2026 16:00:00 +0900</pubDate>
+<link>http://www.boj.or.jp/mopo/measures/select/s_release/srel261222a.htm</link>
+<guid>http://www.boj.or.jp/mopo/measures/select/s_release/srel261222a.htm</guid>
+</item>
+<item>
+<title>消費者物価のコア指標</title>
+<description></description>
+<pubDate>Tue, 22 Dec 2026 14:00:00 +0900</pubDate>
+<link>http://www.boj.or.jp/research/research_data/cpi/index.htm</link>
+<guid>http://www.boj.or.jp/research/research_data/cpi/index.htm</guid>
+</item>
+<item>
+<title>「第12回中央銀行デジタル通貨に関する連絡協議会」の開催について</title>
+<description></description>
+<pubDate>Tue, 22 Dec 2026 12:00:00 +0900</pubDate>
+<link>http://www.boj.or.jp/paym/digital/dig261222a.pdf</link>
+<guid>http://www.boj.or.jp/paym/digital/dig261222a.pdf</guid>
+</item>
+<item>
+<title>営業毎旬報告（12月20日現在）</title>
+<description></description>
+<pubDate>Tue, 22 Dec 2026 10:00:00 +0900</pubDate>
+<link>http://www.boj.or.jp/statistics/boj/other/acmai/release/2026/ac261220.htm</link>
+<guid>http://www.boj.or.jp/statistics/boj/other/acmai/release/2026/ac261220.htm</guid>
+</item>
+<item>
 <title>金融経済調査および統計作成事務に関する「短期リサーチスタッフ」の募集について</title>
 <description></description>
 <pubDate>Mon, 21 Dec 2026 15:00:00 +0900</pubDate>
@@ -377,13 +419,6 @@
 <guid>http://www.boj.or.jp/statistics/boj/other/mei/release/2026/mei261120.xlsx</guid>
 </item>
 <item>
-<title>消費者物価のコア指標</title>
-<description></description>
-<pubDate>Wed, 25 Nov 2026 14:00:00 +0900</pubDate>
-<link>http://www.boj.or.jp/research/research_data/cpi/index.htm</link>
-<guid>http://www.boj.or.jp/research/research_data/cpi/index.htm</guid>
-</item>
-<item>
 <title>営業毎旬報告（11月20日現在）</title>
 <description></description>
 <pubDate>Wed, 25 Nov 2026 10:00:00 +0900</pubDate>
@@ -424,34 +459,6 @@
 <pubDate>Tue, 24 Nov 2026 13:30:00 +0900</pubDate>
 <link>http://www.boj.or.jp/about/bcp/fso/fso261124a.pdf</link>
 <guid>http://www.boj.or.jp/about/bcp/fso/fso261124a.pdf</guid>
-</item>
-<item>
-<title>情報セキュリティ・セミナー「モノをどう見分け、どう認証するか」開催のお知らせ</title>
-<description></description>
-<pubDate>Fri, 20 Nov 2026 13:00:00 +0900</pubDate>
-<link>http://www.boj.or.jp/about/release_2026/rel261120a.htm</link>
-<guid>http://www.boj.or.jp/about/release_2026/rel261120a.htm</guid>
-</item>
-<item>
-<title>金融研究所 英文機関誌 Monetary and Economic Studies（第44巻）</title>
-<description></description>
-<pubDate>Fri, 20 Nov 2026 11:00:00 +0900</pubDate>
-<link>http://www.boj.or.jp/research/imes/mes/mes_261120.htm</link>
-<guid>http://www.boj.or.jp/research/imes/mes/mes_261120.htm</guid>
-</item>
-<item>
-<title>報告省令レート（12月分）</title>
-<description></description>
-<pubDate>Fri, 20 Nov 2026 09:00:00 +0900</pubDate>
-<link>http://www.boj.or.jp/about/services/tame/tame_rate/syorei/hou2612.htm</link>
-<guid>http://www.boj.or.jp/about/services/tame/tame_rate/syorei/hou2612.htm</guid>
-</item>
-<item>
-<title>基準外国為替相場及び裁定外国為替相場（12月分）</title>
-<description></description>
-<pubDate>Fri, 20 Nov 2026 09:00:00 +0900</pubDate>
-<link>http://www.boj.or.jp/about/services/tame/tame_rate/kijun/kiju2612.htm</link>
-<guid>http://www.boj.or.jp/about/services/tame/tame_rate/kijun/kiju2612.htm</guid>
 </item>
 </channel>
 </rss>
