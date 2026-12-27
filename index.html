@@ -108,6 +108,7 @@ p,dd,li{text-wrap:pretty}
 <section id="s-muse" class="closed"></section>
 <section id="s-thesis"></section>
 <section id="s-lock"></section>
+<section id="s-decouple"></section>
 <section id="s-pool"></section>
 <section id="s-news" class="closed"></section>
 <section id="s-groups" class="closed"></section>
@@ -383,7 +384,7 @@ function fetchProbSnap(){
  const sc=state.total,gs=S?{p:Score.total(S,i,'p'),f:Score.total(S,i,'f'),w:Score.total(S,i,'w'),t:Score.total(S,i,'t')}:{};
  const d=today();const prev=(get('probSnaps',[])||[]).slice(-1)[0]||null;
  const wh=state.wh,pr=get('poolRatio',null);
- const snap={d,sc,gs,price,usd,pool,need,fill,rsiw:S?S.ind.rsiw[i]:null,fng:S?S.ind.fng[i]:null,fund:state.fund,
+ const snap={d,sc,gs,price,usd,share:state.cg&&state.cg.xrpShare!=null?state.cg.xrpShare:null,pool,need,fill,rsiw:S?S.ind.rsiw[i]:null,fng:S?S.ind.fng[i]:null,fund:state.fund,
   whalePct:wh&&wh.whale?wh.whale.pct:null,exchPct:wh&&wh.exch?wh.exch.pct:null,
   pairCov:pr?pr.pairCoverage:null,pairCount:pr?pr.pairCount:null};
  probSnapsPush(snap);return{snap,prev};
@@ -461,19 +462,28 @@ function thesisHealth(){
 function simBaseline(){
  const S=state.S,xs=state.xsx,M=state.biz&&state.biz.mkt,rl=state.rl,pr=get('poolRatio',null);
  const pool=xs&&xs.amm;
- /* 月ペース：直近30日と90日前を比較してプール流入ペース推定 */
+ /* 月ペース：直近90日のスナップショットに最小二乗の直線を当て、その傾き×30日（1点比較の跳ねを抑える平滑化。点が足りない時は従来の30日比較に落とす） */
  const H=get('probSnaps',[]);
  const o30=H.find(x=>{const d=Date.now()-Date.parse(x.d);return d>=28*864e5&&d<=35*864e5});
- const poolPace30=pool&&o30&&o30.pool?(pool-o30.pool):null;
+ let poolPace30=null;
+ {const pts=H.filter(x=>x.pool!=null&&Date.now()-Date.parse(x.d)<=90*864e5).map(x=>[Date.parse(x.d)/864e5,x.pool]);
+  if(pool!=null)pts.push([Date.now()/864e5,pool]);
+  pts.sort((a,b)=>a[0]-b[0]);
+  if(pts.length>=3&&pts[pts.length-1][0]-pts[0][0]>=14){const n=pts.length,mx=pts.reduce((a,p)=>a+p[0],0)/n,my=pts.reduce((a,p)=>a+p[1],0)/n;let numr=0,den=0;for(const p of pts){numr+=(p[0]-mx)*(p[1]-my);den+=(p[0]-mx)*(p[0]-mx)}if(den>0)poolPace30=numr/den*30}
+  if(poolPace30==null&&pool&&o30&&o30.pool)poolPace30=pool-o30.pool}
+ /* 価格とシェアはスポットでなく直近30日の平均を仮想実行の入力にする（平滑化） */
+ const avg30=k=>{const a=H.filter(x=>x[k]!=null&&Date.now()-Date.parse(x.d)<=30*864e5).map(x=>x[k]);return a.length?a.reduce((s,v)=>s+v,0)/a.length:null};
+ const usdSm=avg30('usd')||(state.cg&&state.cg.usd)||null;
+ const shareSm=avg30('share')!=null?avg30('share'):(state.cg&&state.cg.xrpShare||null);
  /* RLUSD 月成長率 */
  const rlGrowth30=rl&&rl.now&&rl.ago&&rl.ago>0?(Math.pow(rl.now/rl.ago,1/3)-1)*100:null;
- /* 担保市場 */
- const collShare=state.cg&&state.cg.xrpShare||null;
+ /* 担保市場（シェアは30日平均で平滑化した値） */
+ const collShare=shareSm;
  /* ペア種類数の月伸び率 */
  const pairGrowth30=pr&&pr.pairCount&&o30&&o30.pairCount&&o30.pairCount>0?((pr.pairCount-o30.pairCount)/o30.pairCount*100):null;
  /* 関門の現在状態 */
  const gates={fedMaster:THESIS_GATES.fedMaster.status==='承認',xls6566:THESIS_GATES.xls6566.status==='有効化',rippleBank:THESIS_GATES.rippleBank.status==='有効'};
- return{pool,poolPace30,rlGrowth30,collShare,pairGrowth30,gates,needX:M&&M.needX,fill:pool&&M&&M.needX?pool/M.needX*100:null};
+ return{pool,poolPace30,rlGrowth30,collShare,pairGrowth30,gates,needX:M&&M.needX,fill:pool&&M&&M.needX?pool/M.needX*100:null,usdSm};
 }
 /* プリセット定義（変数は実測連動） */
 function simPresets(bl){
@@ -495,7 +505,7 @@ function runSim(vars,bl){
  const rl1y=rlNow*Math.pow(1+(bl.rlGrowth30||0)/100*vars.rlMult,12);
  /* 担保需要推定 */
  const collShare=(bl.collShare||0)*vars.collMult;
- const usd=state.cg&&state.cg.usd||0;
+ const usd=bl.usdSm||(state.cg&&state.cg.usd)||0;
  const coll1y=usd>0?COLL_MKT*collShare/100/COLL_LTV/usd:0;
  /* 構造価格概算（簡易機能需要モデル）：5%流動性準備 × RLUSD + 担保 → XRP 需要 */
  const rlXrpl=rl1y*(state.rl&&state.rl.xrpl&&state.rl.now?state.rl.xrpl/state.rl.now:0.3);
@@ -516,7 +526,7 @@ function renderAll(){
  const s=Score.total(S,i);const bt=Score.backtest(S);state.bt=bt;state.price=S.c[i];state.total=s;
  const gs={p:Score.total(S,i,'p'),f:Score.total(S,i,'f'),w:Score.total(S,i,'w'),t:Score.total(S,i,'t')};
  state.gs=gs;state.thesis=thesisHealth();
- renderStatus();renderMuse();renderThesis();renderPoolGap();renderPoolRatio();renderSim();renderGroups();renderSig();renderHold();renderNews();renderHist();
+ renderStatus();renderMuse();renderThesis();renderPoolGap();renderDecouple();renderPoolRatio();renderSim();renderGroups();renderSig();renderHold();renderNews();renderHist();
 }
 
 /* ===== Panel 1: ステータス ===== */
@@ -565,6 +575,9 @@ function renderMuse(){
  const high=Math.max.apply(null,S.c.slice(Math.max(0,i-365),i+1));
  const dd=snap.price?(1-snap.price/high)*100:null;
  const yd=S.c[i-1],chgY=yd&&snap.price?(snap.price/yd-1)*100:null;
+ const bl2=simBaseline();const simNow=bl2?runSim(simPresets(bl2).now,bl2):null;
+ const dc2=decoupleCalc();
+ const gapX=M&&M.needX&&xs.amm!=null?M.needX-xs.amm:null;
  const line=(lab,v,d)=>lab+': '+v+(d?' '+d:'');
  const fail=v=>v==null||!isFinite(v);
  const txt=[
@@ -591,6 +604,18 @@ function renderMuse(){
  line('取引所残高の30日増減',wh&&wh.exch&&wh.exch.pct!=null?(wh.exch.pct>=0?'+':'')+num(wh.exch.pct,2)+'%':'取得失敗'),
  line('大口残高の30日増減',wh&&wh.whale&&wh.whale.pct!=null?(wh.whale.pct>=0?'+':'')+num(wh.whale.pct,2)+'%':'取得失敗'),
  line('エスクロー残高',wh&&wh.escrow!=null?num(wh.escrow/1e8,2)+'億 XRP':'取得失敗'),
+ '',
+ line('プール欠損',gapX==null?'取得失敗':num(gapX/1e8,2)+'億 XRP'),
+ line('仮想実行(現状ペース) 構造価格',simNow&&simNow.structP?'$'+num(simNow.structP,2):'取得失敗'),
+ line('仮想実行(現状ペース) 1年後プール',simNow?num(simNow.pool1y/1e4,0)+'万 XRP / 充足率 '+num(simNow.fill1y,1)+'%':'取得失敗'),
+ '',
+ line('デカップリング1 キャプチャ/ベータ',dc2&&dc2.capture!=null?num(dc2.capture,3)+' / '+num(dc2.beta,3):'取得失敗'),
+ line('デカップリング2 プール30日',dc2&&dc2.pool30!=null?(dc2.pool30>=0?'+':'')+num(dc2.pool30,1)+'%（BTC30日 '+(dc2.btc30>=0?'+':'')+num(dc2.btc30,1)+'%）':'取得失敗'),
+ line('デカップリング3 下げ局面の乖離',dc2?(dc2.side3?'成立':'不成立'):'取得失敗'),
+ '',
+ line('RLUSD(XRPL) 7日増減',rl&&rl.xrpl7?(rl.xrpl>=rl.xrpl7?'+':'')+num((rl.xrpl/rl.xrpl7-1)*100,1)+'%':'取得失敗'),
+ line('RLUSD(XRPL) 30日増減',rl&&rl.xrpl30?(rl.xrpl>=rl.xrpl30?'+':'')+num((rl.xrpl/rl.xrpl30-1)*100,1)+'%':'取得失敗'),
+ line('決済金額(その日・XRPL全体)',fail(xs.pvol)?'取得失敗':num(xs.pvol/1e8,2)+'億 XRP'),
  '',
  line('週足 RSI',fail(snap.rsiw)?'取得失敗':num(snap.rsiw,1)),
  line('恐怖と欲(Alternative.me)',fail(snap.fng)?'取得失敗':num(snap.fng,0)),
@@ -627,6 +652,42 @@ ${sigHtml(collapse)}
 ${sigHtml(ceiling)}</details>`;
 }
 
+/* ===== BTCデカップリング観測（2026-12-28追加。判定基準は朝まとめの観測台帳と同じ） ===== */
+function decoupleCalc(){
+ const b=state.btcUsd,x=state.xrpUsd;if(!b||!x||b.length<31||x.length<31)return null;
+ const dayKey=ts=>new Date(ts).toISOString().slice(0,10);
+ const bd=new Map(b.map(p=>[dayKey(p[0]),p[1]]));
+ const xs2=x.filter(p=>bd.has(dayKey(p[0]))).slice(-31);
+ if(xs2.length<31)return null;
+ const bp=xs2.map(p=>bd.get(dayKey(p[0])));
+ const rb=[],rx=[];
+ for(let i=1;i<31;i++){rb.push(bp[i]/bp[i-1]-1);rx.push(xs2[i][1]/xs2[i-1][1]-1)}
+ const mb=rb.reduce((a,v)=>a+v,0)/30,mx2=rx.reduce((a,v)=>a+v,0)/30;
+ let cov=0,vb=0;for(let i=0;i<30;i++){cov+=(rb[i]-mb)*(rx[i]-mx2);vb+=(rb[i]-mb)*(rb[i]-mb)}
+ const beta=vb>0?cov/vb:null;
+ const dn=rb.map((v,i)=>v<0?i:-1).filter(i=>i>=0);
+ const capture=dn.length?(dn.reduce((a,i)=>a+rx[i],0)/dn.length)/(dn.reduce((a,i)=>a+rb[i],0)/dn.length):null;
+ const btc30=(bp[30]/bp[0]-1)*100,xrp30=(xs2[30][1]/xs2[0][1]-1)*100;
+ const H=get('probSnaps',[]);const o30=H.find(s=>{const d=Date.now()-Date.parse(s.d);return d>=28*864e5&&d<=35*864e5});
+ const poolNow=state.xsx&&state.xsx.amm;
+ const pool30=o30&&o30.pool&&poolNow!=null?(poolNow/o30.pool-1)*100:null;
+ const whale=state.wh&&state.wh.whale?state.wh.whale.pct:null;
+ const side1=capture!=null&&capture<1,side2=pool30!=null&&btc30<=0&&pool30>0,side3=btc30<=-10&&whale!=null&&whale>0&&xrp30>btc30;
+ return{capture,beta,downDays:dn.length,btc30,xrp30,pool30,whale,side1,side2,side3,count:(side1?1:0)+(side2?1:0)+(side3?1:0)};
+}
+function renderDecouple(){
+ if(!$('s-decouple'))return;const dc=decoupleCalc();
+ if(!dc){$('s-decouple').innerHTML='<h2>BTCデカップリング観測</h2><p class="sub">価格履歴（CoinGecko）を取得すると表示されます。</p>';return}
+ $('s-decouple').innerHTML=`<h2>BTCデカップリング観測</h2>
+<div class="kv">
+ <div class="kv-item"><span>① 下げキャプチャ（30日）</span><b>${dc.capture!=null?num(dc.capture,3):'—'}</b><small>ベータ ${dc.beta!=null?num(dc.beta,3):'—'}／BTC下落日 ${dc.downDays}日</small><small>${dc.side1?'デカップリング側':'連動側'}</small></div>
+ <div class="kv-item"><span>② プール30日変化</span><b>${dc.pool30!=null?(dc.pool30>=0?'+':'')+num(dc.pool30,1)+'%':'—'}</b><small>同期間 BTC ${dc.btc30>=0?'+':''}${num(dc.btc30,1)}%</small><small>${dc.side2?'デカップリング側':'連動側'}</small></div>
+ <div class="kv-item"><span>③ XRP 30日 / BTC 30日</span><b>${num(dc.xrp30,1)}% / ${num(dc.btc30,1)}%</b><small>大口30日 ${dc.whale!=null?(dc.whale>=0?'+':'')+num(dc.whale,2)+'%':'—'}</small><small>${dc.side3?'成立':'不成立'}</small></div>
+ <div class="kv-item"><span>デカップリング側の指標</span><b>${dc.count} / 3</b></div>
+</div>
+<p class="note" style="margin-top:8px">① キャプチャが1未満でデカップリング側。② BTCが横ばい〜下落の期間にプールが増えていれば独立側。③ BTCが30日で−10%以上下落し、大口が増え、XRPの下げがBTCより小さい場合に成立。「発生」の判定にはこの状態が4週連続で続くことが必要で、継続の判定は朝のまとめ側で行う。価格は CoinGecko（ドル）。</p>`;
+}
+
 /* ===== Panel 4: プールの欠損 ===== */
 function renderPoolGap(){
  if(!$('s-lock'))return;
@@ -653,6 +714,11 @@ function renderPoolGap(){
 <div class="bar" style="margin:10px 0"><i style="width:${fill||0}%"></i></div>
 <div class="kv" style="margin-top:8px">
  <div class="kv-item"><span>RLUSD XRPL比率</span><b>${rlRatio!=null?num(rlRatio,1)+'%':'取得できませんでした'}</b><small>${rl?'XRPL上 '+num(rl.xrpl/1e8,2)+'億ドル / 全体 '+num(rl.now/1e8,2)+'億ドル':''}</small></div>
+</div>
+<div class="kv" style="margin-top:8px">
+ <div class="kv-item"><span>RLUSD（XRPL）7日増減</span><b>${rl&&rl.xrpl7?(rl.xrpl>=rl.xrpl7?'+':'')+num((rl.xrpl/rl.xrpl7-1)*100,1)+'%':'—'}</b></div>
+ <div class="kv-item"><span>RLUSD（XRPL）30日増減</span><b>${rl&&rl.xrpl30?(rl.xrpl>=rl.xrpl30?'+':'')+num((rl.xrpl/rl.xrpl30-1)*100,1)+'%':'—'}</b></div>
+ <div class="kv-item"><span>決済金額（その日・XRPL全体）</span><b>${xs.pvol!=null?num(xs.pvol/1e8,2)+'億 XRP':'—'}</b><small>XRPScan の payments_volume。RLUSD 単体の決済件数・金額は、安定した取得元が無いため未掲載</small></div>
 </div>
 <p class="note">RLUSD のチェーン別流通量の出典は DefiLlama${rlAt?'（取得 '+rlAt+'）':''}。取得できない時は比率を出しません。</p>
 <details><summary>内訳と実際に動く量</summary>
@@ -726,7 +792,7 @@ ${res?`
  </div>
  <p class="note">※ 構造価格 = 機能需要モデル経由の簡易推定。自分の保有数・成長率の当てはめは含まない。仮想の結果は実測とは別に表示。</p>
 </div>`:''}
-<p class="note" style="margin-top:8px">変数の基準値は実測連動（開くたびに再計算）。固定されているのは定義式のみ。</p>`;
+<p class="note" style="margin-top:8px">変数の基準値は実測連動（開くたびに再計算）。固定されているのは定義式のみ。価格・シェアの入力は直近30日の平均、プールペースは直近90日の回帰で平滑化している（スポットの跳ねで構造価格が日次で振れるのを抑えるため）。</p>`;
 }
 
 /* ===== Panel 7: 4グループ指標 ===== */
@@ -1032,20 +1098,22 @@ async function load(){
   const[fng,fund,xs,cg,cgGlobal]=await Promise.all([
    daily('fng','alternative','https://api.alternative.me/fng/?limit=0',j=>j.data.map(d=>[d.timestamp*1000,+d.value]),'恐怖と欲（alternative.me）'),
    daily('fund','bybit','https://api.bybit.com/v5/market/funding/history?category=linear&symbol=XRPUSDT&limit=200',j=>{const l=j.result.list.slice(0,21).map(r=>+r.fundingRate);return l.length?l.reduce((a,b)=>a+b,0)/l.length*100:null},'資金調達率（Bybit）'),
-   daily('xs','xrpscan','https://api.xrpscan.com/api/v1/statistics/metrics',j=>({date:String(j.date).slice(0,10),tx:j.metric.transaction_count,pay:j.metric.payments_count,act:j.metric.active_accounts,fee:j.metric.fee_total,amm:j.amm&&j.amm.xrp_locked}),'XRPL 統計（XRPScan）'),
+   daily('xs','xrpscan','https://api.xrpscan.com/api/v1/statistics/metrics',j=>({date:String(j.date).slice(0,10),tx:j.metric.transaction_count,pay:j.metric.payments_count,pvol:j.metric.payments_volume,act:j.metric.active_accounts,fee:j.metric.fee_total,amm:j.amm&&j.amm.xrp_locked}),'XRPL 統計（XRPScan）'),
    daily('cg2','coingecko','https://api.coingecko.com/api/v3/coins/ripple?localization=false&tickers=false&community_data=false&developer_data=false',j=>({sup:j.market_data.circulating_supply,usd:j.market_data.current_price.usd}),'CoinGecko（価格・流通量）'),
    daily('cgGlobal','coingecko','https://api.coingecko.com/api/v3/global',j=>({xrpShare:j.data&&j.data.market_cap_percentage&&j.data.market_cap_percentage.xrp||null}),'CoinGecko（グローバル）')
   ]);
   state.cg=Object.assign({},cg,cgGlobal);state.xsx=xs;
-  const[ltvl,lstb,ldex]=await Promise.all([
+  const[ltvl,lstb,ldex,btcUsd,xrpUsd]=await Promise.all([
    daily('ltvl','llama','https://api.llama.fi/v2/historicalChainTvl/XRPL',j=>j.map(d=>[d.date*1000,Math.round(d.tvl)]),'XRPL TVL（DefiLlama）'),
    daily('lstb','llama','https://stablecoins.llama.fi/stablecoincharts/XRPL',j=>j.map(d=>[d.date*1000,Math.round((d.totalCirculatingUSD&&d.totalCirculatingUSD.peggedUSD)||0)]),'XRPL ステーブル（DefiLlama）'),
-   daily('ldex','llama','https://api.llama.fi/overview/dexs/XRPL?excludeTotalDataChart=false&excludeTotalDataChartBreakdown=true',j=>(j.totalDataChart||[]).map(d=>[d[0]*1000,Math.round(d[1])]),'XRPL DEX 出来高（DefiLlama）')
+   daily('ldex','llama','https://api.llama.fi/overview/dexs/XRPL?excludeTotalDataChart=false&excludeTotalDataChartBreakdown=true',j=>(j.totalDataChart||[]).map(d=>[d[0]*1000,Math.round(d[1])]),'XRPL DEX 出来高（DefiLlama）'),
+   daily('btcUsd','coingecko','https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency=usd&days=35&interval=daily',j=>(j.prices||[]).map(p=>[p[0],p[1]]),'BTC 価格履歴（CoinGecko）'),
+   daily('xrpUsd','coingecko','https://api.coingecko.com/api/v3/coins/ripple/market_chart?vs_currency=usd&days=35&interval=daily',j=>(j.prices||[]).map(p=>[p[0],p[1]]),'XRP 価格履歴（CoinGecko）')
   ]);
-  state.ltvl=ltvl;state.lstb=lstb;state.ldex=ldex;
+  state.ltvl=ltvl;state.lstb=lstb;state.ldex=ldex;state.btcUsd=btcUsd;state.xrpUsd=xrpUsd;
   const ago90=a=>{if(!a||a.length<95)return null;return{now:a[a.length-1][1],ago:a[a.length-91][1]}};
   const[rl,fl,stAll,defi,am,press,mkj]=await Promise.all([
-   daily('rl','llama','https://stablecoins.llama.fi/stablecoin/250',j=>{let now=0,ago=0,xrpl=0;const cut=Date.now()/1000-90*86400;for(const[ch,v] of Object.entries(j.chainBalances||{})){const tk=v.tokens||[];if(!tk.length)continue;const val=t=>(t.circulating&&t.circulating.peggedUSD)||0,last=val(tk[tk.length-1]);now+=last;if(ch==='XRPL')xrpl=last;let a=0;for(const t of tk){if(t.date<=cut)a=val(t);else break}ago+=a}return{now,ago,xrpl}},'RLUSD（DefiLlama）'),
+   daily('rl','llama','https://stablecoins.llama.fi/stablecoin/250',j=>{let now=0,ago=0,xrpl=0,xrpl7=0,xrpl30=0;const cut=Date.now()/1000-90*86400,cut7=Date.now()/1000-7*86400,cut30=Date.now()/1000-30*86400;for(const[ch,v] of Object.entries(j.chainBalances||{})){const tk=v.tokens||[];if(!tk.length)continue;const val=t=>(t.circulating&&t.circulating.peggedUSD)||0,last=val(tk[tk.length-1]);now+=last;if(ch==='XRPL'){xrpl=last;for(const t of tk){if(t.date<=cut7)xrpl7=val(t);if(t.date<=cut30)xrpl30=val(t)}}let a=0;for(const t of tk){if(t.date<=cut)a=val(t);else break}ago+=a}return{now,ago,xrpl,xrpl7,xrpl30}},'RLUSD（DefiLlama）'),
    daily('fl','llama','https://api.llama.fi/v2/historicalChainTvl/Flare',j=>ago90(j.map(d=>[d.date,d.tvl])),'Flare TVL（DefiLlama）'),
    daily('stAll','llama','https://stablecoins.llama.fi/stablecoincharts/all',j=>ago90(j.map(d=>[+d.date,(d.totalCirculatingUSD&&d.totalCirculatingUSD.peggedUSD)||0])),'ステーブル全体（DefiLlama）'),
    daily('defi','llama','https://api.llama.fi/v2/historicalChainTvl',j=>ago90(j.map(d=>[d.date,d.tvl])),'DeFi 全体（DefiLlama）'),
