@@ -767,7 +767,7 @@ ${pr&&pr.topPools&&pr.topPools.length?`
 /* ===== Panel 6: 変数の仮想実行 ===== */
 function renderFair(){
  if(!$('s-fair'))return;
- const TRAJ=[[2026,0.88],[2027,1.5],[2028,4.9],[2029,20.7],[2030,126],[2031,170],[2032,234],[2033,314],[2034,422],[2035,564]];
+ const TRAJ=[[2026,0.88,'今。貸付・BNY級・AI決済が進行中、他はまだ無い'],[2027,1.5,'貸付が揃う（2027年秋〜年末の想定）'],[2028,4.9,'FRB口座・BNY級が揃う（2028年の想定）'],[2029,20.7,'機関決済が揃う（2029年末の想定）'],[2030,126,'SWIFT接続・AI決済・米国公式採用が揃う（2030年末の想定）'],[2031,170,'部品が揃った後の伸び'],[2032,234,''],[2033,314,''],[2034,422,''],[2035,564,'']];
  const PARTS=[
   {n:'貸付（XLS-65/66）',s:1,note:'オフ台帳の貸付は稼働中。XRPLネイティブは再投票待ち'},
   {n:'FRB口座',s:0,note:'まだ無い'},
@@ -780,11 +780,11 @@ function renderFair(){
  const fairNow=TRAJ[0][1];
  const gap=usd!=null?(usd/fairNow-1)*100:null;
  const lo=Math.log10(0.88),hi=Math.log10(564);
- const bars=TRAJ.map(function(tv){const y=tv[0],v=tv[1];const w=Math.max(3,(Math.log10(v)-lo)/(hi-lo)*100);return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0"><span style="width:3.4em">'+(y===2026?'今':y+'年')+'</span><div class="bar" style="flex:1"><i style="width:'+num(w,1)+'%"></i></div><b style="width:4.6em">$'+v+'</b></div>'}).join('');
+ const bars=TRAJ.map(function(tv,i){const y=tv[0],v=tv[1],note=tv[2];const w=Math.max(3,(Math.log10(v)-lo)/(hi-lo)*100);const pct=i===0?'':'(前年 '+(v/TRAJ[i-1][1]-1>=0?'+':'')+num((v/TRAJ[i-1][1]-1)*100,0)+'%）';return '<div style="margin:3px 0"><div style="display:flex;align-items:center;gap:8px"><span style="width:3.4em">'+(y===2026?'今':y+'年')+'</span><div class="bar" style="flex:1"><i style="width:'+num(w,1)+'%"></i></div><b style="width:4.6em">$'+v+'</b><small>'+pct+'</small></div>'+(note?'<div style="margin-left:calc(3.4em + 8px)"><small>'+note+'</small></div>':'')+'</div>'}).join('');
  const chips=PARTS.map(function(p){const cls=p.s===2?'go':p.s===1?'ok':'no';const lab=p.s===2?'済':p.s===1?'進行中':'未';return '<div class="kv-item"><span>'+p.n+'</span><b class="'+cls+'">'+lab+'</b><small>'+p.note+'</small></div>'}).join('');
  const done=PARTS.filter(function(p){return p.s===2}).length,doing=PARTS.filter(function(p){return p.s===1}).length;
  $('s-fair').innerHTML='<h2>適正価格</h2>'
- +'<p class="sub">2026年12月29日に、岡田・先生・フックで確定した物差し。適正価格は、担保／プールとAI取引／ブリッジ／SWIFTの4つの需要が、抱えられる現物と釣り合う水準。部品（関門）が揃うごとに割引が外れて上がる。貸付の稼働率は90%。確率では薄めない。</p>'
+ +'<p class="sub">2026年12月29日に、岡田・先生・フックで確定した物差し。適正価格は、担保／プールとAI取引／ブリッジ／SWIFTの4つの需要が、抱えられる現物と釣り合う水準。部品（関門）が揃うごとに割引が外れて上がる。貸付の稼働率は90%。確率では薄めない。今の $0.88 は、まだ揃っていない部品の割引が残った水準。</p>'
  +'<div class="kv">'
  +' <div class="kv-item"><span>適正価格（今）</span><b>$'+fairNow+'</b></div>'
  +' <div class="kv-item"><span>現在価格</span><b>'+(usd!=null?'$'+num(usd,4):'—')+'</b></div>'
@@ -793,6 +793,7 @@ function renderFair(){
  +'</div>'
  +'<h3>年末の適正価格（対数スケール）</h3>'
  +bars
+ +'<p class="note">伸び率の形：部品が揃う2027〜2030年は、割引が外れて大きく上がる（2029→2030年は約6.1倍）。揃った後は市場の伸びで、年+34%前後になる。これが、計算上の適正価格の推移。</p>'
  +'<h3>部品集めの進度</h3>'
  +'<div class="kv">'+chips+'</div>'
  +'<p class="note">部品は7つ。済 '+done+'・進行中 '+doing+'・未 '+(7-done-doing)+'。部品の状態はフックが毎朝の定点観測で確認し、変わったらここを更新する。状態が変わると、適正価格の再計算の合図になる。</p>';
