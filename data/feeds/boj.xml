@@ -6,6 +6,13 @@
 <atom:link href="http://www.boj.or.jp/rss/whatsnew.xml?id=1001" rel="self" type="application/rss+xml" />
 <description></description>
 <item>
+<title>金融政策決定会合における主な意見（12月17、18日開催分）</title>
+<description></description>
+<pubDate>Mon, 28 Dec 2026 08:50:00 +0900</pubDate>
+<link>http://www.boj.or.jp/mopo/mpmsche_minu/opinion_2026/opi261218.pdf</link>
+<guid>http://www.boj.or.jp/mopo/mpmsche_minu/opinion_2026/opi261218.pdf</guid>
+</item>
+<item>
 <title>長期国債買入れ（利回り・価格入札方式）の四半期予定（2027年1～3月）</title>
 <description></description>
 <pubDate>Fri, 25 Dec 2026 17:00:00 +0900</pubDate>
@@ -529,13 +536,6 @@
 <pubDate>Thu, 26 Nov 2026 16:00:00 +0900</pubDate>
 <link>http://www.boj.or.jp/finsys/rfs/rfs261126.pdf</link>
 <guid>http://www.boj.or.jp/finsys/rfs/rfs261126.pdf</guid>
-</item>
-<item>
-<title>日本銀行が保有する国債の銘柄別残高</title>
-<description></description>
-<pubDate>Wed, 25 Nov 2026 17:00:00 +0900</pubDate>
-<link>http://www.boj.or.jp/statistics/boj/other/mei/release/2026/mei261120.xlsx</link>
-<guid>http://www.boj.or.jp/statistics/boj/other/mei/release/2026/mei261120.xlsx</guid>
 </item>
 </channel>
 </rss>
