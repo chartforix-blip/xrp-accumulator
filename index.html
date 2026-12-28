@@ -108,6 +108,7 @@ p,dd,li{text-wrap:pretty}
 <section id="s-muse" class="closed"></section>
 <section id="s-thesis"></section>
 <section id="s-lock"></section>
+<section id="s-fair"></section>
 <section id="s-decouple"></section>
 <section id="s-pool"></section>
 <section id="s-news" class="closed"></section>
@@ -526,7 +527,7 @@ function renderAll(){
  const s=Score.total(S,i);const bt=Score.backtest(S);state.bt=bt;state.price=S.c[i];state.total=s;
  const gs={p:Score.total(S,i,'p'),f:Score.total(S,i,'f'),w:Score.total(S,i,'w'),t:Score.total(S,i,'t')};
  state.gs=gs;state.thesis=thesisHealth();
- renderStatus();renderMuse();renderThesis();renderPoolGap();renderDecouple();renderPoolRatio();renderSim();renderGroups();renderSig();renderHold();renderNews();renderHist();
+ renderStatus();renderMuse();renderThesis();renderPoolGap();renderFair();renderDecouple();renderPoolRatio();renderSim();renderGroups();renderSig();renderHold();renderNews();renderHist();
 }
 
 /* ===== Panel 1: ステータス ===== */
@@ -608,6 +609,7 @@ function renderMuse(){
  line('プール欠損',gapX==null?'取得失敗':num(gapX/1e8,2)+'億 XRP'),
  line('仮想実行(現状ペース) 構造価格',simNow&&simNow.structP?'$'+num(simNow.structP,2):'取得失敗'),
  line('仮想実行(現状ペース) 1年後プール',simNow?num(simNow.pool1y/1e4,0)+'万 XRP / 充足率 '+num(simNow.fill1y,1)+'%':'取得失敗'),
+ line('適正価格(2026-12-29確定)',fail(snap.usd)?'取得失敗':'今 $0.88（現在 $'+num(snap.usd,2)+'、差 '+((snap.usd/0.88-1)>=0?'+':'')+num((snap.usd/0.88-1)*100,1)+'%） / 2030年 $126 / 2035年 $564'),
  '',
  line('デカップリング1 キャプチャ/ベータ',dc2&&dc2.capture!=null?num(dc2.capture,3)+' / '+num(dc2.beta,3):'取得失敗'),
  line('デカップリング2 プール30日',dc2&&dc2.pool30!=null?(dc2.pool30>=0?'+':'')+num(dc2.pool30,1)+'%（BTC30日 '+(dc2.btc30>=0?'+':'')+num(dc2.btc30,1)+'%）':'取得失敗'),
@@ -763,6 +765,38 @@ ${pr&&pr.topPools&&pr.topPools.length?`
 }
 
 /* ===== Panel 6: 変数の仮想実行 ===== */
+function renderFair(){
+ if(!$('s-fair'))return;
+ const TRAJ=[[2026,0.88],[2027,1.5],[2028,4.9],[2029,20.7],[2030,126],[2031,170],[2032,234],[2033,314],[2034,422],[2035,564]];
+ const PARTS=[
+  {n:'貸付（XLS-65/66）',s:1,note:'オフ台帳の貸付は稼働中。XRPLネイティブは再投票待ち'},
+  {n:'FRB口座',s:0,note:'まだ無い'},
+  {n:'BNY級（ファンド・カストディ）',s:1,note:'BNYとのカストディ連携と、Franklin TempletonのSEC申請が前兆'},
+  {n:'機関決済',s:0,note:'まだ無い'},
+  {n:'SWIFT接続',s:0,note:'まだ無い'},
+  {n:'AI決済',s:1,note:'x402等が稼働。規模はまだ小さい'},
+  {n:'米国公式採用',s:0,note:'まだ無い'}];
+ const usd=state.cg&&state.cg.usd?state.cg.usd:null;
+ const fairNow=TRAJ[0][1];
+ const gap=usd!=null?(usd/fairNow-1)*100:null;
+ const lo=Math.log10(0.88),hi=Math.log10(564);
+ const bars=TRAJ.map(function(tv){const y=tv[0],v=tv[1];const w=Math.max(3,(Math.log10(v)-lo)/(hi-lo)*100);return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0"><span style="width:3.4em">'+(y===2026?'今':y+'年')+'</span><div class="bar" style="flex:1"><i style="width:'+num(w,1)+'%"></i></div><b style="width:4.6em">$'+v+'</b></div>'}).join('');
+ const chips=PARTS.map(function(p){const cls=p.s===2?'go':p.s===1?'ok':'no';const lab=p.s===2?'済':p.s===1?'進行中':'未';return '<div class="kv-item"><span>'+p.n+'</span><b class="'+cls+'">'+lab+'</b><small>'+p.note+'</small></div>'}).join('');
+ const done=PARTS.filter(function(p){return p.s===2}).length,doing=PARTS.filter(function(p){return p.s===1}).length;
+ $('s-fair').innerHTML='<h2>適正価格</h2>'
+ +'<p class="sub">2026年12月29日に、岡田・先生・フックで確定した物差し。適正価格は、担保／プールとAI取引／ブリッジ／SWIFTの4つの需要が、抱えられる現物と釣り合う水準。部品（関門）が揃うごとに割引が外れて上がる。貸付の稼働率は90%。確率では薄めない。</p>'
+ +'<div class="kv">'
+ +' <div class="kv-item"><span>適正価格（今）</span><b>$'+fairNow+'</b></div>'
+ +' <div class="kv-item"><span>現在価格</span><b>'+(usd!=null?'$'+num(usd,4):'—')+'</b></div>'
+ +' <div class="kv-item"><span>適正価格との差</span><b class="'+(gap==null?'sub':gap>=0?'go':'no')+'">'+(gap==null?'—':(gap>=0?'+':'')+num(gap,1)+'%')+'</b><small>マイナスは「適正より安い」</small></div>'
+ +' <div class="kv-item"><span>節目</span><b>2030年 $126 / 2035年 $564</b></div>'
+ +'</div>'
+ +'<h3>年末の適正価格（対数スケール）</h3>'
+ +bars
+ +'<h3>部品集めの進度</h3>'
+ +'<div class="kv">'+chips+'</div>'
+ +'<p class="note">部品は7つ。済 '+done+'・進行中 '+doing+'・未 '+(7-done-doing)+'。部品の状態はフックが毎朝の定点観測で確認し、変わったらここを更新する。状態が変わると、適正価格の再計算の合図になる。</p>';
+}
 function renderSim(){
  if(!$('s-sim'))return;const bl=simBaseline();
  if(!bl.needX){$('s-sim').innerHTML='<h2>変数の仮想実行</h2><p class="sub">必要量のデータが揃うと使えます。</p>';return}
