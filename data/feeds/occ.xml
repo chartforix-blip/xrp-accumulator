@@ -4,10 +4,10 @@
 	<cf:treatAs>list</cf:treatAs>
 
                                 <generator>Rhythmyx</generator>
-		<pubdate>27 Dec 2026 20:44:10 -0500</pubdate>
+		<pubdate>29 Dec 2026 16:00:59 -0500</pubdate>
 <title>OCC News</title>
 <description></description>
-<link>/rss/occ_news.xml</link>
+<link>/rss/occ_news.xml?utm_source=RSS_feed&amp;utm_medium=RSS</link>
 <managingeditor>Office of the Comptroller of the Currency</managingeditor>
 <category>		    		
 									
@@ -19,6 +19,20 @@
 <geography></geography>
 <webmaster>webmaster@occ.treas.gov</webmaster>
 <item>
+		<title>OCC Issues Final Rule on the Bank Appeals Process</title>
+		<description>The Office of the Comptroller of the Currency (OCC) today announced a final rule to revise the procedures and policies for appeals by OCC-supervised entities of material supervisory determinations. </description>
+			<pubDate>29 Dec 2026 16:00:00 -0500</pubDate>
+		<link>https://www.occ.gov/news-issuances/news-releases/2026/nr-occ-2026-119.html</link>
+		<author>Office of the Comptroller of the Currency</author>			
+		<category>		    		
+									
+			
+																																				Bank Appeals, Dispute Resolution, Laws &amp; Regulations, OCC Regulations
+		
+</category>
+		<source url="https://www.occ.gov">Office of the Comptroller of the Currency</source>
+</item>
+   <item>
 		<title>OCC Announces Enforcement Actions for December 2026</title>
 		<description>The Office of the Comptroller of the Currency (OCC) today released enforcement actions for December 2026.</description>
 			<pubDate>17 Dec 2026 11:00:00 -0500</pubDate>
@@ -142,20 +156,6 @@ WASHINGTON - Comptroller of the Currency Jonathan V. Gould issued the following 
 									
 			
 																																				Capital Markets, Financial Technology, Laws &amp; Regulations, Treasury &amp; Market Risk
-		
-</category>
-		<source url="https://www.occ.gov">Office of the Comptroller of the Currency</source>
-</item>
-   <item>
-		<title>OCC Reduces Assessment Rates for National Banks and Federal Savings Associations</title>
-		<description>The Office of the Comptroller of the Currency (OCC) today announced that it is reducing rates in its general assessment, independent trust, and independent credit card fee schedules by 25 percent for Calendar Year 2027.</description>
-			<pubDate>1 Dec 2026 15:00:00 -0500</pubDate>
-		<link>https://www.occ.gov/news-issuances/news-releases/2026/nr-occ-2026-109.html</link>
-		<author>Office of the Comptroller of the Currency</author>			
-		<category>		    		
-									
-			
-												Assessments &amp; Fees
 		
 </category>
 		<source url="https://www.occ.gov">Office of the Comptroller of the Currency</source>
