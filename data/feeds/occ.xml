@@ -4,7 +4,7 @@
 	<cf:treatAs>list</cf:treatAs>
 
                                 <generator>Rhythmyx</generator>
-		<pubdate>29 Dec 2026 16:00:59 -0500</pubdate>
+		<pubdate>30 Dec 2026 14:07:30 -0500</pubdate>
 <title>OCC News</title>
 <description></description>
 <link>/rss/occ_news.xml?utm_source=RSS_feed&amp;utm_medium=RSS</link>
@@ -19,6 +19,20 @@
 <geography></geography>
 <webmaster>webmaster@occ.treas.gov</webmaster>
 <item>
+		<title>OCC Reports Third Quarter 2026 Bank Trading Revenue</title>
+		<description>The Office of the Comptroller of the Currency (OCC) reported cumulative trading revenue of U.S. commercial banks and savings associations of $15.0 billion in the third quarter of 2026. The third quarter trading revenue was $6.7 billion, or 30.8%, less than in the previous quarter and $2.9 billion, or 16.4%, less than a year earlier.</description>
+			<pubDate>30 Dec 2026 13:00:00 -0500</pubDate>
+		<link>https://www.occ.gov/news-issuances/news-releases/2026/nr-occ-2026-120.html</link>
+		<author>Office of the Comptroller of the Currency</author>			
+		<category>		    		
+									
+			
+																												Capital Markets, Derivatives, Treasury &amp; Market Risk
+		
+</category>
+		<source url="https://www.occ.gov">Office of the Comptroller of the Currency</source>
+</item>
+   <item>
 		<title>OCC Issues Final Rule on the Bank Appeals Process</title>
 		<description>The Office of the Comptroller of the Currency (OCC) today announced a final rule to revise the procedures and policies for appeals by OCC-supervised entities of material supervisory determinations. </description>
 			<pubDate>29 Dec 2026 16:00:00 -0500</pubDate>
@@ -142,20 +156,6 @@ WASHINGTON - Comptroller of the Currency Jonathan V. Gould issued the following 
 									
 			
 																																				Examination Process, Federal Financial Institutions Examination Council (FFIEC), Laws &amp; Regulations, OCC Regulations
-		
-</category>
-		<source url="https://www.occ.gov">Office of the Comptroller of the Currency</source>
-</item>
-   <item>
-		<title>OCC Clarifies Bank Authority to Invest in Venture Capital Funds</title>
-		<description>The Office of the Comptroller of the Currency (OCC) today confirmed national banks&apos; authority to invest in certain venture capital funds.</description>
-			<pubDate>2 Dec 2026 16:00:00 -0500</pubDate>
-		<link>https://www.occ.gov/news-issuances/news-releases/2026/nr-occ-2026-110.html</link>
-		<author>Office of the Comptroller of the Currency</author>			
-		<category>		    		
-									
-			
-																																				Capital Markets, Financial Technology, Laws &amp; Regulations, Treasury &amp; Market Risk
 		
 </category>
 		<source url="https://www.occ.gov">Office of the Comptroller of the Currency</source>
